@@ -1079,9 +1079,9 @@ The current device binaries are from POCO F7 Ultra EEA firmware.
 
 | Feature            | Description | State |
 |:-------------------|:------------|:-----:|
-| Display            |             | ❔    |
+| Display            |             | ✅    |
 | Internal Storage   |             | ❔    |
-| Side Buttons       |             | ❔    |
+| Side Buttons       |             | ✅    |
 | USB Host Mode      |             | ❔    |
 | USB Device Mode    |             | ❔    |
 | USB Power Delivery |             | ❔    |
