@@ -1080,14 +1080,14 @@ The current device binaries are from POCO F7 Ultra EEA firmware.
 | Feature            | Description | State |
 |:-------------------|:------------|:-----:|
 | Display            |             | ✅    |
-| Internal Storage   |             | ❔    |
+| Internal Storage   | systemd-boot reads the existing ESP | ✅    |
 | Side Buttons       |             | ✅    |
 | USB Host Mode      |             | ❔    |
 | USB Device Mode    |             | ❔    |
 | USB Power Delivery |             | ❔    |
 | Mass Storage       |             | ❔    |
 | Windows Boot       |             | ❔    |
-| Linux Boot         |             | ❔    |
+| Linux Boot         | Kernel exception after systemd-boot | ❌    |
 
 ---
 
