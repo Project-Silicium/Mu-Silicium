@@ -1064,6 +1064,33 @@
 <details>
 <summary><b><strong>Xiaomi Devices</strong></b></summary>
 
+## Xiaomi Redmi K80 Pro / POCO F7 Ultra
+
+**State:** Active <br>
+**Codename:** miro <br>
+**Models:** 2
+
+**Contributors:** [PhorusYu](https://github.com/PhorusYu/)
+
+Model 0 is Redmi K80 Pro; model 1 is POCO F7 Ultra.
+The current device binaries are from POCO F7 Ultra EEA firmware.
+
+### UEFI Status
+
+| Feature            | Description | State |
+|:-------------------|:------------|:-----:|
+| Display            |             | ❔    |
+| Internal Storage   |             | ❔    |
+| Side Buttons       |             | ❔    |
+| USB Host Mode      |             | ❔    |
+| USB Device Mode    |             | ❔    |
+| USB Power Delivery |             | ❔    |
+| Mass Storage       |             | ❔    |
+| Windows Boot       |             | ❔    |
+| Linux Boot         |             | ❔    |
+
+---
+
 ## Xiaomi Redmi K90
 
 <img align="right" src="Resources/Pictures/Xiaomi-Redmi-K90.png" width="500" alt="Preview">
