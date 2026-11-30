@@ -1,3 +1,4 @@
+#include <Device/Dwc3.h>
 #include <Library/DebugLib.h>
 #include <Library/IoLib.h>
 #include <Library/PlatformUsbfnLib.h>
@@ -89,6 +90,46 @@ UsbPhyPipe3Override (VOID)
   MmioWrite32 (EXYNOS7885_USBDRD_CTRL_BASE + EXYNOS_USBCON_COMBO_PMA_CTRL, Register);
 }
 
+STATIC
+VOID
+UsbPhyTune (VOID)
+{
+  UINT32 Mask;
+  UINT32 Value;
+
+  Mask = HSP_TUNE_TXVREF_MASK | HSP_TUNE_TXRISE_MASK |
+         HSP_TUNE_TXRES_MASK | HSP_TUNE_TXPREEMPA_PLUS |
+         HSP_TUNE_TXPREEMPA_MASK | HSP_TUNE_HSXV_MASK |
+         HSP_TUNE_TXFSLS_MASK | HSP_TUNE_SQRX_MASK |
+         HSP_TUNE_OTG_MASK | HSP_TUNE_COMPDIS_MASK;
+
+  Value = HSP_TUNE_TXVREF (0xD) | HSP_TUNE_TXRISE (3) |
+          HSP_TUNE_TXRES (3) | HSP_TUNE_TXPREEMPA (3) |
+          HSP_TUNE_HSXV (3) | HSP_TUNE_TXFSLS (3) |
+          HSP_TUNE_SQRX (7) | HSP_TUNE_OTG (2) | HSP_TUNE_COMPDIS (7);
+  MmioAndThenOr32 (EXYNOS7885_USBDRD_CTRL_BASE + EXYNOS_USBCON_HSP_TUNE,
+                  ~Mask, Value);
+}
+
+STATIC
+VOID
+UsbControllerTimingSetup (VOID)
+{
+  MmioOr32 (EXYNOS7885_USBDRD_LINK_BASE + DWC3_GUSB3PIPECTL (0),
+            DWC3_GUSB3PIPECTL_SUSPHY);
+
+  MmioAndThenOr32 (EXYNOS7885_USBDRD_LINK_BASE + DWC3_GUSB2PHYCFG (0),
+                  ~(DWC3_GUSB2PHYCFG_PHYIF_MASK | DWC3_GUSB2PHYCFG_USBTRDTIM_MASK |
+                    DWC3_GUSB2PHYCFG_ULPI_UTMI | DWC3_GUSB2PHYCFG_SUSPHY |
+                    DWC3_GUSB2PHYCFG_ENBLSLPM),
+                  DWC3_GUSB2PHYCFG_PHYIF (UTMI_PHYIF_16_BIT) |
+                  DWC3_GUSB2PHYCFG_USBTRDTIM (USBTRDTIM_UTMI_16_BIT));
+
+  MmioAndThenOr32 (EXYNOS7885_USBDRD_LINK_BASE + DWC3_GFLADJ,
+                  ~EXYNOS7885_USB_FRAME_ADJUST_MASK,
+                  EXYNOS7885_USB_FRAME_ADJUST_VALUE);
+}
+
 EFI_STATUS
 UsbfnPlatformGetData (OUT USBFN_PLATFORM_DATA *PlatformData)
 {
@@ -104,8 +145,8 @@ UsbfnPlatformGetData (OUT USBFN_PLATFORM_DATA *PlatformData)
 
   PlatformData->Usb2FreeClockExists = TRUE;
 
-  PlatformData->FrameLengthAdjustMask  = 0;
-  PlatformData->FrameLengthAdjustValue = 0;
+  PlatformData->FrameLengthAdjustMask  = EXYNOS7885_USB_FRAME_ADJUST_MASK;
+  PlatformData->FrameLengthAdjustValue = EXYNOS7885_USB_FRAME_ADJUST_VALUE;
 
   PlatformData->NumEndpoints = 0;
 
@@ -207,6 +248,8 @@ UsbfnPlatformPhyInit (VOID)
   // Disable PHY isolation.
   //
   UsbPhyIsolation (FALSE);
+  UsbPhyTune ();
+  UsbControllerTimingSetup ();
 
   return EFI_SUCCESS;
 }
