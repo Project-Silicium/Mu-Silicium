@@ -507,3 +507,4 @@
   #
   MdeModulePkg/Application/BootManagerMenuApp/BootManagerMenuApp.inf
   SiliciumPkg/Applications/UFPLoader/UFPLoader.inf
+  SiliciumPkg/Applications/MassStorage/MassStorage.inf

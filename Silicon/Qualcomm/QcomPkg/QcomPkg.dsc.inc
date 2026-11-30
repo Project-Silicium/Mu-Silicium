@@ -53,8 +53,3 @@
   # Custom Drivers
   #
   QcomPkg/Drivers/DisplayReEnablerDxe/DisplayReEnablerDxe.inf
-
-  #
-  # Custom Apps
-  #
-  QcomPkg/Applications/MassStorage/MassStorage.inf
