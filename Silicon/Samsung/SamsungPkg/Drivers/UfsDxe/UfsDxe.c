@@ -1391,15 +1391,25 @@ STATIC
 EXYNOS_UFS_DEVICE_PATH *
 UfsBuildDevicePath (UINT8 Lun)
 {
-  EXYNOS_UFS_DEVICE_PATH *Dp = AllocateZeroPool (sizeof (EXYNOS_UFS_DEVICE_PATH));
+  STATIC CONST EFI_GUID *CONST LunGuids[] = {
+    &gEfiUfsLU0Guid, &gEfiUfsLU1Guid,
+    &gEfiUfsLU2Guid, &gEfiUfsLU3Guid,
+    &gEfiUfsLU4Guid, &gEfiUfsLU5Guid,
+    &gEfiUfsLU6Guid, &gEfiUfsLU7Guid
+  };
+  EXYNOS_UFS_DEVICE_PATH *Dp;
+
+  if (Lun >= ARRAY_SIZE (LunGuids))
+    return NULL;
+
+  Dp = AllocateZeroPool (sizeof (EXYNOS_UFS_DEVICE_PATH));
   if (!Dp)
     return NULL;
 
   Dp->VendorDp.Header.Type    = HARDWARE_DEVICE_PATH;
   Dp->VendorDp.Header.SubType = HW_VENDOR_DP;
-  SetDevicePathNodeLength (&Dp->VendorDp.Header, sizeof (VENDOR_DEVICE_PATH) + sizeof (UINT8));
-  CopyMem (&Dp->VendorDp.Guid, &gExynosUfsGuid, sizeof (EFI_GUID));
-  Dp->Lun = Lun;
+  SetDevicePathNodeLength (&Dp->VendorDp.Header, sizeof (VENDOR_DEVICE_PATH));
+  CopyMem (&Dp->VendorDp.Guid, LunGuids[Lun], sizeof (EFI_GUID));
 
   SetDevicePathEndNode (&Dp->End);
   return Dp;

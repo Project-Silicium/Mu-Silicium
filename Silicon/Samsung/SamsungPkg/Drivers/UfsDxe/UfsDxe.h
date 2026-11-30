@@ -225,14 +225,8 @@ enum {
 // BlockIo
 typedef struct {
   VENDOR_DEVICE_PATH        VendorDp;
-  UINT8                     Lun;
   EFI_DEVICE_PATH_PROTOCOL  End;
 } EXYNOS_UFS_DEVICE_PATH;
-
-STATIC EFI_GUID gExynosUfsGuid = {
-  0x5F2C8E91, 0x7A3D, 0x4B6E,
-  {0x9C, 0x14, 0xF0, 0x2A, 0x68, 0xB7, 0x3D, 0xC1}
-};
 
 typedef struct {
   UINT32 Signature;

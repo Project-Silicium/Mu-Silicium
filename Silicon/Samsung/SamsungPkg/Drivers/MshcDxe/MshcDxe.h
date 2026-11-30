@@ -80,7 +80,6 @@ typedef struct {
 #pragma pack(1)
 typedef struct {
   VENDOR_DEVICE_PATH        Mmc;
-  UINT8                     Controller;
   EFI_DEVICE_PATH_PROTOCOL  End;
 } MSHC_DEVICE_PATH;
 #pragma pack()
