@@ -21,7 +21,6 @@
   RfsProtectionLib
 
 [Guids]
-  gUsbControllerInitGuid
   gSdCardInitGuid
   gEfiEventExitBootServicesGuid
 

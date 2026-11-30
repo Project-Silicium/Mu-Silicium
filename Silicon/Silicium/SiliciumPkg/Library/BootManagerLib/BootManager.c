@@ -55,6 +55,9 @@ PlatformBootManagerBeforeConsole ()
 
   // Execute Secondary Before Console
   DeviceBootManagerBeforeConsole (NULL, NULL);
+
+  // Initialise USB controller
+  EfiEventGroupSignal (&gUsbControllerInitGuid);
 }
 
 VOID

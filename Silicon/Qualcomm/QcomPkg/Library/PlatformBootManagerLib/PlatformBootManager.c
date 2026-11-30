@@ -47,20 +47,6 @@ EFI_DEVICE_PATH_PROTOCOL**
 EFIAPI
 DeviceBootManagerOnDemandConInConnect ()
 {
-  EFI_STATUS Status;
-  EFI_EVENT  InitEvent;
-
-  // Create USB Controller Start Event
-  Status = gBS->CreateEventEx (EVT_NOTIFY_SIGNAL, TPL_CALLBACK, DummyNotify, NULL, &gUsbControllerInitGuid, &InitEvent);
-  if (EFI_ERROR (Status)) {
-    DEBUG ((EFI_D_ERROR, "%a: Failed to Create USB Port Controller Start Event! Status = %r\n", __FUNCTION__, Status));
-    return NULL;
-  }
-
-  // Start USB Controller
-  gBS->SignalEvent (InitEvent);
-  gBS->CloseEvent  (InitEvent);
-
   return NULL;
 }
 

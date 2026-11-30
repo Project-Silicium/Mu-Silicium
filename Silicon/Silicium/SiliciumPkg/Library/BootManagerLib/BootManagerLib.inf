@@ -43,6 +43,7 @@
 
 [Guids]
   gEfiEndOfDxeEventGroupGuid
+  gUsbControllerInitGuid
 
 [Protocols]
   gKeypadDeviceProtocolGuid
