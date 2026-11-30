@@ -904,6 +904,16 @@ Dwc3FreeResources (IN DWC3_DEV *Dev)
   FreePool (Dev);
 }
 
+STATIC
+VOID
+StartPhyEvent (
+  IN EFI_EVENT Event,
+  IN VOID     *Context)
+{
+  UsbfnPlatformPhyInit ();
+  return;
+}
+
 EFI_STATUS
 EFIAPI
 InitUsbfnDwc3Driver (
@@ -911,6 +921,7 @@ InitUsbfnDwc3Driver (
   IN EFI_SYSTEM_TABLE *SystemTable)
 {
   EFI_STATUS Status;
+  EFI_EVENT  InitEvent;
   DWC3_DEV  *Dev;
   UINT8      Index;
 
@@ -986,6 +997,13 @@ InitUsbfnDwc3Driver (
 
   if (EFI_ERROR (Status)) {
     DEBUG ((EFI_D_ERROR, "Failed to install USB Function IO Protocol! Status = %r\n", Status));
+    goto Failure;
+  }
+
+  // Create USB Controller Start Event
+  Status = gBS->CreateEventEx (EVT_NOTIFY_SIGNAL, TPL_CALLBACK, StartPhyEvent, NULL, &gUsbControllerInitGuid, &InitEvent);
+  if (EFI_ERROR (Status)) {
+    DEBUG ((EFI_D_ERROR, "%a: Failed to Create USB Port Controller Start Event! Status = %r\n", __FUNCTION__, Status));
     goto Failure;
   }
 
