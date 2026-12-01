@@ -455,6 +455,7 @@
   MdeModulePkg/Bus/Usb/UsbBusDxe/UsbBusDxe.inf
   MdeModulePkg/Bus/Usb/UsbKbDxe/UsbKbDxe.inf
   MdeModulePkg/Bus/Usb/UsbMassStorageDxe/UsbMassStorageDxe.inf
+  SiliciumPkg/Drivers/UsbMsdDxe/UsbMsdDxe.inf
 
   #
   # Graphics
@@ -506,3 +507,4 @@
   #
   MdeModulePkg/Application/BootManagerMenuApp/BootManagerMenuApp.inf
   SiliciumPkg/Applications/UFPLoader/UFPLoader.inf
+  SiliciumPkg/Applications/MassStorage/MassStorage.inf

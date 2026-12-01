@@ -15,6 +15,7 @@
 
 #include <Protocol/BlockIo.h>
 #include <Protocol/DevicePath.h>
+#include <Protocol/DiskInfo.h>
 
 #include <Library/MshcHostBridge.h>
 
@@ -80,13 +81,13 @@ typedef struct {
 #pragma pack(1)
 typedef struct {
   VENDOR_DEVICE_PATH        Mmc;
-  UINT8                     Controller;
   EFI_DEVICE_PATH_PROTOCOL  End;
 } MSHC_DEVICE_PATH;
 #pragma pack()
 
 #define MSHC_INSTANCE_SIGNATURE        SIGNATURE_32 ('m', 's', 'h', 'c')
 #define MSHC_INSTANCE_FROM_BLOCKIO(a)  CR (a, MSHC_INSTANCE, BlockIo, MSHC_INSTANCE_SIGNATURE)
+#define MSHC_INSTANCE_FROM_DISKINFO(a) CR (a, MSHC_INSTANCE, DiskInfo, MSHC_INSTANCE_SIGNATURE)
 
 typedef struct {
   UINT32                Signature;
@@ -96,8 +97,42 @@ typedef struct {
   EFI_HANDLE            Handle;
   EFI_BLOCK_IO_MEDIA    Media;
   EFI_BLOCK_IO_PROTOCOL BlockIo;
+  EFI_DISK_INFO_PROTOCOL DiskInfo;
   MSHC_DEVICE_PATH      DevicePath;
 } MSHC_INSTANCE;
+
+EFI_STATUS
+EFIAPI
+MshcDiskInfoInquiry (
+  IN EFI_DISK_INFO_PROTOCOL *This,
+  IN OUT VOID              *InquiryData,
+  IN OUT UINT32            *InquiryDataSize
+  );
+
+EFI_STATUS
+EFIAPI
+MshcDiskInfoIdentify (
+  IN EFI_DISK_INFO_PROTOCOL *This,
+  IN OUT VOID              *IdentifyData,
+  IN OUT UINT32            *IdentifyDataSize
+  );
+
+EFI_STATUS
+EFIAPI
+MshcDiskInfoSenseData (
+  IN EFI_DISK_INFO_PROTOCOL *This,
+  IN OUT VOID              *SenseData,
+  IN OUT UINT32            *SenseDataSize,
+  OUT UINT8                *SenseDataNumber
+  );
+
+EFI_STATUS
+EFIAPI
+MshcDiskInfoWhichIde (
+  IN EFI_DISK_INFO_PROTOCOL *This,
+  OUT UINT32               *IdeChannel,
+  OUT UINT32               *IdeDevice
+  );
 
 /**
   Works out how many Blocks the Card holds from its CSD.

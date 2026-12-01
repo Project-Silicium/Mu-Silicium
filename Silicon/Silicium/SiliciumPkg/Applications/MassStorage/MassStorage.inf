@@ -13,7 +13,6 @@
   MdePkg/MdePkg.dec
   MsGraphicsPkg/MsGraphicsPkg.dec
   SiliciumPkg/SiliciumPkg.dec
-  QcomPkg/QcomPkg.dec
 
 [LibraryClasses]
   DebugLib

@@ -1388,18 +1388,147 @@ UfsBlockReset (
 }
 
 STATIC
+EFI_STATUS
+UfsCacheInquiry (IN OUT UFS_LUN_DEV *Dev)
+{
+  EFI_STATUS      Status;
+  ScsiCommandMeta Cmd;
+  UINT8          *Buffer;
+
+  Buffer = AllocateAlignedPages (1, SIZE_4KB);
+  if (Buffer == NULL) {
+    return EFI_OUT_OF_RESOURCES;
+  }
+
+  ZeroMem (Buffer, SIZE_4KB);
+  ZeroMem (&Cmd, sizeof (Cmd));
+  Cmd.Cdb[0] = SCSI_OP_INQUIRY;
+  Cmd.Cdb[4] = UFS_INQUIRY_LENGTH;
+  Cmd.Buf = Buffer;
+  Cmd.DataLen = UFS_INQUIRY_LENGTH;
+  Cmd.Lun = Dev->Lun;
+  Status = UfsUtpCmdProcess (Dev->Ufs, &Cmd);
+  Dev->Ufs->ScsiCmd = NULL;
+  if (!EFI_ERROR (Status)) {
+    if (Cmd.Status != SCSI_STATUS_GOOD || Buffer[4] < UFS_INQUIRY_LENGTH - 5) {
+      Status = EFI_DEVICE_ERROR;
+    } else {
+      CopyMem (Dev->InquiryData, Buffer, sizeof (Dev->InquiryData));
+      Dev->InquiryValid = TRUE;
+    }
+  }
+
+  FreeAlignedPages (Buffer, 1);
+  return Status;
+}
+
+STATIC
+EFI_STATUS
+EFIAPI
+UfsDiskInfoInquiry (
+  IN EFI_DISK_INFO_PROTOCOL *This,
+  IN OUT VOID              *InquiryData,
+  IN OUT UINT32            *InquiryDataSize
+  )
+{
+  UFS_LUN_DEV *Dev;
+  UINT32       BufferSize;
+
+  if (This == NULL || InquiryDataSize == NULL) {
+    return EFI_INVALID_PARAMETER;
+  }
+
+  Dev = UFS_LUN_FROM_DISKINFO (This);
+  if (!Dev->InquiryValid) {
+    return EFI_NOT_FOUND;
+  }
+
+  BufferSize = *InquiryDataSize;
+  *InquiryDataSize = sizeof (Dev->InquiryData);
+  if (BufferSize < sizeof (Dev->InquiryData)) {
+    return EFI_BUFFER_TOO_SMALL;
+  }
+
+  if (InquiryData == NULL) {
+    return EFI_INVALID_PARAMETER;
+  }
+
+  CopyMem (InquiryData, Dev->InquiryData, sizeof (Dev->InquiryData));
+  return EFI_SUCCESS;
+}
+
+STATIC
+EFI_STATUS
+EFIAPI
+UfsDiskInfoIdentify (
+  IN EFI_DISK_INFO_PROTOCOL *This,
+  IN OUT VOID              *IdentifyData,
+  IN OUT UINT32            *IdentifyDataSize
+  )
+{
+  if (This == NULL || IdentifyDataSize == NULL) {
+    return EFI_INVALID_PARAMETER;
+  }
+
+  return EFI_NOT_FOUND;
+}
+
+STATIC
+EFI_STATUS
+EFIAPI
+UfsDiskInfoSenseData (
+  IN EFI_DISK_INFO_PROTOCOL *This,
+  IN OUT VOID              *SenseData,
+  IN OUT UINT32            *SenseDataSize,
+  OUT UINT8                *SenseDataNumber
+  )
+{
+  if (This == NULL || SenseDataSize == NULL || SenseDataNumber == NULL) {
+    return EFI_INVALID_PARAMETER;
+  }
+
+  return EFI_NOT_FOUND;
+}
+
+STATIC
+EFI_STATUS
+EFIAPI
+UfsDiskInfoWhichIde (
+  IN EFI_DISK_INFO_PROTOCOL *This,
+  OUT UINT32               *IdeChannel,
+  OUT UINT32               *IdeDevice
+  )
+{
+  if (This == NULL || IdeChannel == NULL || IdeDevice == NULL) {
+    return EFI_INVALID_PARAMETER;
+  }
+
+  return EFI_UNSUPPORTED;
+}
+
+STATIC
 EXYNOS_UFS_DEVICE_PATH *
 UfsBuildDevicePath (UINT8 Lun)
 {
-  EXYNOS_UFS_DEVICE_PATH *Dp = AllocateZeroPool (sizeof (EXYNOS_UFS_DEVICE_PATH));
+  STATIC CONST EFI_GUID *CONST LunGuids[] = {
+    &gEfiUfsLU0Guid, &gEfiUfsLU1Guid,
+    &gEfiUfsLU2Guid, &gEfiUfsLU3Guid,
+    &gEfiUfsLU4Guid, &gEfiUfsLU5Guid,
+    &gEfiUfsLU6Guid, &gEfiUfsLU7Guid
+  };
+  EXYNOS_UFS_DEVICE_PATH *Dp;
+
+  if (Lun >= ARRAY_SIZE (LunGuids))
+    return NULL;
+
+  Dp = AllocateZeroPool (sizeof (EXYNOS_UFS_DEVICE_PATH));
   if (!Dp)
     return NULL;
 
   Dp->VendorDp.Header.Type    = HARDWARE_DEVICE_PATH;
   Dp->VendorDp.Header.SubType = HW_VENDOR_DP;
-  SetDevicePathNodeLength (&Dp->VendorDp.Header, sizeof (VENDOR_DEVICE_PATH) + sizeof (UINT8));
-  CopyMem (&Dp->VendorDp.Guid, &gExynosUfsGuid, sizeof (EFI_GUID));
-  Dp->Lun = Lun;
+  SetDevicePathNodeLength (&Dp->VendorDp.Header, sizeof (VENDOR_DEVICE_PATH));
+  CopyMem (&Dp->VendorDp.Guid, LunGuids[Lun], sizeof (EFI_GUID));
 
   SetDevicePathEndNode (&Dp->End);
   return Dp;
@@ -1495,6 +1624,16 @@ InitUfsDriver (
     Dev->BlockIo.WriteBlocks = UfsWriteBlocks;
     Dev->BlockIo.FlushBlocks = UfsFlushBlocks;
 
+    CopyGuid (&Dev->DiskInfo.Interface, &gEfiDiskInfoUfsInterfaceGuid);
+    Dev->DiskInfo.Inquiry = UfsDiskInfoInquiry;
+    Dev->DiskInfo.Identify = UfsDiskInfoIdentify;
+    Dev->DiskInfo.SenseData = UfsDiskInfoSenseData;
+    Dev->DiskInfo.WhichIde = UfsDiskInfoWhichIde;
+    Status = UfsCacheInquiry (Dev);
+    if (EFI_ERROR (Status)) {
+      DEBUG ((EFI_D_WARN, "UFS LUN %d inquiry failed: %r\n", Lun, Status));
+    }
+
     DEBUG ((EFI_D_INFO, "UFS Well known lun[%d]   %llu MB\n", Lun, (BlkCnt * BlkSize) / (1024 * 1024)));
 
     Dp = UfsBuildDevicePath((UINT8)Lun);
@@ -1504,7 +1643,7 @@ InitUfsDriver (
       continue;
     }
 
-    Status = gBS->InstallMultipleProtocolInterfaces(&Handle, &gEfiBlockIoProtocolGuid, &Dev->BlockIo, &gEfiDevicePathProtocolGuid, Dp, NULL);
+    Status = gBS->InstallMultipleProtocolInterfaces(&Handle, &gEfiBlockIoProtocolGuid, &Dev->BlockIo, &gEfiDiskInfoProtocolGuid, &Dev->DiskInfo, &gEfiDevicePathProtocolGuid, Dp, NULL);
 
     if (EFI_ERROR (Status)) {
       DEBUG ((EFI_D_ERROR, "UFS LUN %d Failed to DiskIO Protocol!\n", Lun));

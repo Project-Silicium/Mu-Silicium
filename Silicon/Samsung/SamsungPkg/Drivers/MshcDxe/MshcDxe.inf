@@ -11,6 +11,7 @@
   MshcDxe.c
   MshcHost.c
   MshcMmc.c
+  MshcDiskInfo.c
 
 [Packages]
   MdePkg/MdePkg.dec
@@ -34,7 +35,13 @@
   IoLib
   TimerLib
 
+[Guids]
+  gEfiDiskInfoSdMmcInterfaceGuid
+  gEfiEmmcUserPartitionGuid
+  gEfiSdRemovableGuid
+
 [Protocols]
+  gEfiDiskInfoProtocolGuid
   gEfiBlockIoProtocolGuid
   gEfiDevicePathProtocolGuid
 

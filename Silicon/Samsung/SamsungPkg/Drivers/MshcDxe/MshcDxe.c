@@ -24,9 +24,6 @@
 
 #include "MshcDxe.h"
 
-STATIC CONST EFI_GUID mMshcDevicePathGuid =
-  { 0x1e2d5d8e, 0x7c4a, 0x4f19, { 0x9a, 0x6b, 0x30, 0x88, 0x21, 0x4d, 0xc1, 0x02 } };
-
 STATIC
 EFI_STATUS
 MshcSendAppCmd (
@@ -886,9 +883,7 @@ MshcEntryPoint (
 
     Instance->DevicePath.Mmc.Header.Type    = HARDWARE_DEVICE_PATH;
     Instance->DevicePath.Mmc.Header.SubType = HW_VENDOR_DP;
-    SetDevicePathNodeLength (&Instance->DevicePath.Mmc.Header, sizeof (VENDOR_DEVICE_PATH) + sizeof (UINT8));
-    CopyGuid (&Instance->DevicePath.Mmc.Guid, &mMshcDevicePathGuid);
-    Instance->DevicePath.Controller = (UINT8)Index;
+    SetDevicePathNodeLength (&Instance->DevicePath.Mmc.Header, sizeof (VENDOR_DEVICE_PATH));
     SetDevicePathEndNode (&Instance->DevicePath.End);
 
     Status = MshcBoardInit (Index, &Instance->Controller.Host);
@@ -920,10 +915,21 @@ MshcEntryPoint (
     Instance->Media.ReadOnly       = MshcBoardIsReadOnly (&Instance->Controller.Host);
     Instance->Media.LastBlock      = Instance->CardInfo.NumBlocks - 1;
 
+    CopyGuid (&Instance->DevicePath.Mmc.Guid,
+              (Instance->CardInfo.CardType == MMC_CARD) ? &gEfiEmmcUserPartitionGuid : &gEfiSdRemovableGuid);
+
+    CopyGuid (&Instance->DiskInfo.Interface, &gEfiDiskInfoSdMmcInterfaceGuid);
+    Instance->DiskInfo.Inquiry   = MshcDiskInfoInquiry;
+    Instance->DiskInfo.Identify  = MshcDiskInfoIdentify;
+    Instance->DiskInfo.SenseData = MshcDiskInfoSenseData;
+    Instance->DiskInfo.WhichIde  = MshcDiskInfoWhichIde;
+
     Status = gBS->InstallMultipleProtocolInterfaces (
                     &Instance->Handle,
                     &gEfiBlockIoProtocolGuid,
                     &Instance->BlockIo,
+                    &gEfiDiskInfoProtocolGuid,
+                    &Instance->DiskInfo,
                     &gEfiDevicePathProtocolGuid,
                     &Instance->DevicePath,
                     NULL);

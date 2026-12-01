@@ -1,5 +1,6 @@
 #include <Protocol/BlockIo.h>
 #include <Protocol/DevicePath.h>
+#include <Protocol/DiskInfo.h>
 
 #ifndef UFS_DXE_H_
 #define UFS_DXE_H_
@@ -57,8 +58,10 @@
 #define PWR_LOCAL       1
 
 // BlockIo
+#define UFS_INQUIRY_LENGTH 36
 #define UFS_LUN_SIGNATURE  SIGNATURE_32('U','F','S','L')
 #define UFS_LUN_FROM_BLOCKIO(a) CR(a, UFS_LUN_DEV, BlockIo, UFS_LUN_SIGNATURE)
+#define UFS_LUN_FROM_DISKINFO(a) CR(a, UFS_LUN_DEV, DiskInfo, UFS_LUN_SIGNATURE)
 
 enum {
   OCS_SUCCESS = 0x0,
@@ -225,18 +228,15 @@ enum {
 // BlockIo
 typedef struct {
   VENDOR_DEVICE_PATH        VendorDp;
-  UINT8                     Lun;
   EFI_DEVICE_PATH_PROTOCOL  End;
 } EXYNOS_UFS_DEVICE_PATH;
-
-STATIC EFI_GUID gExynosUfsGuid = {
-  0x5F2C8E91, 0x7A3D, 0x4B6E,
-  {0x9C, 0x14, 0xF0, 0x2A, 0x68, 0xB7, 0x3D, 0xC1}
-};
 
 typedef struct {
   UINT32 Signature;
   EFI_BLOCK_IO_PROTOCOL BlockIo;
+  EFI_DISK_INFO_PROTOCOL DiskInfo;
+  UINT8 InquiryData[UFS_INQUIRY_LENGTH];
+  BOOLEAN InquiryValid;
   EFI_BLOCK_IO_MEDIA Media;
   struct UfsHost *Ufs;
   UINT32 Lun;

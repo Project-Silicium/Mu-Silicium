@@ -34,7 +34,6 @@
   # BDS Libraries
   #
   DeviceBootManagerLib|QcomPkg/Library/PlatformBootManagerLib/PlatformBootManagerLib.inf
-  PlatformBootOptionsLib|QcomPkg/Library/PlatformBootOptionsLib/PlatformBootOptionsLib.inf
   ErrataPatchesLib|QcomPkg/Library/ErrataPatchesLib/ErrataPatchesLib.inf
 
   #
@@ -53,8 +52,3 @@
   # Custom Drivers
   #
   QcomPkg/Drivers/DisplayReEnablerDxe/DisplayReEnablerDxe.inf
-
-  #
-  # Custom Apps
-  #
-  QcomPkg/Applications/MassStorage/MassStorage.inf
