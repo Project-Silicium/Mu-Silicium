@@ -918,10 +918,18 @@ MshcEntryPoint (
     CopyGuid (&Instance->DevicePath.Mmc.Guid,
               (Instance->CardInfo.CardType == MMC_CARD) ? &gEfiEmmcUserPartitionGuid : &gEfiSdRemovableGuid);
 
+    CopyGuid (&Instance->DiskInfo.Interface, &gEfiDiskInfoSdMmcInterfaceGuid);
+    Instance->DiskInfo.Inquiry   = MshcDiskInfoInquiry;
+    Instance->DiskInfo.Identify  = MshcDiskInfoIdentify;
+    Instance->DiskInfo.SenseData = MshcDiskInfoSenseData;
+    Instance->DiskInfo.WhichIde  = MshcDiskInfoWhichIde;
+
     Status = gBS->InstallMultipleProtocolInterfaces (
                     &Instance->Handle,
                     &gEfiBlockIoProtocolGuid,
                     &Instance->BlockIo,
+                    &gEfiDiskInfoProtocolGuid,
+                    &Instance->DiskInfo,
                     &gEfiDevicePathProtocolGuid,
                     &Instance->DevicePath,
                     NULL);
