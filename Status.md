@@ -433,19 +433,17 @@
 <tr><td>
 
 > [!IMPORTANT]
-> Only Windows PE boots.
+> Only 23H2 Windows Builds and Lower are able to Boot.
 
 | Feature              | Description  | State |
 |:---------------------|:-------------|:-----:|
-| Internal Storage     |              | ❌    |
-| Side Buttons         |              | ❌    |
+| Internal Storage     |              | ✅    |
+| Side Buttons         |              | ✅    |
 | Proximity Sensor     |              | ❌    |
 | Light Sensor         |              | ❌    |
 | Accelerometer Sensor |              | ❌    |
 | Compass Sensor       |              | ❌    | 
 | Gyroscope Sensor     |              | ❌    |
-| Fingerprint Sensor   |              | ❌    |
-| NFC Sensor           |              | ❌    |
 | Temperature Sensor   |              | ❌    |
 | Battery              |              | ❌    |
 | USB Host Mode        |              | ❌    |
@@ -454,7 +452,7 @@
 | Charging             |              | ❌    |
 | WLAN                 |              | ❌    |
 | CPU                  |              | ✅    |
-| Touchscreen          |              | ❌    |
+| Touchscreen          |              | ✅    |
 | Bluetooth            |              | ❌    |
 | GPS                  |              | ❌    |
 | Speakers             |              | ❌    |
@@ -463,7 +461,6 @@
 | Camera               |              | ❌    |
 | Mobile Data          |              | ❌    |
 | Display              |              | ✅    | 
-| Vibration            |              | ❌    |
 
 </td></tr>
 </table>
