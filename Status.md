@@ -5479,7 +5479,7 @@
 | Side Buttons       |                                          | ✅    |
 | USB Host Mode      |                                          | ❌    |
 | USB Device Mode    |                                          | ✅    |
-| USB Power Delivery |                                          | ❌    |
+| USB Power Delivery |                                          | ✅    |
 | Mass Storage       |                                          | ✅    |
 | SD Card            | Tries to Init non-existent eMMC instead? | ❌    |
 | Windows Boot       |                                          | ✅    |
