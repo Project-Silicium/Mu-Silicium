@@ -593,7 +593,7 @@
 | USB Power Delivery   |              | ❌    |
 | Charging             |              | ❌    |
 | WLAN                 |              | ❌    |
-| CPU                  | Only 1 Core  | ⚠️    |
+| CPU                  | 			  | ✅    |
 | Touchscreen          |              | ❌    |
 | Bluetooth            |              | ❌    |
 | GPS                  |              | ❌    |
