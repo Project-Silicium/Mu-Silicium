@@ -60,16 +60,16 @@
   #
   # SMBIOS
   #
-  gSiliciumPkgTokenSpaceGuid.PcdSmbiosProcessorModel|"Snapdragon (TM) 750G 5G @ 2.20 GHz"
+  gSiliciumPkgTokenSpaceGuid.PcdSmbiosProcessorModel|"Snapdragon (TM) 750G @ 2.20 GHz"
   gSiliciumPkgTokenSpaceGuid.PcdSmbiosProcessorPartNumber|"SM7225"
 
 [LibraryClasses]
   #
   # SEC Libraries
   #
-  PlatformSecLib|LagoonPkg/Library/PlatformSecLib/PlatformSecLib.inf
+  PlatformSecLib|LitoPkg/Library/PlatformSecLib/PlatformSecLib.inf
 
   #
   # ACPI Libraries
   #
-  AcpiTableUpdateLib|LagoonPkg/Library/AcpiTableUpdateLib/AcpiTableUpdateLib.inf
+  AcpiTableUpdateLib|LitoPkg/Library/AcpiTableUpdateLib/AcpiTableUpdateLib.inf
