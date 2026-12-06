@@ -2,7 +2,7 @@
 # Boot Shim Configs
 #
 [boot_shim]
-requires_kernel_header = true
+requires_kernel_header = false
 
 #
 # UEFI FD Configs
