@@ -15,7 +15,7 @@
 ################################################################################
 [Defines]
   PLATFORM_NAME                  = a30
-  PLATFORM_GUID                  = F54E021F-3F08-4971-9860-56892E7E78CB
+  PLATFORM_GUID                  = 16BE5E8E-920E-46B2-A7EB-37E73FAD5EDD
   PLATFORM_VERSION               = 0.1
   DSC_SPECIFICATION              = 0x00010005
   OUTPUT_DIRECTORY               = Build/a30Pkg
@@ -24,12 +24,6 @@
   SKUID_IDENTIFIER               = DEFAULT
   FLASH_DEFINITION               = a30Pkg/a30.fdf
   USE_CUSTOM_DISPLAY_DRIVER      = 0
-
-  #
-  # 0 = S5E7885
-  # 1 = S5E7904
-  #
-  SOC_TYPE                       = 1
 
 !include S5E7885Pkg/S5E7885Pkg.dsc.inc
 
