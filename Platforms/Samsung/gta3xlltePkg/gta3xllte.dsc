@@ -25,6 +25,12 @@
   FLASH_DEFINITION               = gta3xlltePkg/gta3xllte.fdf
   USE_CUSTOM_DISPLAY_DRIVER      = 0
 
+  #
+  # 0 = S5E7885
+  # 1 = S5E7904
+  #
+  SOC_TYPE                       = 1
+
 !include S5E7885Pkg/S5E7885Pkg.dsc.inc
 
 [PcdsFixedAtBuild]
