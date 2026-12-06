@@ -4413,7 +4413,7 @@
 
 ## Motorola Moto G 5G
 
-<img align="right" src="Resources/Pictures/Motorola-Moto-G-5G.png" width="500" alt="Preview">
+<img align="right" src="Resources/Pictures/Motorola-Moto-G-5G.png" width="400" alt="Preview">
 
 **State:** Inactive <br>
 **Codename:** kiev
