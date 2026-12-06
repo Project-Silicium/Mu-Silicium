@@ -575,13 +575,10 @@
 </tr>
 <tr><td>
 
-> [!IMPORTANT]
-> Only Windows PE boots.
-
 | Feature              | Description  | State |
 |:---------------------|:-------------|:-----:|
-| Internal Storage     |              | ❌    |
-| Side Buttons         |              | ❌    |
+| Internal Storage     |              | ✅    |
+| Side Buttons         |              | ✅    |
 | Proximity Sensor     |              | ❌    |
 | Light Sensor         |              | ❌    |
 | Accelerometer Sensor |              | ❌    |
