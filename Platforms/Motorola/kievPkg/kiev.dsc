@@ -25,7 +25,7 @@
   FLASH_DEFINITION               = kievPkg/kiev.fdf
   USE_CUSTOM_DISPLAY_DRIVER      = 0
 
-!include LitoPkg/LitoPkg.dsc.inc
+!include BitraPkg/BitraPkg.dsc.inc
 
 [PcdsFixedAtBuild]
   #

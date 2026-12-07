@@ -67,9 +67,9 @@
   #
   # SEC Libraries
   #
-  PlatformSecLib|LitoPkg/Library/PlatformSecLib/PlatformSecLib.inf
+  PlatformSecLib|BitraPkg/Library/PlatformSecLib/PlatformSecLib.inf
 
   #
   # ACPI Libraries
   #
-  AcpiTableUpdateLib|LitoPkg/Library/AcpiTableUpdateLib/AcpiTableUpdateLib.inf
+  AcpiTableUpdateLib|BitraPkg/Library/AcpiTableUpdateLib/AcpiTableUpdateLib.inf
