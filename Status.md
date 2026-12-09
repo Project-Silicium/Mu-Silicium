@@ -5561,37 +5561,37 @@
 <tr><th>Windows</th></tr>
 <tr><td>
 
-| Feature              | Description  | State |
-|:---------------------|:-------------|:-----:|
-| Internal Storage     |              | ✅    |
-| SD Card              |              | ❌    |
-| Side Buttons         |              | ❌    |
-| Proximity Sensor     |              | ❌    |
-| Light Sensor         |              | ❌    |
-| Accelerometer Sensor |              | ❌    |
-| Compass Sensor       |              | ❌    |
-| Gyroscope Sensor     |              | ❌    |
-| Fingerprint Sensor   |              | ❌    |
-| NFC Sensor           |              | ❌    |
-| Temperature Sensor   |              | ❌    |
-| Battery              |              | ❌    |
-| USB Host Mode        |              | ✅    |
-| USB Device Mode      |              | ❌    |
-| USB Power Delivery   |              | ✅    |
-| Charging             |              | ❌    |
-| WLAN                 |              | ❌    |
-| CPU                  |              | ✅    |
-| Touchscreen          |              | ❌    |
-| Bluetooth            |              | ❌    |
-| GPS                  |              | ❌    |
-| Speakers             |              | ❌    |
-| 3.5mm Audio Jack     |              | ❌    |
-| Microphone           |              | ❌    |
-| GPU                  |              | ❌    |
-| Camera               |              | ❌    |
-| Mobile Data          |              | ❌    |
-| Display              |              | ✅    |
-| Vibration            |              | ❌    |
+| Feature              | Description                                                   | State |
+|:---------------------|:--------------------------------------------------------------|:-----:|
+| Internal Storage     |                                                               |  ✅   |
+| SD Card              |                                                               |  ❌   |
+| Side Buttons         | Needs [drivers](https://github.com/NORTCHOT/woa-lime-drivers) |  ✅   |
+| Proximity Sensor     |                                                               |  ❌   |
+| Light Sensor         |                                                               |  ❌   |
+| Accelerometer Sensor |                                                               |  ❌   |
+| Compass Sensor       |                                                               |  ❌   |
+| Gyroscope Sensor     |                                                               |  ❌   |
+| Fingerprint Sensor   |                                                               |  ❌   |
+| NFC Sensor           |                                                               |  ❌   |
+| Temperature Sensor   |                                                               |  ❌   |
+| Battery              |                                                               |  ❌   |
+| USB Host Mode        |                                                               |  ✅   |
+| USB Device Mode      |                                                               |  ❌   |
+| USB Power Delivery   |                                                               |  ✅   |
+| Charging             |                                                               |  ❌   |
+| WLAN                 |                                                               |  ❌   |
+| CPU                  |                                                               |  ✅   |
+| Touchscreen          |                                                               |  ❌   |
+| Bluetooth            |                                                               |  ❌   |
+| GPS                  |                                                               |  ❌   |
+| Speakers             |                                                               |  ❌   |
+| 3.5mm Audio Jack     |                                                               |  ❌   |
+| Microphone           |                                                               |  ❌   |
+| GPU                  |                                                               |  ❌   |
+| Camera               |                                                               |  ❌   |
+| Mobile Data          |                                                               |  ❌   |
+| Display              |                                                               |  ✅   |
+| Vibration            |                                                               |  ❌   |
 
 </td></tr>
 </table>
