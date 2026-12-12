@@ -883,6 +883,41 @@
 
 </details>
 
+<details>
+<summary><b><strong>MediaTek Dimensity 7200 Devices</strong></b></summary>
+
+<br>
+
+<details>
+<summary><b><strong>NOTHING Devices</strong></b></summary>
+
+## NOTHING Phone (2a)
+
+<img align="right" src="Resources/Pictures/NOTHING-Phone-2a.png" width="400" alt="Preview">
+
+**State:** Inactive <br>
+**Codename:** pacman
+
+**Contributors:** [halal-beef](https://github.com/halal-beef/)
+
+### UEFI Status
+
+| Feature            | Description    | State |
+|:-------------------|:---------------|:-----:|
+| Display            |                | ✅    |
+| Internal Storage   |                | ❌    |
+| Side Buttons       |                | ✅    |
+| USB Host Mode      |                | ❌    |
+| USB Device Mode    |                | ❌    |
+| USB Power Delivery |                | ❌    |
+| SD Card            |                | ❌    |
+| Windows Boot       |                | ❌    |
+| Linux Boot         |                | ❌    |
+
+</details>
+
+</details>
+
 </details>
 
 ---

@@ -3,6 +3,7 @@
 #include <Library/MemoryMapHelperLib.h>
 #include <Library/SerialPortLib.h>
 #include <Library/TimerLib.h>
+#include <Library/PlatformFramebufferLib.h>
 
 #include "FrameBuffer.h"
 #include "Font.h"
@@ -274,6 +275,9 @@ SerialPortWrite (
 
   // Flush Frame Buffer
   WriteBackInvalidateDataCacheRange ((VOID *)FbBase, FbLength);
+
+  // Refresh Frame Buffer
+  RefreshFramebuffer ();
 
   return NumberOfBytes;
 }

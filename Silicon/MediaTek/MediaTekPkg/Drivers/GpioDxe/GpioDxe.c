@@ -111,10 +111,12 @@ GpioSetMode(
   IN UINT32 Mode)
 {
   UINT32 SetValue, ResetValue, Offset;
-  UINT32 ModeBits = (Mode << PIN_MODE_BIT (Pin));
+  UINT32 ModeBits;
 
-  if (Pin > gPlatformInfo.MaxPin)
+  if ((Pin > gPlatformInfo.MaxPin) || (Mode > gPlatformInfo.ModeMask))
     return EFI_INVALID_PARAMETER;
+
+  ModeBits = (Mode << PIN_MODE_BIT (Pin));
 
   Offset = gPlatformInfo.ModeOffset + PIN_MODE_OFFSET (Pin);
 
@@ -124,7 +126,7 @@ GpioSetMode(
 
   // Set new Mode
   SetValue |= ModeBits;
-  ResetValue |= (~ModeBits) & (0x7 << PIN_MODE_BIT (Pin));
+  ResetValue |= (~ModeBits) & (gPlatformInfo.ModeMask << PIN_MODE_BIT (Pin));
 
   // Write new Mode
   GpioWrite (Offset + gPlatformInfo.SetOffset, SetValue);

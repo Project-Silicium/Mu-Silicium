@@ -1,0 +1,7 @@
+#ifndef _PLATFORM_FRAMEBUFFER_LIB_H_
+#define _PLATFORM_FRAMEBUFFER_LIB_H_
+
+VOID
+RefreshFramebuffer (VOID);
+
+#endif /* _PLATFORM_FRAMEBUFFER_LIB_H_ */

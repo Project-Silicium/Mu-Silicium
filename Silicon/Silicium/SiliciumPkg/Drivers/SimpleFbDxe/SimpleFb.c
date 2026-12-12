@@ -5,6 +5,7 @@
 #include <Library/MemoryMapHelperLib.h>
 #include <Library/BaseMemoryLib.h>
 #include <Library/PcdLib.h>
+#include <Library/PlatformFramebufferLib.h>
 
 #include <Configuration/BootDevices.h>
 
@@ -70,6 +71,11 @@ FrameBufferGopBlt (
 
   // Draw to Frame Buffer
   Status = FrameBufferBlt (FrameBufferConfiguration, BltBuffer, BltOperation, SourceX, SourceY, DestinationX, DestinationY, Width, Height, Delta);
+
+  // Refresh Frame Buffer
+  if (!EFI_ERROR (Status) && (BltOperation != EfiBltVideoToBltBuffer)) {
+    RefreshFramebuffer ();
+  }
 
   // Restore TPL Level
   gBS->RestoreTPL (Tpl);

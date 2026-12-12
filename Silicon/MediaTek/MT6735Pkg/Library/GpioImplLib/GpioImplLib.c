@@ -7,5 +7,6 @@ MTK_GPIO_PLATFORM_INFO gPlatformInfo = {
   .DataOutOffset = 0x100,
   .DataInOffset  = 0x200,
   .ModeOffset    = 0x300,
+  .ModeMask      = 0x7,
   .MaxPin        = 203,
 };

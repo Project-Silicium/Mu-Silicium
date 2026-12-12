@@ -1,0 +1,26 @@
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = MT6363PmicDxe
+  FILE_GUID                      = 75CF7F63-A636-47FA-AD9C-0D1B28E43821
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = InitPmic
+
+[Sources]
+  MT6363PmicDxe.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  SiliciumPkg/SiliciumPkg.dec
+  MediaTekPkg/MediaTekPkg.dec
+
+[LibraryClasses]
+  UefiBootServicesTableLib
+  UefiDriverEntryPoint
+
+[Protocols]
+  gMediaTekSpmiProtocolGuid
+  gMediaTekPmicProtocolGuid
+
+[Depex]
+  gMediaTekSpmiProtocolGuid

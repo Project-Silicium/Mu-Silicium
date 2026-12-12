@@ -1,0 +1,2 @@
+VOID
+RefreshFramebuffer (VOID) {}
