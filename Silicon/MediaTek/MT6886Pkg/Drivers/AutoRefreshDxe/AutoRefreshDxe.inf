@@ -1,0 +1,43 @@
+[Defines]
+  INF_VERSION    = 0x00010005
+  BASE_NAME      = AutoRefreshDxe
+  FILE_GUID      = 58816857-D783-4A1C-A17D-2A0623D3E310
+  MODULE_TYPE    = DXE_DRIVER
+  VERSION_STRING = 1.0
+  ENTRY_POINT    = InitAutoRefresh
+
+[Sources]
+  AutoRefreshDxe.c
+  AutoRefreshMmu.c
+  AutoRefreshDxe.h
+  DsiRegisters.h
+  GceRegisters.h
+  MmInfraRegisters.h
+  MmuRegisters.h
+  MutexRegisters.h
+  OvlRegisters.h
+  SmiRegisters.h
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MediaTekPkg/MediaTekPkg.dec
+  SiliciumPkg/SiliciumPkg.dec
+
+[LibraryClasses]
+  ArmSmcLib
+  BaseLib
+  BaseMemoryLib
+  CacheMaintenanceLib
+  DebugLib
+  IoLib
+  MemoryMapHelperLib
+  TimerLib
+  UefiBootServicesTableLib
+  UefiDriverEntryPoint
+
+[Protocols]
+  gMediaTekClockProtocolGuid
+  gEfiGraphicsOutputProtocolGuid
+
+[Depex]
+  gMediaTekClockProtocolGuid AND gEfiGraphicsOutputProtocolGuid
