@@ -24,6 +24,7 @@
   MemoryMapHelperLib
   BaseMemoryLib
   PcdLib
+  PlatformFramebufferLib
 
 [FixedPcd]
   gSiliciumPkgTokenSpaceGuid.PcdFrameBufferWidth

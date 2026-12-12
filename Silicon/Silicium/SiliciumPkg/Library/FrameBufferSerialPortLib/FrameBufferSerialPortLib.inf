@@ -20,6 +20,7 @@
   CacheMaintenanceLib
   MemoryMapHelperLib
   TimerLib
+  PlatformFramebufferLib
 
 [FixedPcd]
   gSiliciumPkgTokenSpaceGuid.PcdFrameBufferWidth

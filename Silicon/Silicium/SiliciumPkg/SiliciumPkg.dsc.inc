@@ -222,6 +222,7 @@
   GraphicsConsoleHelperLib|PcBdsPkg/Library/GraphicsConsoleHelperLib/GraphicsConsoleHelper.inf
   DisplayDeviceStateLib|MsGraphicsPkg/Library/ColorBarDisplayDeviceStateLib/ColorBarDisplayDeviceStateLib.inf
   UiRectangleLib|MsGraphicsPkg/Library/BaseUiRectangleLib/BaseUiRectangleLib.inf
+  PlatformFramebufferLib|SiliciumNullPkg/Library/PlatformFramebufferLibNull/PlatformFramebufferLibNull.inf
 
   #
   # DXE Libraries
