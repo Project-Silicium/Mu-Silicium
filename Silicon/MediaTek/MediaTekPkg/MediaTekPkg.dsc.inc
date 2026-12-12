@@ -28,6 +28,11 @@
   RamManagerLib|MediaTekPkg/Library/RamManagerLib/RamManagerLib.inf
 
   #
+  # Power Management Libraries
+  #
+  PmicWrapperImplLib|MediaTekNullPkg/Library/PmicWrapperImplNullLib/PmicWrapperImplNullLib.inf
+
+  #
   # Storage Libraries
   #
   MsdcImplLib|MediaTekNullPkg/Library/MsdcImplNullLib/MsdcImplNullLib.inf
