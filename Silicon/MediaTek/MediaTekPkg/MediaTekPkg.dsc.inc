@@ -40,6 +40,7 @@
   # PMIC Libraries
   #
   PmicWrapperImplLib|MediaTekNullPkg/Library/PmicWrapperImplNullLib/PmicWrapperImplNullLib.inf
+  SpmiImplLib|MediaTekNullPkg/Library/SpmiImplNullLib/SpmiImplNullLib.inf
 
 [Components]
   #
