@@ -8,6 +8,7 @@ typedef struct {
   UINT32 DataOutOffset;
   UINT32 DataInOffset;
   UINT32 ModeOffset;
+  UINT32 ModeMask;
   UINT32 MaxPin;
 } MTK_GPIO_PLATFORM_INFO;
 
