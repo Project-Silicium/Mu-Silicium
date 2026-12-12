@@ -1,0 +1,14 @@
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = SpmiImplLib
+  FILE_GUID                      = EAE2FE1C-544E-4485-A9F5-9438FDF4C035
+  MODULE_TYPE                    = BASE
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = SpmiImplLib
+
+[Sources]
+  SpmiImplLib.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MediaTekPkg/MediaTekPkg.dec
