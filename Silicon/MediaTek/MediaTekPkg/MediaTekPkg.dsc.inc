@@ -36,6 +36,11 @@
   #
   MsdcImplLib|MediaTekNullPkg/Library/MsdcImplNullLib/MsdcImplNullLib.inf
 
+  #
+  # PMIC Libraries
+  #
+  PmicWrapperImplLib|MediaTekNullPkg/Library/PmicWrapperImplNullLib/PmicWrapperImplNullLib.inf
+
 [Components]
   #
   # Custom Drivers
