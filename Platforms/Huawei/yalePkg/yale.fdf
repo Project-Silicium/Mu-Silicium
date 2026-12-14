@@ -97,7 +97,7 @@ READ_LOCK_STATUS   = TRUE
   # Device Tree
   #INF EmbeddedPkg/Drivers/DtPlatformDxe/DtPlatformDxe.inf
   #FILE FREEFORM = 25462CDA-221F-47DF-AC1D-259CFAA4E326 {
-  #  SECTION RAW = yalePkg/FdtBlob/?.dtb
+  #  SECTION RAW = yalePkg/FdtBlob/hi3680-huawei-yale.dtb
   #  SECTION UI = "DeviceTreeBlob"
   #}
 
