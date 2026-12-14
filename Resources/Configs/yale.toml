@@ -23,6 +23,9 @@ append_dtb         = false
 #
 [boot_image]
 header_version = 1
-os_version     = "9.0.0"
-os_patch_level = "2019-11"
+base           = 0
+kernel_offset  = 0x00080000
+ramdisk_offset = 0x07c00000
+second_offset  = 0x00f00000
+tags_offset    = 0x07a00000
 
