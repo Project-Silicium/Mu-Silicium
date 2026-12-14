@@ -29,7 +29,7 @@
 
 [PcdsFixedAtBuild]
   gArmTokenSpaceGuid.PcdSystemMemoryBase|0x00000000
-  gArmTokenSpaceGuid.PcdSystemMemorySize|0xC0000000
+  gArmTokenSpaceGuid.PcdSystemMemorySize|0x180000000
 
   #
   # UEFI Stack
