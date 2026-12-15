@@ -21,11 +21,8 @@
   BaseMemoryLib
   MemoryAllocationLib
   MemoryMapHelperLib
-  ArmSmcLib
-  ArmHvcLib
   PcdLib
   IoLib
 
 [FixedPcd]
   gArmTokenSpaceGuid.PcdSystemMemoryBase
-  gArmTokenSpaceGuid.PcdSystemMemorySize
