@@ -9,6 +9,11 @@
 #define UIC_ARG_MIB_SEL(attr, sel) ((((attr) & 0xFFFF) << 16) | ((sel) & 0xFFFF))
 #define UIC_ARG_MIB(attr)           UIC_ARG_MIB_SEL(attr, 0)
 
+//
+// Platform Quirks
+//
+#define UFSHCD_QUIRK_GET_GENERRCODE_DIRECT BIT11
+
 typedef struct
 {
   UINT8 Cdb[16];
