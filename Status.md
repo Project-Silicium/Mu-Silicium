@@ -4834,6 +4834,124 @@
 </details>
 
 <details>
+<summary><b><strong>Snapdragon 710/712 Devices</strong></b></summary>
+
+<br>
+
+<details>
+<summary><b><strong>Xiaomi Devices</strong></b></summary>
+
+## Xiaomi Mi 9 SE
+
+<img align="right" src="Resources/Pictures/Xiaomi-Mi-9-SE.jpg" width="425" alt="Preview">
+
+**State:** Active <br>
+**Codename:** grus <br>
+**Models:** 2
+
+**Contributors:** [jasonz1234](https://github.com/jasonz1234/)
+
+### UEFI Status
+
+| Feature            | Description       | State |
+|:-------------------|:------------------|:-----:|
+| Display            |                   | ✅    |
+| Internal Storage   |                   | ❔    |
+| Side Buttons       |PWR doesn't work   | ⚠️    |
+| USB Host Mode      |                   | ❔    |
+| USB Device Mode    |                   | ❔    |
+| USB Power Delivery |                   | ❔    |
+| Mass Storage       |                   | ❔    |
+| SD Card            |N/A                | ❌    |
+| Windows Boot       |                   | ❔    |
+| Linux Boot         |                   | ❔    |
+
+### OS Status
+
+<table>
+<tr><th>Windows</th><th>Linux</th></tr>
+<tr><td>
+
+> [!IMPORTANT]
+> NOT tested no drivers!
+
+| Feature              | Description              | State |
+|:---------------------|:-------------------------|:-----:|
+| Internal Storage     |                          | ❔    |
+| SD Card              |N/A                       | ❌    |
+| Side Buttons         |                          | ❔    |
+| Proximity Sensor     |                          | ❔    |
+| Light Sensor         |                          | ❔    |
+| Accelerometer Sensor |                          | ❔    |
+| Compass Sensor       |                          | ❔    |
+| Gyroscope Sensor     |                          | ❔    |
+| Fingerprint Sensor   |                          | ❔    |
+| NFC Sensor           |                          | ❔    |
+| Battery              |                          | ❔    |
+| USB Host Mode        |                          | ❔    |
+| USB Device Mode      |                          | ❔    |
+| USB Power Delivery   |                          | ❔    |
+| Charging             |                          | ❔    |
+| WLAN                 |                          | ❔    |
+| CPU                  |                          | ❔    |
+| Touchscreen          |                          | ❔    |
+| Bluetooth            |                          | ❔    |
+| GPS                  |                          | ❔    |
+| Speakers             |                          | ❔    |
+| 3.5mm Audio Jack     |                          | ❔    |
+| Microphone           |                          | ❔    |
+| GPU                  |                          | ❔    |
+| Camera               |                          | ❔    |
+| Mobile Data          |                          | ❔    |
+| Display              |                          | ❔    |
+| Vibration            |                          | ❔    |
+
+</td><td>
+
+> [!IMPORTANT]
+> NOT tested!
+
+| Feature              | Description | State |
+|:---------------------|:------------|:-----:|
+| Internal Storage     |             | ❔    |
+| SD Card              |N/A          | ❌    |
+| Side Buttons         |             | ❔    |
+| Proximity Sensor     |             | ❔    |
+| Light Sensor         |             | ❔    |
+| Accelerometer Sensor |             | ❔    |
+| Compass Sensor       |             | ❔    |
+| Gyroscope Sensor     |             | ❔    |
+| Fingerprint Sensor   |             | ❔    |
+| NFC Sensor           |             | ❔    |
+| Battery              |             | ❔    |
+| USB Host Mode        |             | ❔    |
+| USB Device Mode      |             | ❔    |
+| USB Power Delivery   |             | ❔    |
+| Charging             |             | ❔    |
+| WLAN                 |             | ❔    |
+| CPU                  |             | ❔    |
+| Touchscreen          |             | ❔    |
+| Bluetooth            |             | ❔    |
+| GPS                  |             | ❔    |
+| Speakers             |             | ❔    |
+| 3.5mm Audio Jack     |             | ❔    |
+| Microphone           |             | ❔    |
+| GPU                  |             | ❔    |
+| Camera               |             | ❔    |
+| Mobile Data          |             | ❔    |
+| Display              |             | ❔    |
+| Vibration            |             | ❔    |
+
+</td></tr>
+</table>
+
+</details>
+
+---
+
+</details>
+
+<details>
 <summary><b><strong>Snapdragon 695 Devices</strong></b></summary>
 
 <br>

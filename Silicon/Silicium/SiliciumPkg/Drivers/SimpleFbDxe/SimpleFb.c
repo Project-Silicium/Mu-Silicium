@@ -95,7 +95,11 @@ GetFrameBufferInfos (
 
   // Locate "Display Reserved" Memory Region
   LocateMemoryRegionByName ("Display Reserved", &FrameBufferRegion);
-  LocateMemoryRegionByName ("Display_Reserved", &FrameBufferRegion);
+
+  // Locate "Display Reserved" Memory Region
+  if (EFI_ERROR (LocateMemoryRegionByName ("Display Reserved", &FrameBufferRegion))) {
+    LocateMemoryRegionByName ("Display_Reserved", &FrameBufferRegion);
+  }
 
   // Verify Frame Buffer Region
   if (!FrameBufferRegion.Address) {
@@ -118,6 +122,9 @@ GetFrameBufferInfos (
 
   // Pass Frame Buffer Address
   *BaseAddress = FrameBufferRegion.Address;
+
+  //volatile UINT32 *Fb = (volatile UINT32 *)0x9C000000;
+  //for (UINTN i = 0; i < 1080 * 300; i++) { Fb[i] = 0x000000FF; }
 
   return EFI_SUCCESS;
 }
@@ -259,6 +266,8 @@ RegisterFrameBuffer (
   IN EFI_HANDLE        ImageHandle,
   IN EFI_SYSTEM_TABLE *SystemTable)
 {
+  //volatile UINT32 *Fb = (volatile UINT32 *)0x9C000000;
+  //for (UINTN i = 0; i < 1080 * 300; i++) { Fb[i] = 0x0000FF00; }
   EFI_STATUS           Status;
   EFI_PHYSICAL_ADDRESS BaseAddress;
   UINT32               Width;
