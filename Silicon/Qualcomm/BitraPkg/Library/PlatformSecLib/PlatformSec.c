@@ -33,7 +33,7 @@ PlatformInitialize ()
   DisableWatchDogTimer ();
 
   // Set MDP SIDs
-  CONST UINT16 MdpStreams[] = { 0x800, 0x801, 0x840, 0x841, 0xC00, 0xC01, 0xC40, 0xC41 };
+  CONST UINT16 MdpStreams[] = { 0x800, 0x801 };
 
   // Detach IOMMU Domains
   ArmSmmuDetach (MdpStreams, ARRAY_SIZE (MdpStreams));

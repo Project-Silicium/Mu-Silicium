@@ -31,7 +31,7 @@
   #
   # ACPI
   #
-  gEfiMdeModulePkgTokenSpaceGuid.PcdAcpiDefaultOemTableId|0x20204E4F4F47414C
+  gEfiMdeModulePkgTokenSpaceGuid.PcdAcpiDefaultOemTableId|0x2020204152544942
   gEfiMdeModulePkgTokenSpaceGuid.PcdAcpiDefaultOemRevision|0x7225
 
   #
@@ -53,11 +53,6 @@
   gArmTokenSpaceGuid.PcdArmArchTimerIntrNum|18
 
   #
-  # Shared RFS Area
-  #
-  gQcomPkgTokenSpaceGuid.PcdDestinationVmCount|2
-
-  #
   # SMBIOS
   #
   gSiliciumPkgTokenSpaceGuid.PcdSmbiosProcessorModel|"Snapdragon (TM) 750G @ 2.20 GHz"
@@ -68,8 +63,3 @@
   # SEC Libraries
   #
   PlatformSecLib|BitraPkg/Library/PlatformSecLib/PlatformSecLib.inf
-
-  #
-  # ACPI Libraries
-  #
-  AcpiTableUpdateLib|BitraPkg/Library/AcpiTableUpdateLib/AcpiTableUpdateLib.inf
