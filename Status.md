@@ -4390,6 +4390,45 @@
 </table>
 
 </details>
+---
+
+</details>
+
+<details>
+<summary><b><strong>Snapdragon 750G Devices</strong></b></summary>
+
+<br>
+
+</td></tr>
+</table>
+
+<details>
+<summary><b><strong>Motorola Devices</strong></b></summary>
+
+## Motorola Moto G 5G
+
+<img align="right" src="Resources/Pictures/Motorola-Moto-G-5G.png" width="400" alt="Preview">
+
+**State:** Inactive <br>
+**Codename:** kiev
+
+**Contributors:** [kdetechy-mp4](https://github.com/kdetechy-mp4/)
+
+### UEFI Status
+
+| Feature            | Description                         | State |
+|:-------------------|:------------------------------------|:-----:|
+| Display            |                                     | ✅    |
+| Internal Storage   |                                     | ✅    |
+| Side Buttons       |                                     | ✅    |
+| USB Host Mode      |                                     | ❌    |
+| USB Device Mode    |                                     | ✅    |
+| USB Power Delivery |                                     | ❌    |
+| Mass Storage       |                                     | ✅    |
+| Windows Boot       |                                     | ❌    |
+| Linux Boot         |                                     | ❌    |
+
+</details>
 
 ---
 
