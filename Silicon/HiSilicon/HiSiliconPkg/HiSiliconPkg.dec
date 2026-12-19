@@ -1,0 +1,11 @@
+[Defines]
+  DEC_SPECIFICATION                   = 0x00010005
+  PACKAGE_NAME                        = HiSiliconPkg
+  PACKAGE_GUID                        = 048D0765-5281-4B02-B6E0-AD8FEA63F845
+  PACKAGE_VERSION                     = 0.1
+
+[Includes]
+  Include                               # Root include for the package
+
+[Guids]
+  gHiSiliconPkgTokenSpaceGuid           = { 0x65078D04, 0x8152, 0x024B, { 0xB6, 0xE0, 0xAD, 0x8F, 0xEA, 0x63, 0xF8, 0x45 } }
