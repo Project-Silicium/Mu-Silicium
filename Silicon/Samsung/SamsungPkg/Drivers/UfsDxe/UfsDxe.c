@@ -907,6 +907,7 @@ UfsPmcCommon (
     DEBUG ((DEBUG_ERROR, "UFS Gear change failed, UPMCRS=0x%x\n", UPMCRS (Register)));
     return EFI_DEVICE_ERROR;
   }
+
   return EFI_SUCCESS;
 }
 
@@ -1054,7 +1055,8 @@ UfsInitInterface (
   }
 
   Status = UfsPmcCommon (Ufs, Pmd);
-  if (EFI_ERROR (Status))
+  // Worst way to handle this quirk but it works.
+  if (EFI_ERROR (Status) && !(Ufs->Quirks & UFSHCD_QUIRK_GET_GENERRCODE_DIRECT))
   {
     DEBUG((EFI_D_ERROR, "UFS power mode change failed\n"));
     return Status;
