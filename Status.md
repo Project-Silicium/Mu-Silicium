@@ -4425,7 +4425,8 @@
 | USB Device Mode    |                                     | ✅    |
 | USB Power Delivery |                                     | ❌    |
 | Mass Storage       |                                     | ✅    |
-| Windows Boot       |                                     | ❌    |
+| SD Card            |                                     | ✅    |
+| Windows Boot       | No ACPI tables yet.                 | ❌    |
 | Linux Boot         |                                     | ❌    |
 
 </details>
