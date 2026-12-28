@@ -1,0 +1,37 @@
+## @file
+# MediaTek ACPI ARM Parking Protocol v1 workaround for GZ.
+#
+# SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010019
+  BASE_NAME                      = MtkParkingProtocolDxe
+  FILE_GUID                      = 9E5C2B11-6D0B-4A67-B6A4-2C6B3B2E7D41
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = MtkParkingProtocolDxeInitialize
+
+[Sources]
+  MtkParkingProtocolDxe.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+
+[LibraryClasses]
+  ArmSmcLib
+  BaseLib
+  BaseMemoryLib
+  CacheMaintenanceLib
+  DebugLib
+  MemoryAllocationLib
+  UefiBootServicesTableLib
+  UefiDriverEntryPoint
+  UefiLib
+
+[Guids]
+  gEfiAcpiTableGuid
+  gEfiEventReadyToBootGuid
+
+[Depex]
+  TRUE

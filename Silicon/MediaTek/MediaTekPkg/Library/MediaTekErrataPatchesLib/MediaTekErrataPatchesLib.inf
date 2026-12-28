@@ -1,0 +1,23 @@
+## @file
+# MediaTek ErrataPatchesLib for GZ (EL1) SMP workaround.
+#
+# SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010019
+  BASE_NAME                      = MediaTekErrataPatchesLib
+  FILE_GUID                      = 3A7C9E12-4F5B-4821-B9D0-1E6F8A2C3D55
+  MODULE_TYPE                    = BASE
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = ErrataPatchesLib|DXE_DRIVER
+
+[Sources]
+  MediaTekErrataPatchesLib.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  SiliciumPkg/SiliciumPkg.dec
+
+[LibraryClasses]
+  DebugLib
