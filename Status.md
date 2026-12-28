@@ -3322,6 +3322,75 @@
 </td></tr>
 </table>
 
+## Xiaomi 12X
+
+**State:** Active <br>
+**Codename:** psyche <br>
+**Models:** 2
+
+**Contributors:** [standoff2jdm-droid](https://github.com/standoff2jdm-droid/)
+
+### UEFI Status
+
+| Feature            | Description                               | State |
+|:-------------------|:------------------------------------------|:-----:|
+| Display            |                                           | ✅    |
+| Internal Storage   | UFS 3.1                                   | ✅    |
+| Side Buttons       | Power, Vol+, Vol-                         | ✅    |
+| USB Host Mode      | Custom `PsycheOtgApp` (USB-OTG boot)      | ✅    |
+| USB Device Mode    |                                           | ❌    |
+| USB Power Delivery |                                           | ❌    |
+| Offline Charging   | Custom `PsycheChargerApp` (AMOLED UI)     | ✅    |
+| Mass Storage       |                                           | ❌    |
+| Windows Boot       | Untested                                  | ❌    |
+| Linux Boot         | Mainline Linux 7.3.0 (Alpine / Phosh)     | ✅    |
+
+### OS Status
+
+<table>
+<tr><th>Windows</th><th>Linux</th></tr>
+<tr><td>
+
+Untested
+
+</td><td>
+
+> [!IMPORTANT]
+> Linux Port & Docs: [xiaomi-psyche-mainline](https://github.com/standoff2jdm-droid/xiaomi-psyche-mainline)
+
+| Feature              | Description                                     | State |
+|:---------------------|:------------------------------------------------|:-----:|
+| Internal Storage     | UFS 3.1                                         | ✅    |
+| Side Buttons         | Power, Vol+, Vol-                               | ✅    |
+| Proximity Sensor     |                                                 | ❌    |
+| Light Sensor         | `tmd3719` (SLPI + `hexagonrpcd`)                | ✅    |
+| Accelerometer Sensor | `lsm6dso` + Phosh auto-rotation                 | ✅    |
+| Compass Sensor       | `ak991x`                                        | ✅    |
+| Gyroscope Sensor     | In SLPI registry; not exposed via `libssc` yet  | ⚠️    |
+| Fingerprint Sensor   |                                                 | ❌    |
+| NFC Sensor           |                                                 | ❌    |
+| Battery              | `bq27z561`                                      | ✅    |
+| USB Host Mode        | OTG boot                                        | ✅    |
+| USB Device Mode      |                                                 | ❌    |
+| USB Power Delivery   | Ready in DT; disabled during OTG flash boot     | ⚠️    |
+| Charging             | `PM8150B` SMB5                                  | ⚠️    |
+| WLAN                 | `QCA6390` (`ath11k_pci`)                        | ✅    |
+| CPU                  | SM8250-AC                                       | ✅    |
+| Touchscreen          | ST FTS521 (`psyche-fts-touch`)                  | ✅    |
+| Bluetooth            | `QCA6390` (BlueZ 5.88)                          | ✅    |
+| GPS                  |                                                 | ❌    |
+| Speakers             | Dual `CS35L41` Harman Kardon Stereo             | ✅    |
+| Microphone           | `WCD9380` (`AMIC1` / `AMIC5`)                   | ✅    |
+| GPU                  | Adreno 650 (Turnip GLES 3.2 / Vulkan 1.4)       | ✅    |
+| Hardware Video       | `qcom-venus` (`/dev/video0`, `/dev/video1`)     | ✅    |
+| Camera               |                                                 | ❌    |
+| Mobile Data          | External `SDX55M` (PCIe2)                       | ❌    |
+| Display              | 120 Hz AMOLED (`1-DSC` patch + `panel-l3a`)     | ✅    |
+| Vibration            | `AW8697` (`aw8695-haptics` + `feedbackd`)       | ✅    |
+
+</td></tr>
+</table>
+
 ## Xiaomi Poco F3 / Redmi K40 / Mi 11X
 
 <img align="right" src="Resources/Pictures/Xiaomi-Poco-F3.png" width="500" alt="Preview">
