@@ -99,11 +99,11 @@ READ_LOCK_STATUS   = TRUE
   INF QcomPkg/Drivers/IortDtDxe/IortDtDxe.inf
 
   # Device Tree
-  #INF EmbeddedPkg/Drivers/DtPlatformDxe/DtPlatformDxe.inf
-  #FILE FREEFORM = 25462CDA-221F-47DF-AC1D-259CFAA4E326 {
-  #  SECTION RAW = gts9wifiPkg/FdtBlob/sm8550-samsung-gts9wifi.dtb
-  #  SECTION UI = "Device Tree"
-  #}
+  INF EmbeddedPkg/Drivers/DtPlatformDxe/DtPlatformDxe.inf
+  FILE FREEFORM = 25462CDA-221F-47DF-AC1D-259CFAA4E326 {
+    SECTION RAW = gts9wifiPkg/FdtBlob/sm8550-samsung-gts9wifi.dtb
+    SECTION UI = "Device Tree"
+  }
 
   !include QcomPkg/Extra.fdf.inc
 

@@ -1,0 +1,2 @@
+REPO: https://github.com/nacht-de/linux-gts9wifi
+COMMIT: 17f18a50816096dbeb89324c2aa3848b33b5f104
