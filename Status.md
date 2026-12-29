@@ -983,17 +983,17 @@
 
 ### UEFI Status
 
-| Feature            | Description  | State |
-|:-------------------|:-------------|:-----:|
-| Display            |              | ✅    |
-| Internal Storage   |              | ✅    |
-| Side Buttons       |              | ✅    |
-| USB Host Mode      |              | ✅    |
-| USB Device Mode    |              | ✅    |
-| USB Power Delivery |              | ❌    |
-| Mass Storage       |              | ✅    |
-| Windows Boot       |              | ❌    |
-| Linux Boot         |              | ❌    |
+| Feature            | Description                                                  | State |
+|:-------------------|:-------------------------------------------------------------|:-----:|
+| Display            |                                                              | ✅    |
+| Internal Storage   |                                                              | ✅    |
+| Side Buttons       |                                                              | ✅    |
+| USB Host Mode      | Requires a USB drive connected before entering the boot menu | ✅    |
+| USB Device Mode    | USB roles cannot be switched at runtime                      | ✅    |
+| USB Power Delivery |                                                              | ❌    |
+| Mass Storage       |                                                              | ✅    |
+| Windows Boot       |                                                              | ❌    |
+| Linux Boot         |                                                              | ❌    |
 
 </details>
 
