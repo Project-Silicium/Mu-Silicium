@@ -5625,18 +5625,18 @@
 
 ### UEFI Status
 
-| Feature            | Description                              | State |
-|:-------------------|:-----------------------------------------|:-----:|
-| Display            |                                          | ✅    |
-| Internal Storage   |                                          | ✅    |
-| Side Buttons       |                                          | ✅    |
-| USB Host Mode      |                                          | ❌    |
-| USB Device Mode    |                                          | ✅    |
-| USB Power Delivery |                                          | ✅    |
-| Mass Storage       |                                          | ✅    |
-| SD Card            | Tries to Init non-existent eMMC instead? | ❌    |
-| Windows Boot       |                                          | ✅    |
-| Linux Boot         |                                          | ❌    |
+| Feature            | Description  | State |
+|:-------------------|:-------------|:-----:|
+| Display            |              | ✅    |
+| Internal Storage   |              | ✅    |
+| Side Buttons       |              | ✅    |
+| USB Host Mode      |              | ❌    |
+| USB Device Mode    |              | ✅    |
+| USB Power Delivery |              | ✅    |
+| Mass Storage       |              | ✅    |
+| SD Card            |              | ✅    |
+| Windows Boot       |              | ✅    |
+| Linux Boot         |              | ❌    |
 
 ### OS Status
 

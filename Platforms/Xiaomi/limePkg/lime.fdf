@@ -105,6 +105,9 @@ READ_LOCK_STATUS   = TRUE
   # USB Power
   INF KamortaPkg/Drivers/UsbPwrEnablerDxe/UsbPwrEnablerDxe.inf
 
+  # SD Power
+  INF limePkg/Drivers/SdPwrEnablerDxe/SdPwrEnablerDxe.inf
+
   !include QcomPkg/Extra.fdf.inc
 
 [FV.FVMAIN_COMPACT]

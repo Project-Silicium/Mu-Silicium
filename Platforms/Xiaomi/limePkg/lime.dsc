@@ -76,3 +76,8 @@
   # ACPI Tables
   #
   lime/AcpiTables.inf
+
+  #
+  # SD Power Enabler
+  #
+  limePkg/Drivers/SdPwrEnablerDxe/SdPwrEnablerDxe.inf

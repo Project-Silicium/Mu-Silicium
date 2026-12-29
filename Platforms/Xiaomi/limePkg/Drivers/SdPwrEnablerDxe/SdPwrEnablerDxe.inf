@@ -1,0 +1,28 @@
+[Defines]
+  INF_VERSION                    = 0x0010005
+  BASE_NAME                      = SdPwrEnablerDxe
+  FILE_GUID                      = E3D1B94D-2430-4E2E-B2E5-07324F04720D
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = EnableSdPwr
+
+[Sources]
+  SdPwrEnablerDxe.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  QcomPkg/QcomPkg.dec
+
+[LibraryClasses]
+  DebugLib
+  UefiDriverEntryPoint
+  UefiBootServicesTableLib
+
+[Guids]
+  gSdCardInitGuid
+
+[Protocols]
+  gEfiNpaProtocolGuid
+
+[Depex]
+  TRUE
