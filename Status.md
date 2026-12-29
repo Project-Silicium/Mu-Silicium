@@ -1596,7 +1596,7 @@
 **State:** Active <br>
 **Codename:** gts9wifi
 
-**Contributors:** [nacht20-de](https://github.com/nacht20-de)
+**Contributors:** [nacht-de](https://github.com/nacht-de)
 
 ### UEFI Status
 
@@ -1609,9 +1609,52 @@
 | USB Device Mode    |                                                      | ✅    |
 | USB Power Delivery |                                                      | ❌    |
 | Mass Storage       |                                                      | ✅    |
-| SD Card            |                                                      | ❔    |
+| SD Card            |                                                      | ✅    |
 | Windows Boot       |                                                      | ❌    |
-| Linux Boot         |                                                      | ❌    |
+| Linux Boot         |                                                      | ✅    |
+
+### OS Status
+
+<table>
+<tr><th>Linux</th></tr>
+<tr><td>
+
+> [!IMPORTANT]
+> Linux Requires: [Mainline Kernel](https://github.com/nacht-de/linux-gts9wifi).
+
+| Feature              | Description           | State |
+|:---------------------|:----------------------|:-----:|
+| Internal Storage     |                       | ✅    |
+| SD Card              |                       | ✅    |
+| Side Buttons         |                       | ✅    |
+| Light Sensor         |                       | ❌    |
+| Accelerometer Sensor |                       | ❌    |
+| Compass Sensor       |                       | ❌    |
+| Gyroscope Sensor     |                       | ❌    |
+| Hall Sensor          |                       | ✅    |
+| Fingerprint Sensor   |                       | ❌    |
+| Temperature Sensor   |                       | ✅    |
+| Battery              |                       | ✅    |
+| USB Host Mode        |                       | ❌    |
+| USB Device Mode      |                       | ✅    |
+| USB Power Delivery   |                       | ❌    |
+| Charging             | Up to 15 W            | ⚠️    |
+| WLAN                 |                       | ✅    |
+| CPU                  |                       | ✅    |
+| Touchscreen          |                       | ✅    |
+| S Pen                | No Tilt               | ⚠️    |
+| Bluetooth            |                       | ✅    |
+| GPS                  |                       | ❌    |
+| Speakers             | No Speaker Protection | ⚠️    |
+| Microphone           |                       | ✅    |
+| GPU                  |                       | ✅    |
+| Camera               | No Autofocus          | ⚠️    |
+| Flashlight           |                       | ✅    |
+| Display              |                       | ✅    |
+| Vibration            |                       | ✅    |
+
+</td></tr>
+</table>
 
 </details>
 
