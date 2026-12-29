@@ -28,4 +28,3 @@ kernel_offset  = 0x00080000
 ramdisk_offset = 0x07c00000
 second_offset  = 0x00f00000
 tags_offset    = 0x07a00000
-

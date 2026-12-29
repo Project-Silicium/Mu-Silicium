@@ -3,6 +3,7 @@
 #  Copyright (c) 2014, Linaro Limited. All rights reserved.
 #  Copyright (c) 2015 - 2020, Intel Corporation. All rights reserved.
 #  Copyright (c) 2018, Bingxing Wang. All rights reserved.
+#  Copyright (c) 2026, Project Silicium. All rights reserved.
 #  Copyright (c) Microsoft Corporation.
 #
 #  SPDX-License-Identifier: BSD-2-Clause-Patent
@@ -31,27 +32,20 @@
   #
   # ACPI
   #
-  gEfiMdeModulePkgTokenSpaceGuid.PcdAcpiDefaultOemTableId|0x2020544941525453
   gEfiMdeModulePkgTokenSpaceGuid.PcdAcpiDefaultOemRevision|0x6375
+  gEfiMdeModulePkgTokenSpaceGuid.PcdAcpiDefaultOemTableId|0x2020544941525453
 
   #
   # CPU
   #
-  gArmPlatformTokenSpaceGuid.PcdCoreCount|8
   gArmPlatformTokenSpaceGuid.PcdClusterCount|2
+  gArmPlatformTokenSpaceGuid.PcdCoreCount|8
 
   #
   # GIC
   #
-  gArmTokenSpaceGuid.PcdGicDistributorBase|0x0F200000
-  gArmTokenSpaceGuid.PcdGicRedistributorsBase|0x0F240000
-
-  #
-  # Timer
-  #
-  gArmTokenSpaceGuid.PcdArmArchTimerSecIntrNum|17
-  gArmTokenSpaceGuid.PcdArmArchTimerIntrNum|18
-  gArmTokenSpaceGuid.PcdArmArchTimerVirtIntrNum|30
+  gArmTokenSpaceGuid.PcdGicDistributorBase|0xF200000
+  gArmTokenSpaceGuid.PcdGicRedistributorsBase|0xF240000
 
   #
   # SMBIOS
@@ -59,8 +53,15 @@
   gSiliciumPkgTokenSpaceGuid.PcdSmbiosProcessorModel|"Snapdragon (TM) 695 @ 2.20 GHz"
   gSiliciumPkgTokenSpaceGuid.PcdSmbiosProcessorPartNumber|"SM6375"
 
-[LibraryClasses]
   #
-  # SEC Libraries
+  # Timer
+  #
+  gArmTokenSpaceGuid.PcdArmArchTimerIntrNum|18
+  gArmTokenSpaceGuid.PcdArmArchTimerSecIntrNum|17
+  gArmTokenSpaceGuid.PcdArmArchTimerVirtIntrNum|30
+
+[LibraryClasses.AARCH64.SEC]
+  #
+  # PrePi Libraries
   #
   PlatformSecLib|StraitPkg/Library/PlatformSecLib/PlatformSecLib.inf

@@ -1,6 +1,7 @@
 /**
-  Copyright (c) 2015-2018, 2020, The Linux Foundation. All rights reserved.
-  Copyright (c) 2022. Sunflower2333. All rights reserved.
+  Copyright (c) 2015 - 2018, 2020, The Linux Foundation. All rights reserved.
+  Copyright (c) 2022, Sunflower2333. All rights reserved.
+  Copyright (c) 2026, Project Silicium. All rights reserved.
 
   Redistribution and use in source and binary forms, with or without
   modification, are permitted provided that the following conditions are met:
@@ -58,12 +59,12 @@ HandleRamRange (
   // Map RAM Range
   Status = MapMemoryRegion (Base, Length, EfiConventionalMemory);
   if (EFI_ERROR (Status)) {
-    DEBUG ((EFI_D_ERROR, "Failed to Map RAM Range: 0x%p - 0x%p! Status = %r\n", Base, End, Status));
+    DEBUG ((EFI_D_ERROR, "Failed to Map RAM Range: 0x%llx - 0x%llx! Status = %r\n", Base, End, Status));
     return;
   }
 
   // Show Mapped RAM Range
-  DEBUG ((EFI_D_WARN, "Successfully Mapped RAM Range: 0x%p - 0x%p\n", Base, End));
+  DEBUG ((EFI_D_WARN, "Successfully Mapped RAM Range: 0x%llx - 0x%llx\n", Base, End));
 }
 
 VOID
@@ -190,9 +191,9 @@ ManageRam (
   IN EFI_HANDLE        ImageHandle,
   IN EFI_SYSTEM_TABLE *SystemTable)
 {
-  EFI_STATUS        Status;
-  EFI_MEMORY_RANGE *MemoryRange;
-  UINT8             MemoryRangeCount;
+  EFI_STATUS        Status           = EFI_SUCCESS;
+  EFI_MEMORY_RANGE *MemoryRange      = NULL;
+  UINT32            MemoryRangeCount = 0;
 
   // Get EFI Memory Map
   Status = GetEfiMemoryMap ();

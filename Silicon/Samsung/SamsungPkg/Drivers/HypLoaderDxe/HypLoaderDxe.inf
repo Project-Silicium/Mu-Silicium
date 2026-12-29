@@ -10,6 +10,7 @@
   HypLoader.c
 
 [Packages]
+  ArmPkg/ArmPkg.dec
   MdePkg/MdePkg.dec
   SamsungPkg/SamsungPkg.dec
 
@@ -25,7 +26,6 @@
 
 [FixedPcd]
   gSamsungPkgTokenSpaceGuid.PcdHypFile
-  gSamsungPkgTokenSpaceGuid.PcdVmmStackOffset
 
 [Depex]
   TRUE

@@ -3,6 +3,7 @@
 #  Copyright (c) 2014, Linaro Limited. All rights reserved.
 #  Copyright (c) 2015 - 2020, Intel Corporation. All rights reserved.
 #  Copyright (c) 2018, Bingxing Wang. All rights reserved.
+#  Copyright (c) 2026, Project Silicium. All rights reserved.
 #  Copyright (c) Microsoft Corporation.
 #
 #  SPDX-License-Identifier: BSD-2-Clause-Patent
@@ -31,18 +32,18 @@
   #
   # ACPI
   #
-  gEfiMdeModulePkgTokenSpaceGuid.PcdAcpiDefaultOemTableId|0x4C4150414E41414B
   gEfiMdeModulePkgTokenSpaceGuid.PcdAcpiDefaultOemRevision|0x8850
+  gEfiMdeModulePkgTokenSpaceGuid.PcdAcpiDefaultOemTableId|0x4C4150414E41414B
 
   #
   # CPU
   #
+  gArmPlatformTokenSpaceGuid.PcdClusterCount|2
 !if $(SOC_TYPE) != 1
   gArmPlatformTokenSpaceGuid.PcdCoreCount|8
 !else
   gArmPlatformTokenSpaceGuid.PcdCoreCount|7
 !endif
-  gArmPlatformTokenSpaceGuid.PcdClusterCount|2
 
   #
   # GIC
@@ -53,26 +54,20 @@
   #
   # SMBIOS
   #
-!if $(SOC_TYPE) != 2
-  gSiliciumPkgTokenSpaceGuid.PcdSmbiosProcessorModel|"Snapdragon (TM) 8 Elite Gen 5 @ 4.74 GHz"
-!if $(SOC_TYPE) == 0
-  gSiliciumPkgTokenSpaceGuid.PcdSmbiosProcessorPartNumber|"SM8850-AC"
-!elseif $(SOC_TYPE) == 1
-  gSiliciumPkgTokenSpaceGuid.PcdSmbiosProcessorPartNumber|"SM8850-5-AC"
-!endif
-!else
+!if $(SOC_TYPE) == 2
   gSiliciumPkgTokenSpaceGuid.PcdSmbiosProcessorModel|"Snapdragon (TM) 8 Elite Gen 5 @ 4.60 GHz"
   gSiliciumPkgTokenSpaceGuid.PcdSmbiosProcessorPartNumber|"SM8850-1-AD"
+!else
+  gSiliciumPkgTokenSpaceGuid.PcdSmbiosProcessorModel|"Snapdragon (TM) 8 Elite Gen 5 @ 4.74 GHz"
+!if $(SOC_TYPE) == 1
+  gSiliciumPkgTokenSpaceGuid.PcdSmbiosProcessorPartNumber|"SM8850-5-AC"
+!else
+  gSiliciumPkgTokenSpaceGuid.PcdSmbiosProcessorPartNumber|"SM8850-AC"
+!endif
 !endif
 
-[LibraryClasses]
+[LibraryClasses.AARCH64.SEC]
   #
-  # SEC Libraries
+  # PrePi Libraries
   #
   PlatformSecLib|KaanapaliPkg/Library/PlatformSecLib/PlatformSecLib.inf
-
-[Components]
-  #
-  # Custom Drivers
-  #
-  QcomPkg/Drivers/IortDtDxe/IortDtDxe.inf

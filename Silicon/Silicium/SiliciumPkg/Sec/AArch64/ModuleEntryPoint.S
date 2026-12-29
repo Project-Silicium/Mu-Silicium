@@ -1,5 +1,7 @@
 //
 // Copyright (c) 2011 - 2025, Arm Limited. All rights reserved.
+// Copyright (c) 2026, Project Silicium. All rights reserved.
+//
 // SPDX-License-Identifier: BSD-2-Clause-Patent
 //
 
@@ -7,41 +9,39 @@
 
 #include <Library/ArmLib.h>
 
-//
-// SCTRL_EL1 Bits
-//
-.set CTRL_SPAN_BIT, BIT23
-
 ASM_FUNC (_ModuleEntryPoint)
   // Do Platform Specific Initialization
   bl    ASM_PFX (PlatformAssemblyInitialize)
 
-  // Disable SPAN
-  EL1_OR_EL2 (x0)
-1:mrs   x0, sctlr_el1
-  orr   x0, x0, #CTRL_SPAN_BIT
-  msr   sctlr_el1, x0
-2:nop
+  // Disable Interrupts, CPU Caches & MMU
+  bl    ASM_PFX (ArmDisableInterrupts)
+  bl    ASM_PFX (ArmDisableCachesAndMmu)
+
+  // Invalidate I-Cache & TLB
+  bl    ASM_PFX (ArmInvalidateInstructionCache)
+  bl    ASM_PFX (ArmInvalidateTlb)
 
   // Enable Floating Point
   bl    ASM_PFX (ArmEnableVFP)
 
-  // Setup Exception Vector
+  // Setup EL Exception Levels
   EL1_OR_EL2 (x0)
 1:bl    ASM_PFX (SetupExceptionLevel1)
-  b     ASM_PFX (MainEntryPoint)
+  b     ASM_PFX (SetupStackPointer)
 2:bl    ASM_PFX (SetupExceptionLevel2)
-  b     ASM_PFX (MainEntryPoint)
+  b     ASM_PFX (SetupStackPointer)
 
-ASM_PFX (MainEntryPoint):
+ASM_PFX (SetupStackPointer):
+  // Set Stack Pointer to current EL
+  msr   SPSel, #1
+  isb
+
   // Get Stack Details
   MOV64 (x0, FixedPcdGet64 (PcdCPUCoresStackBase))
   MOV32 (x1, FixedPcdGet32 (PcdCPUCorePrimaryStackSize))
 
-  // Set Stack End Address
-  add   x2, x0, x1
-
   // Set Stack Pointer
+  add   x2, x0, x1
   mov   sp, x2
 
   // Clear Stack
@@ -49,6 +49,11 @@ ASM_PFX (MainEntryPoint):
 0:stp   x3, x3, [x0], #16
   cmp   x0, x2
   b.lt  0b
+
+ASM_PFX (EnterSecEntry):
+  // Re-Enable CPU Caches
+  bl    ASM_PFX (ArmEnableInstructionCache)
+  bl    ASM_PFX (ArmEnableDataCache)
 
   // Set Jump Location
   ldr   x0, =ASM_PFX (SecEntry)
@@ -59,5 +64,6 @@ ASM_PFX (MainEntryPoint):
   // Jump to C Code
   blr   x0
 
-  // Do Infinite Spin
-  b     .
+  // Infinite Loop
+0:wfi
+  b     0b

@@ -3,6 +3,7 @@
 #  Copyright (c) 2014, Linaro Limited. All rights reserved.
 #  Copyright (c) 2015 - 2020, Intel Corporation. All rights reserved.
 #  Copyright (c) 2018, Bingxing Wang. All rights reserved.
+#  Copyright (c) 2026, Project Silicium. All rights reserved.
 #  Copyright (c) Microsoft Corporation.
 #
 #  SPDX-License-Identifier: BSD-2-Clause-Patent
@@ -23,20 +24,20 @@
   #
   # ACPI
   #
-  gEfiMdeModulePkgTokenSpaceGuid.PcdAcpiDefaultOemTableId|0x2020303836334948
   gEfiMdeModulePkgTokenSpaceGuid.PcdAcpiDefaultOemRevision|0x3680
+  gEfiMdeModulePkgTokenSpaceGuid.PcdAcpiDefaultOemTableId|0x2020303836334948
 
   #
   # CPU
   #
-  gArmPlatformTokenSpaceGuid.PcdCoreCount|8
   gArmPlatformTokenSpaceGuid.PcdClusterCount|2
+  gArmPlatformTokenSpaceGuid.PcdCoreCount|8
 
   #
   # GIC
   #
-  gArmTokenSpaceGuid.PcdGicDistributorBase|0xea000000
-  gArmTokenSpaceGuid.PcdGicRedistributorsBase|0xea040000
+  gArmTokenSpaceGuid.PcdGicDistributorBase|0xEA000000
+  gArmTokenSpaceGuid.PcdGicRedistributorsBase|0xEA040000
 
   #
   # SMBIOS
@@ -44,8 +45,8 @@
   gSiliciumPkgTokenSpaceGuid.PcdSmbiosProcessorModel|"HiSilicon Kirin (TM) 980 @ 2.60 GHz"
   gSiliciumPkgTokenSpaceGuid.PcdSmbiosProcessorPartNumber|"Hi3680"
 
-[LibraryClasses]
+[LibraryClasses.AARCH64.SEC]
   #
-  # SEC Libraries
+  # PrePi Libraries
   #
   PlatformSecLib|Hi3680Pkg/Library/PlatformSecLib/PlatformSecLib.inf

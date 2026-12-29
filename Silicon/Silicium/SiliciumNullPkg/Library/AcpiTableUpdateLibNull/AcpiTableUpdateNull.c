@@ -2,7 +2,7 @@
 #include <Library/AcpiTableUpdateLib.h>
 
 VOID
-UpdateAcpiTables ()
+UpdateAcpiTables (VOID)
 {
   // Do Nothing
 }

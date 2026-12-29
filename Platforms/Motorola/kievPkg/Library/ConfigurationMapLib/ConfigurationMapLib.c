@@ -36,7 +36,7 @@ gConfigurationDescriptor[] = {
   {"EnableUefiSecAppDebugLogDump", 0x0},
   {"AllowNonPersistentVarsInRetail", 0x1},
   {"EnableThreadDispOpti", 0x0},
-  {"MinidumpTALoadingCfg", 0x0},
+  {"MinidumpTALoadingCfg", 0x0}
 };
 
 VOID

@@ -3,6 +3,7 @@
 #  Copyright (c) 2014, Linaro Limited. All rights reserved.
 #  Copyright (c) 2015 - 2020, Intel Corporation. All rights reserved.
 #  Copyright (c) 2018, Bingxing Wang. All rights reserved.
+#  Copyright (c) 2026, Project Silicium. All rights reserved.
 #  Copyright (c) Microsoft Corporation.
 #
 #  SPDX-License-Identifier: BSD-2-Clause-Patent
@@ -31,14 +32,18 @@
   #
   # ACPI
   #
-  gEfiMdeModulePkgTokenSpaceGuid.PcdAcpiDefaultOemTableId|0x20202049414E414C
   gEfiMdeModulePkgTokenSpaceGuid.PcdAcpiDefaultOemRevision|0x8650
+  gEfiMdeModulePkgTokenSpaceGuid.PcdAcpiDefaultOemTableId|0x20202049414E414C
 
   #
   # CPU
   #
-  gArmPlatformTokenSpaceGuid.PcdCoreCount|8          # Q Variants have 6 Cores.
   gArmPlatformTokenSpaceGuid.PcdClusterCount|4
+!if ($(SOC_TYPE) == 1 || $(SOC_TYPE) == 3)
+  gArmPlatformTokenSpaceGuid.PcdCoreCount|6
+!else
+  gArmPlatformTokenSpaceGuid.PcdCoreCount|8
+!endif
 
   #
   # GIC
@@ -49,14 +54,7 @@
   #
   # SMBIOS
   #
-!if ($(SOC_TYPE) == 0 || $(SOC_TYPE) == 1)
-  gSiliciumPkgTokenSpaceGuid.PcdSmbiosProcessorModel|"Snapdragon (TM) 8 Gen 3 @ 3.00 GHz"
-!if $(SOC_TYPE) == 0
-  gSiliciumPkgTokenSpaceGuid.PcdSmbiosProcessorPartNumber|"SM8650-AA"
-!elseif $(SOC_TYPE) == 1
-  gSiliciumPkgTokenSpaceGuid.PcdSmbiosProcessorPartNumber|"SM8650-Q-AA"
-!endif
-!elseif ($(SOC_TYPE) == 2 || $(SOC_TYPE) == 3)
+!if ($(SOC_TYPE) == 2 || $(SOC_TYPE) == 3)
   gSiliciumPkgTokenSpaceGuid.PcdSmbiosProcessorModel|"Snapdragon (TM) 8 Gen 3 @ 3.30 GHz"
 !if $(SOC_TYPE) == 2
   gSiliciumPkgTokenSpaceGuid.PcdSmbiosProcessorPartNumber|"SM8650-AB"
@@ -66,16 +64,17 @@
 !elseif $(SOC_TYPE) == 4
   gSiliciumPkgTokenSpaceGuid.PcdSmbiosProcessorModel|"Snapdragon (TM) 8 Gen 3 @ 3.40 GHz"
   gSiliciumPkgTokenSpaceGuid.PcdSmbiosProcessorPartNumber|"SM8650-AC"
+!else
+  gSiliciumPkgTokenSpaceGuid.PcdSmbiosProcessorModel|"Snapdragon (TM) 8 Gen 3 @ 3.00 GHz"
+!if $(SOC_TYPE) == 1
+  gSiliciumPkgTokenSpaceGuid.PcdSmbiosProcessorPartNumber|"SM8650-Q-AA"
+!else
+  gSiliciumPkgTokenSpaceGuid.PcdSmbiosProcessorPartNumber|"SM8650-AA"
+!endif
 !endif
 
-[LibraryClasses]
+[LibraryClasses.AARCH64.SEC]
   #
-  # SEC Libraries
+  # PrePi Libraries
   #
   PlatformSecLib|LanaiPkg/Library/PlatformSecLib/PlatformSecLib.inf
-
-[Components]
-  #
-  # Custom Drivers
-  #
-  QcomPkg/Drivers/IortDtDxe/IortDtDxe.inf

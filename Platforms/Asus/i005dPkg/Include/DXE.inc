@@ -67,9 +67,6 @@
   INF Binaries/i005d/QcomPkg/Drivers/SPSSDxe/SPSSDxe.inf
   INF Binaries/i005d/QcomPkg/Drivers/IPCCDxe/IPCCDxe.inf
   INF Binaries/i005d/QcomPkg/Drivers/GLinkDxe/GLinkDxe.inf
-
-  INF MdeModulePkg/Universal/PrintDxe/PrintDxe.inf
-
   INF Binaries/i005d/QcomPkg/Drivers/SPIDxe/SPIDxe.inf
   INF Binaries/i005d/QcomPkg/Drivers/PmicGlinkDxe/PmicGlinkDxe.inf
   INF Binaries/i005d/QcomPkg/Drivers/UsbPwrCtrlDxe/UsbPwrCtrlDxe.inf

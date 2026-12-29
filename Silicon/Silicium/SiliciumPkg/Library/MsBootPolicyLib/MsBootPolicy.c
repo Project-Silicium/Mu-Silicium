@@ -1,5 +1,7 @@
 /**
-  Copyright (C) Microsoft Corporation. All rights reserved.
+  Copyright (c) Microsoft Corporation. All rights reserved.
+  Copyright (c) Project Silicium. All rights reserved.
+
   SPDX-License-Identifier: BSD-2-Clause-Patent
 **/
 
@@ -8,21 +10,21 @@
 
 BOOLEAN
 EFIAPI
-MsBootPolicyLibIsSettingsBoot ()
+MsBootPolicyLibIsSettingsBoot (VOID)
 {
   return FALSE;
 }
 
 BOOLEAN
 EFIAPI
-MsBootPolicyLibIsAltBoot ()
+MsBootPolicyLibIsAltBoot (VOID)
 {
   return FALSE;
 }
 
 EFI_STATUS
 EFIAPI
-MsBootPolicyLibClearBootRequests ()
+MsBootPolicyLibClearBootRequests (VOID)
 {
   return EFI_SUCCESS;
 }

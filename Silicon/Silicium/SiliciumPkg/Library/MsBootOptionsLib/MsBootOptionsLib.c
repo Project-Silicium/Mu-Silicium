@@ -1,5 +1,7 @@
 /**
-  Copyright (C) Microsoft Corporation. All rights reserved.
+  Copyright (c) Microsoft Corporation. All rights reserved.
+  Copyright (c) Project Silicium. All rights reserved.
+
   SPDX-License-Identifier: BSD-2-Clause-Patent
 **/
 
@@ -237,7 +239,7 @@ RegisterFvBootOption (
 
 VOID
 EFIAPI
-MsBootOptionsLibRegisterDefaultBootOptions ()
+MsBootOptionsLibRegisterDefaultBootOptions (VOID)
 {
   EFI_PLATFORM_BOOT_OPTION *BootOption;
   UINT8                     BootOptionCount;

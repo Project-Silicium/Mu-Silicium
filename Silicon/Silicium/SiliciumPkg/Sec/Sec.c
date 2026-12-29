@@ -1,12 +1,13 @@
 /**
-  Copyright (c) 2011-2017, ARM Limited. All rights reserved.
+  Copyright (c) 2011 - 2017, ARM Limited. All rights reserved.
+  Copyright (c) 2026, Project Silicium. All rights reserved.
+
   SPDX-License-Identifier: BSD-2-Clause-Patent
 **/
 
 #include <Library/PcdLib.h>
 #include <Library/DebugLib.h>
 #include <Library/PrePiLib.h>
-#include <Library/DebugAgentLib.h>
 #include <Library/BaseMemoryLib.h>
 #include <Library/SerialPortLib.h>
 #include <Library/PlatformSecLib.h>
@@ -23,29 +24,38 @@ STATIC
 VOID
 ClearFrameBuffer (VOID)
 {
-  EFI_MEMORY_REGION_DESCRIPTOR FrameBufferRegion;
+  EFI_STATUS                   Status;
+  EFI_MEMORY_REGION_DESCRIPTOR FbRegion;
 
-  // Locate "Display Reserved" Memory Region
-  LocateMemoryRegionByName ("Display Reserved", &FrameBufferRegion);
-  LocateMemoryRegionByName ("Display_Reserved", &FrameBufferRegion);
+  // Locate Frame Buffer Memory Region
+  Status = LocateMemoryRegionByName ("Display Reserved", &FbRegion);
+  if (EFI_ERROR (Status)) {
+    Status = LocateMemoryRegionByName ("Display_Reserved", &FbRegion);
+  }
 
   // Clear Memory Region
-  if (FrameBufferRegion.Address != 0 && FrameBufferRegion.Length != 0) {
-    ZeroMem ((VOID *)FrameBufferRegion.Address, FrameBufferRegion.Length);
+  if (!EFI_ERROR (Status)) {
+    ZeroMem ((VOID *)FbRegion.Address, FbRegion.Length);
   }
 }
 
 STATIC
 VOID
-PrintFirmwareVersion (VOID)
+PrintFirmwareDetails (VOID)
 {
-  // Clear Frame Buffer
-  ClearFrameBuffer ();
+  // Get System Details
+  CHAR8 *SystemManufacturer = FixedPcdGetPtr (PcdSmbiosSystemManufacturer);
+  CHAR8 *SystemModel        = FixedPcdGetPtr (PcdSmbiosSystemModel);
 
-  // Print UEFI Version Message
+  // Get Firmware Details
+  CHAR16 *FirmwareVersion   = (CHAR16 *)PcdGetPtr (PcdFirmwareVersionString);
+  CHAR8  *FirmwareBuildTime = __TIME__;
+  CHAR8  *FirmwareBuildDate = __DATE__;
+
+  // Print Firmware Details
   DEBUG ((EFI_D_WARN, "\n"));
-  DEBUG ((EFI_D_WARN, "Project Silicium for %a %a\n",            FixedPcdGetPtr (PcdSmbiosSystemManufacturer), FixedPcdGetPtr (PcdSmbiosSystemModel)));
-  DEBUG ((EFI_D_WARN, "Firmware Version %s Build at %a on %a\n", PcdGetPtr (PcdFirmwareVersionString), __TIME__, __DATE__));
+  DEBUG ((EFI_D_WARN, "Project Silicium for %a %a\n",         SystemManufacturer, SystemModel));
+  DEBUG ((EFI_D_WARN, "Firmware Version %s Build on %a %a\n", FirmwareVersion, FirmwareBuildDate, FirmwareBuildTime));
   DEBUG ((EFI_D_WARN, "\n"));
 }
 #endif
@@ -58,19 +68,19 @@ InitializeMemory (VOID)
   EFI_MEMORY_REGION_DESCRIPTOR  UefiMemoryRegion;
   EFI_HOB_HANDOFF_INFO_TABLE   *HobList;
 
-  // Locate "DXE Heap" Memory Region
-  LocateMemoryRegionByName ("DXE Heap", &UefiMemoryRegion);
-  LocateMemoryRegionByName ("DXE_Heap", &UefiMemoryRegion);
+  // Locate DXE Heap Memory Region
+  Status = LocateMemoryRegionByName ("DXE Heap", &UefiMemoryRegion);
+  if (EFI_ERROR (Status)) {
+    Status = LocateMemoryRegionByName ("DXE_Heap", &UefiMemoryRegion);
+    if (EFI_ERROR (Status)) {
+      DEBUG ((EFI_D_ERROR, "Failed to Locate DXE Heap Memory Region!\n"));
+      return EFI_NOT_FOUND;
+    }
+  }
 
   // Save UEFI Memory Details
   UINTN UefiMemoryBase = UefiMemoryRegion.Address;
   UINTN UefiMemorySize = UefiMemoryRegion.Length;
-
-  // Verify UEFI Memory Base
-  if (UefiMemoryBase == 0 && UefiMemorySize == 0) {
-    DEBUG ((EFI_D_ERROR, "Failed to Locate \"DXE Heap\" Memory Region!\n"));
-    return EFI_NOT_FOUND;
-  }
 
   // Initialize HOB List
   HobList = HobConstructor ((VOID *)UefiMemoryBase, UefiMemorySize, (VOID *)UefiMemoryBase, (VOID *)(UefiMemoryBase + UefiMemorySize));
@@ -104,12 +114,11 @@ SecMain (VOID)
     return;
   }
 
-  // Print Firmware Version
-  PrintFirmwareVersion ();
+  // Clear Frame Buffer
+  ClearFrameBuffer ();
 
-  // Initialize Debug Agent
-  InitializeDebugAgent (DEBUG_AGENT_INIT_POSTMEM_SEC, NULL, NULL);
-  SaveAndSetDebugTimerInterrupt (TRUE);
+  // Print Firmware Details
+  PrintFirmwareDetails ();
 #endif
 
   // Initialize Memory
@@ -121,22 +130,22 @@ SecMain (VOID)
   // Build CPU HOB
   BuildCpuHob (ArmGetPhysicalAddressBits (), PcdGet8 (PcdPrePiCpuIoSize));
 
-  // Set the Boot Mode
-  SetBootMode (BOOT_WITH_DEFAULT_SETTINGS);
-
   // Initialize Platform HOBs
   Status = PlatformPeim ();
   if (EFI_ERROR (Status)) {
     return;
   }
 
-  // Run Library Cconstructors
+  // Set Default Boot Mode
+  SetBootMode (BOOT_WITH_DEFAULT_SETTINGS);
+
+  // Run Library Constructors
   ProcessLibraryConstructorList ();
 
-  // Decompress all FVs
+  // Decompress First FV
   Status = DecompressFirstFv ();
   if (EFI_ERROR (Status)) {
-    DEBUG ((EFI_D_ERROR, "Failed to Decompress FV! Status = %r\n", Status));
+    DEBUG ((EFI_D_ERROR, "Failed to Decompress First FV! Status = %r\n", Status));
     return;
   }
 
@@ -150,24 +159,15 @@ SecMain (VOID)
 VOID
 SecEntry (VOID)
 {
-  // Disable Data Cache
-  ArmDisableDataCache ();
-
-  // Invalidate Instruction Cache
-  ArmInvalidateInstructionCache ();
-
-  // Enable Instruction Cache
-  ArmEnableInstructionCache ();
-
-  // Invalidate Stack & UEFI FD D-Cache
-  InvalidateDataCacheRange ((VOID *)FixedPcdGet64 (PcdCPUCoresStackBase), FixedPcdGet32 (PcdCPUCorePrimaryStackSize));
-  InvalidateDataCacheRange ((VOID *)FixedPcdGet64 (PcdFdBaseAddress),     FixedPcdGet32 (PcdFdSize));
-
   // Verify Exception Vector Table
   ASSERT (((UINTN)SecVectorTable & ARM_VECTOR_TABLE_ALIGNMENT) == 0);
 
   // Enable new Exception Vector Table
   ArmWriteVBar ((UINTN)SecVectorTable);
+
+  // Invalidate Stack & UEFI FD D-Cache
+  InvalidateDataCacheRange ((VOID *)FixedPcdGet64 (PcdCPUCoresStackBase), FixedPcdGet32 (PcdCPUCorePrimaryStackSize));
+  InvalidateDataCacheRange ((VOID *)FixedPcdGet64 (PcdFdBaseAddress),     FixedPcdGet32 (PcdFdSize));
 
   // Enter Main SEC Function
   SecMain ();

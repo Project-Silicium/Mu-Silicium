@@ -1,0 +1,43 @@
+##
+#  Copyright (c) 2022 - 2023, DuoWoA authors
+#  Copyright (c) 2026, Project Silicium
+#
+#  SPDX-License-Identifier: MIT
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = KernelErrataPatcherDxe
+  FILE_GUID                      = 55750252-8CF8-4B53-B6A8-34A2BB60607B
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = KernelErrataPatcherEntry
+
+[Sources]
+  KernelErrataPatcher.c
+  MemoryAttribute.c
+  Winload.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  SiliciumPkg/SiliciumPkg.dec
+
+[LibraryClasses]
+  DebugLib
+  UefiBootServicesTableLib
+  UefiDriverEntryPoint
+  CacheMaintenanceLib
+  ErrataPatchesLib
+  PerformanceLib
+  BaseMemoryLib
+  BaseLib
+
+[Protocols]
+  gEfiMemoryAttributeProtocolGuid
+
+[Guids]
+  gEfiEventExitBootServicesGuid
+  gEfiEventReadyToBootGuid
+
+[Depex]
+  TRUE

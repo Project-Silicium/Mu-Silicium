@@ -718,56 +718,6 @@ STATIC CONST UINT32 TopDsiOccSelParents[] = {
 	TOP_UNIVPLL_D4_D2
 };
 
-STATIC CONST UINT32 TopApllI2s0MckSelParents[] = {
-	TOP_AUD_1_SEL,
-	TOP_AUD_2_SEL
-};
-
-STATIC CONST UINT32 TopApllI2s1MckSelParents[] = {
-	TOP_AUD_1_SEL,
-	TOP_AUD_2_SEL
-};
-
-STATIC CONST UINT32 TopApllI2s2MckSelParents[] = {
-	TOP_AUD_1_SEL,
-	TOP_AUD_2_SEL
-};
-
-STATIC CONST UINT32 TopApllI2s3MckSelParents[] = {
-	TOP_AUD_1_SEL,
-	TOP_AUD_2_SEL
-};
-
-STATIC CONST UINT32 TopApllI2s4MckSelParents[] = {
-	TOP_AUD_1_SEL,
-	TOP_AUD_2_SEL
-};
-
-STATIC CONST UINT32 TopApllI2s5MckSelParents[] = {
-	TOP_AUD_1_SEL,
-	TOP_AUD_2_SEL
-};
-
-STATIC CONST UINT32 TopApllI2s6MckSelParents[] = {
-	TOP_AUD_1_SEL,
-	TOP_AUD_2_SEL
-};
-
-STATIC CONST UINT32 TopApllI2s7MckSelParents[] = {
-	TOP_AUD_1_SEL,
-	TOP_AUD_2_SEL
-};
-
-STATIC CONST UINT32 TopApllI2s8MckSelParents[] = {
-	TOP_AUD_1_SEL,
-	TOP_AUD_2_SEL
-};
-
-STATIC CONST UINT32 TopApllI2s9MckSelParents[] = {
-	TOP_AUD_1_SEL,
-	TOP_AUD_2_SEL
-};
-
 MTK_CLOCK_DESC gClocks[MAX_CLOCK_ID] = {
   // Fixed Clocks
   {

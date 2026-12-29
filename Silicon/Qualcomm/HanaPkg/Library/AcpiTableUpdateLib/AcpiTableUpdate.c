@@ -8,7 +8,7 @@
 #include <Protocol/EFISmem.h>
 
 VOID
-UpdateAcpiTables ()
+UpdateAcpiTables (VOID)
 {
   EFI_STATUS                          Status;
   EFI_MEMORY_REGION_DESCRIPTOR        MPSSEFSRegion;

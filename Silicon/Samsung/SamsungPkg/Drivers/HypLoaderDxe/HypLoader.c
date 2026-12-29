@@ -1,3 +1,18 @@
+/**
+  Copyright (c) 2014, Samsung Electronics Co., Ltd.
+  Copyright (c) 2026, Project Silicium.
+
+  This program is free software; you can redistribute it and/or modify
+  it under the terms of the GNU General Public License as published by
+  the Free Software Foundation; either version 2 of the License, or
+  (at your option) any later version.
+
+  This program is distributed in the hope that it will be useful,
+  but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  GNU General Public License for more details.
+**/
+
 #include <Library/DebugLib.h>
 #include <Library/DxeServicesLib.h>
 #include <Library/UefiBootServicesTableLib.h>
@@ -5,35 +20,45 @@
 #include <Library/BaseMemoryLib.h>
 #include <Library/ArmSmcLib.h>
 
+#include <AArch64/AArch64.h>
+
 #include "HypLoader.h"
 
-EFI_STATUS
-StartHyp (IN EFI_PHYSICAL_ADDRESS Entry)
-{
-  ARM_SMC_ARGS HypStart = {0};
+//
+// HYP Memory Region
+//
+STATIC EFI_PHYSICAL_ADDRESS HypRegionBase   = 0;
+STATIC UINTN                HypRegionLength = 0;
 
-  // Set SMC Arguments
-  HypStart.Arg0 = SMC_VMM_CALL_MAGIC_64;
-  HypStart.Arg1 = Entry;
-  HypStart.Arg2 = VMM_STACK_OFFSET;
-  HypStart.Arg3 = VMM_MODE_AARCH64;
+STATIC
+EFI_STATUS
+StartHyp (VOID)
+{
+  ARM_SMC_ARGS Vmm = {0};
+
+  // Set VMM Arguments
+  Vmm.Arg0 = VMM_CALL_MAGIC_64;
+  Vmm.Arg1 = (UINTN)HypRegionBase;
+  Vmm.Arg2 = VMM_STACK_OFFSET;
+  Vmm.Arg3 = VMM_MODE_AARCH64;
+  Vmm.Arg4 = (UINTN)HypRegionBase;
+  Vmm.Arg5 = HypRegionLength;
 
   // Start Hypervisor
-  ArmCallSmc (&HypStart);
+  ArmCallSmc (&Vmm);
 
   // Verify SMC Return Value
-  if (HypStart.Arg0 != 0) {
-    DEBUG ((EFI_D_ERROR, "Failed to Start Hypervisor! SMC Return = 0x%llx\n", HypStart.Arg0));
+  if (Vmm.Arg0 != 0) {
+    DEBUG ((EFI_D_ERROR, "Failed to Start Hypervisor! SMC Return = %d\n", Vmm.Arg0));
     return EFI_ABORTED;
   }
 
   return EFI_SUCCESS;
 }
 
+STATIC
 EFI_STATUS
-LoadHyp (
-  OUT EFI_PHYSICAL_ADDRESS *Base,
-  OUT UINTN                *Length)
+LoadHyp (VOID)
 {
   EFI_STATUS  Status;
   UINT8      *Binary;
@@ -46,25 +71,25 @@ LoadHyp (
     return Status;
   }
 
-  // Set Hypervisor Memory Length
-  *Length = EFI_SIZE_TO_PAGES (BinarySize);
+  // Set Hypervisor Region Length
+  HypRegionLength = EFI_SIZE_TO_PAGES (BinarySize);
 
   // Allocate Memory
-  Status = gBS->AllocatePages (AllocateAnyPages, EfiReservedMemoryType, *Length, Base);
+  Status = gBS->AllocatePages (AllocateAnyPages, EfiReservedMemoryType, HypRegionLength, &HypRegionBase);
   if (EFI_ERROR (Status)) {
     DEBUG ((EFI_D_ERROR, "Failed to Allocate Memory for Hypervisor!\n"));
     return Status;
   }
 
   // Relocate Hypervisor Binary
-  CopyMem ((VOID *)(UINTN)*Base, Binary, BinarySize);
+  CopyMem ((VOID *)(UINTN)HypRegionBase, Binary, BinarySize);
 
   // Flush Cache
-  WriteBackInvalidateDataCacheRange ((VOID *)(UINTN)*Base, BinarySize);
-  InvalidateInstructionCacheRange   ((VOID *)(UINTN)*Base, BinarySize);
+  WriteBackInvalidateDataCacheRange ((VOID *)(UINTN)HypRegionBase, BinarySize);
+  InvalidateInstructionCacheRange   ((VOID *)(UINTN)HypRegionBase, BinarySize);
 
   // Show Progress
-  DEBUG ((EFI_D_WARN, "Hypervisor Loaded at 0x%p (%u Bytes)\n", *Base, BinarySize));
+  DEBUG ((EFI_D_WARN, "Hypervisor Loaded at 0x%llx (%u KiB)\n", HypRegionBase, BinarySize / SIZE_1KB));
 
   return EFI_SUCCESS;
 }
@@ -75,22 +100,20 @@ HypLoaderEntry (
   IN EFI_HANDLE        ImageHandle,
   IN EFI_SYSTEM_TABLE *SystemTable)
 {
-  EFI_STATUS           Status;
-  EFI_PHYSICAL_ADDRESS HypBase;
-  UINTN                HypLength;
+  EFI_STATUS Status;
+
+  // Verify Current Exception Level
+  if (ArmReadCurrentEL () == AARCH64_EL2) {
+    return EFI_ALREADY_STARTED;
+  }
 
   // Load Hypervisor
-  Status = LoadHyp (&HypBase, &HypLength);
-  if (EFI_ERROR (Status)) {
-    return Status;
-  }
+  Status = LoadHyp ();
+  ASSERT_EFI_ERROR (Status);
 
   // Start Hypervisor
-  Status = StartHyp (HypBase);
-  if (EFI_ERROR (Status)) {
-    // Free Memory
-    gBS->FreePages (HypBase, HypLength);
-  }
+  Status = StartHyp ();
+  ASSERT_EFI_ERROR (Status);
 
-  return Status;
+  return EFI_SUCCESS;
 }

@@ -12,7 +12,8 @@
   FILE_GUID                      = AE855820-4BC5-405B-8BFF-245596D146C7
   MODULE_TYPE                    = DXE_RUNTIME_DRIVER
   VERSION_STRING                 = 1.0
-  LIBRARY_CLASS                  = ResetSystemLib|DXE_RUNTIME_DRIVER
+  LIBRARY_CLASS                  = ResetSystemLib
+  LIBRARY_CLASS                  = HwResetSystemLib
   CONSTRUCTOR                    = ResetSystemLibConstructor
 
 [Sources]

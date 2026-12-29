@@ -8,11 +8,6 @@
 #  SPDX-License-Identifier: BSD-2-Clause-Patent
 ##
 
-################################################################################
-#
-# Defines Section - statements that will be processed to create a Makefile.
-#
-################################################################################
 [Defines]
   PLATFORM_NAME                  = kiev
   PLATFORM_GUID                  = A4E5FA77-A37A-4B85-B3FC-819921199285

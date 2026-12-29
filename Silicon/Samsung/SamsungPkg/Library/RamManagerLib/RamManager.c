@@ -17,12 +17,12 @@ STATIC EFI_MEMORY_RANGE     HoleRange[5];
 EFI_STATUS
 GetUsableMemoryRanges (
   OUT EFI_MEMORY_RANGE **Range,
-  OUT UINT8             *RangeCount)
+  OUT UINT32            *RangeCount)
 {
   // Set Inital Values
   EFI_PHYSICAL_ADDRESS  CurrentMemoryStart = MemoryStart;
   EFI_MEMORY_RANGE     *LocalRange         = NULL;
-  UINT8                 LocalRangeCount    = ARRAY_SIZE (HoleRange) + 1;
+  UINT32                LocalRangeCount    = ARRAY_SIZE (HoleRange) + 1;
 
   // Allocate Memory
   LocalRange = AllocateZeroPool (sizeof (EFI_MEMORY_RANGE) * LocalRangeCount);

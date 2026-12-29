@@ -4,7 +4,7 @@
 #include <Library/IoLib.h>
 
 VOID
-UpdateAcpiTables ()
+UpdateAcpiTables (VOID)
 {
   EFI_STATUS                   Status;
   EFI_ACPI_DESCRIPTION_HEADER *DsdtTable;

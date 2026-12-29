@@ -5,9 +5,9 @@ EFI_STATUS
 RegisterKeyCallback (IN EFI_DEVICE_PATH_PROTOCOL *DevicePath);
 
 VOID
-UnregisterKeyCallback ();
+UnregisterKeyCallback (VOID);
 
 BOOLEAN
-EnterBootManager ();
+EnterBootManager (VOID);
 
 #endif /* _PLATFORM_BOOT_MANAGER_H_ */

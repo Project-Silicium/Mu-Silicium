@@ -3,16 +3,12 @@
 #  Copyright (c) 2014, Linaro Limited. All rights reserved.
 #  Copyright (c) 2015 - 2020, Intel Corporation. All rights reserved.
 #  Copyright (c) 2018, Bingxing Wang. All rights reserved.
+#  Copyright (c) 2026, Project Silicium. All rights reserved.
 #  Copyright (c) Microsoft Corporation.
 #
 #  SPDX-License-Identifier: BSD-2-Clause-Patent
 ##
 
-################################################################################
-#
-# Defines Section - statements that will be processed to create a Makefile.
-#
-################################################################################
 [Defines]
   PLATFORM_NAME                  = yale
   PLATFORM_GUID                  = 2E4317CA-88EC-4259-ADDC-88BBA3B395F1
@@ -28,6 +24,9 @@
 !include Hi3680Pkg/Hi3680Pkg.dsc.inc
 
 [PcdsFixedAtBuild]
+  #
+  # DDR Memory
+  #
   gArmTokenSpaceGuid.PcdSystemMemoryBase|0x00000000
   gArmTokenSpaceGuid.PcdSystemMemorySize|0x180000000
 
@@ -68,5 +67,5 @@
   #
   # Input
   #
-  # SiliciumPkg/Drivers/KeypadDxe/KeypadDxe.inf
-  # SiliciumPkg/Drivers/KeypadDeviceDxe/KeypadDeviceDxe.inf
+  #SiliciumPkg/Drivers/KeypadDxe/KeypadDxe.inf
+  #SiliciumPkg/Drivers/KeypadDeviceDxe/KeypadDeviceDxe.inf

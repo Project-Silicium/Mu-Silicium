@@ -1,5 +1,7 @@
 /**
-  Copyright (c) 2011-2012, ARM Limited. All rights reserved.
+  Copyright (c) 2011 - 2012, ARM Limited. All rights reserved.
+  Copyright (c) 2026, Project Silicium. All rights reserved.
+
   SPDX-License-Identifier: BSD-2-Clause-Patent
 **/
 
@@ -11,7 +13,7 @@
 #include "PlatformRegisters.h"
 
 VOID
-WakeUpCores ()
+WakeUpCores (VOID)
 {
   EFI_STATUS Status;
   UINT32     EarlyInitCoreCnt;
@@ -29,7 +31,7 @@ WakeUpCores ()
 }
 
 VOID
-PlatformInitialize ()
+PlatformInitialize (VOID)
 {
   // Wake Up Cores
   WakeUpCores ();

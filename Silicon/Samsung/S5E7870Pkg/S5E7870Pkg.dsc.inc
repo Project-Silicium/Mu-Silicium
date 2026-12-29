@@ -3,6 +3,7 @@
 #  Copyright (c) 2014, Linaro Limited. All rights reserved.
 #  Copyright (c) 2015 - 2020, Intel Corporation. All rights reserved.
 #  Copyright (c) 2018, Bingxing Wang. All rights reserved.
+#  Copyright (c) 2026, Project Silicium. All rights reserved.
 #  Copyright (c) Microsoft Corporation.
 #
 #  SPDX-License-Identifier: BSD-2-Clause-Patent
@@ -28,25 +29,20 @@
   #
   # ACPI
   #
-  gEfiMdeModulePkgTokenSpaceGuid.PcdAcpiDefaultOemTableId|0x2030373837453553
   gEfiMdeModulePkgTokenSpaceGuid.PcdAcpiDefaultOemRevision|0x7870
+  gEfiMdeModulePkgTokenSpaceGuid.PcdAcpiDefaultOemTableId|0x2030373837453553
 
   #
   # CPU
   #
-  gArmPlatformTokenSpaceGuid.PcdCoreCount|8
   gArmPlatformTokenSpaceGuid.PcdClusterCount|2
+  gArmPlatformTokenSpaceGuid.PcdCoreCount|8
 
   #
   # GIC
   #
   gArmTokenSpaceGuid.PcdGicDistributorBase|0x104E1000
   gArmTokenSpaceGuid.PcdGicInterruptInterfaceBase|0x104E2000
-
-  #
-  # Timer
-  #
-  gSiliciumPkgTokenSpaceGuid.PcdTimerFreqOverwrite|26000000
 
   #
   # GPIO
@@ -60,17 +56,18 @@
   gSiliciumPkgTokenSpaceGuid.PcdSmbiosProcessorModel|"Exynos (TM) 7870 @ 1.60 GHz"
   gSiliciumPkgTokenSpaceGuid.PcdSmbiosProcessorPartNumber|"S5E7870"
 
-[LibraryClasses]
   #
-  # SEC Libraries
+  # Timer
+  #
+  gSiliciumPkgTokenSpaceGuid.PcdTimerFreqOverwrite|26000000
+
+[LibraryClasses.AARCH64.SEC]
+  #
+  # PrePi Libraries
   #
   PlatformSecLib|S5E7870Pkg/Library/PlatformSecLib/PlatformSecLib.inf
 
-  #
-  # Memory Libraries
-  #
-  IoMmuLib|MdeModulePkg/Library/IoMmuLibNull/IoMmuLibNull.inf
-
+[LibraryClasses.AARCH64.DXE_DRIVER]
   #
   # IO Libraries
   #

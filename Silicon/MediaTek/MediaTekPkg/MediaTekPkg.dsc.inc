@@ -1,8 +1,9 @@
 ##
-#  Copyright (c) 2011-2015, ARM Limited. All rights reserved.
+#  Copyright (c) 2011 - 2015, ARM Limited. All rights reserved.
 #  Copyright (c) 2014, Linaro Limited. All rights reserved.
 #  Copyright (c) 2015 - 2016, Intel Corporation. All rights reserved.
 #  Copyright (c) 2018 - 2019, Bingxing Wang. All rights reserved.
+#  Copyright (c) 2026, Project Silicium. All rights reserved.
 #
 #  SPDX-License-Identifier: BSD-2-Clause-Patent
 ##
@@ -15,11 +16,11 @@
   #
   gEfiMdeModulePkgTokenSpaceGuid.PcdAcpiDefaultOemId|"MTK   "
 
-[LibraryClasses]
+[LibraryClasses.AARCH64.DXE_DRIVER]
   #
-  # ARM Libraries
+  # Clock Libraries
   #
-  ArmSmcLib|MdePkg/Library/ArmSmcLib/ArmSmcLib.inf
+  ClockImplLib|MediaTekNullPkg/Library/ClockImplNullLib/ClockImplNullLib.inf
 
   #
   # Memory Libraries
@@ -27,22 +28,29 @@
   RamManagerLib|MediaTekPkg/Library/RamManagerLib/RamManagerLib.inf
 
   #
-  # Clock Libraries
-  #
-  ClockImplLib|MediaTekNullPkg/Library/ClockImplNullLib/ClockImplNullLib.inf
-
-  #
   # Storage Libraries
   #
   MsdcImplLib|MediaTekNullPkg/Library/MsdcImplNullLib/MsdcImplNullLib.inf
 
-[Components]
+[Components.AARCH64]
   #
-  # Custom Drivers
+  # IO Drivers
   #
   MediaTekPkg/Drivers/GpioDxe/GpioDxe.inf
+
+  #
+  # Clock Drivers
+  #
   MediaTekPkg/Drivers/ClockDxe/ClockDxe.inf
-  MediaTekPkg/Drivers/PmicWrapperDxe/PmicWrapperDxe.inf
-  MediaTekPkg/Drivers/MT6358PmicDxe/MT6358PmicDxe.inf
+
+  #
+  # Power Managment Drivers
+  #
   MediaTekPkg/Drivers/MT6328PmicDxe/MT6328PmicDxe.inf
+  MediaTekPkg/Drivers/MT6358PmicDxe/MT6358PmicDxe.inf
+  MediaTekPkg/Drivers/PmicWrapperDxe/PmicWrapperDxe.inf
+
+  #
+  # Storage Drivers
+  #
   MediaTekPkg/Drivers/MsdcDxe/MsdcDxe.inf

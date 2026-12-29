@@ -3,6 +3,7 @@
 #  Copyright (c) 2014, Linaro Limited. All rights reserved.
 #  Copyright (c) 2015 - 2020, Intel Corporation. All rights reserved.
 #  Copyright (c) 2018, Bingxing Wang. All rights reserved.
+#  Copyright (c) 2026, Project Silicium. All rights reserved.
 #  Copyright (c) Microsoft Corporation.
 #
 #  SPDX-License-Identifier: BSD-2-Clause-Patent
@@ -31,18 +32,18 @@
   #
   # ACPI
   #
-  gEfiMdeModulePkgTokenSpaceGuid.PcdAcpiDefaultOemTableId|0x204E4157414C4150
-!if $(SOC_TYPE) == 0
-  gEfiMdeModulePkgTokenSpaceGuid.PcdAcpiDefaultOemRevision|0x8635
-!elseif $(SOC_TYPE) == 1
+!if $(SOC_TYPE) == 1
   gEfiMdeModulePkgTokenSpaceGuid.PcdAcpiDefaultOemRevision|0x7675
+!else
+  gEfiMdeModulePkgTokenSpaceGuid.PcdAcpiDefaultOemRevision|0x8635
 !endif
+  gEfiMdeModulePkgTokenSpaceGuid.PcdAcpiDefaultOemTableId|0x204E4157414C4150
 
   #
   # CPU
   #
-  gArmPlatformTokenSpaceGuid.PcdCoreCount|8
   gArmPlatformTokenSpaceGuid.PcdClusterCount|3
+  gArmPlatformTokenSpaceGuid.PcdCoreCount|8
 
   #
   # GIC
@@ -53,25 +54,16 @@
   #
   # SMBIOS
   #
-!if $(SOC_TYPE) == 0
-  gSiliciumPkgTokenSpaceGuid.PcdSmbiosProcessorModel|"Snapdragon (TM) 8s Gen 3 @ 3.00 GHz"
-!elseif $(SOC_TYPE) == 1
+!if $(SOC_TYPE) == 1
   gSiliciumPkgTokenSpaceGuid.PcdSmbiosProcessorModel|"Snapdragon (TM) 7+ Gen 3 @ 2.80 GHz"
-!endif
-!if $(SOC_TYPE) == 0
-  gSiliciumPkgTokenSpaceGuid.PcdSmbiosProcessorPartNumber|"SM8635"
-!elseif $(SOC_TYPE) == 1
   gSiliciumPkgTokenSpaceGuid.PcdSmbiosProcessorPartNumber|"SM7675"
+!else
+  gSiliciumPkgTokenSpaceGuid.PcdSmbiosProcessorModel|"Snapdragon (TM) 8s Gen 3 @ 3.00 GHz"
+  gSiliciumPkgTokenSpaceGuid.PcdSmbiosProcessorPartNumber|"SM8635"
 !endif
 
-[LibraryClasses]
+[LibraryClasses.AARCH64.SEC]
   #
-  # SEC Libraries
+  # PrePi Libraries
   #
   PlatformSecLib|PalawanPkg/Library/PlatformSecLib/PlatformSecLib.inf
-
-[Components]
-  #
-  # Custom Drivers
-  #
-  QcomPkg/Drivers/IortDtDxe/IortDtDxe.inf

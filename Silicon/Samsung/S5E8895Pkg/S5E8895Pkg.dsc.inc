@@ -3,6 +3,7 @@
 #  Copyright (c) 2014, Linaro Limited. All rights reserved.
 #  Copyright (c) 2015 - 2020, Intel Corporation. All rights reserved.
 #  Copyright (c) 2018, Bingxing Wang. All rights reserved.
+#  Copyright (c) 2026, Project Silicium. All rights reserved.
 #  Copyright (c) Microsoft Corporation.
 #
 #  SPDX-License-Identifier: BSD-2-Clause-Patent
@@ -28,31 +29,20 @@
   #
   # ACPI
   #
-  gEfiMdeModulePkgTokenSpaceGuid.PcdAcpiDefaultOemTableId|0x2035393838453553
   gEfiMdeModulePkgTokenSpaceGuid.PcdAcpiDefaultOemRevision|0x8895
+  gEfiMdeModulePkgTokenSpaceGuid.PcdAcpiDefaultOemTableId|0x2035393838453553
 
   #
   # CPU
   #
-  gArmPlatformTokenSpaceGuid.PcdCoreCount|8
   gArmPlatformTokenSpaceGuid.PcdClusterCount|2
+  gArmPlatformTokenSpaceGuid.PcdCoreCount|8
 
   #
   # GIC
   #
   gArmTokenSpaceGuid.PcdGicDistributorBase|0x10201000
   gArmTokenSpaceGuid.PcdGicInterruptInterfaceBase|0x10202000
-
-  #
-  # Timer
-  #
-  gSiliciumPkgTokenSpaceGuid.PcdTimerFreqOverwrite|26000000
-
-  #
-  # SPEEDY
-  # List Contents: 0x15B50000
-  #
-  gSamsungPkgTokenSpaceGuid.PcdSpeedyBusAddr|{ 0x00, 0x00, 0xB5, 0x15 }
 
   #
   # GPIO
@@ -66,23 +56,31 @@
   gSiliciumPkgTokenSpaceGuid.PcdSmbiosProcessorModel|"Exynos (TM) 8895 @ 2.30 GHz"
   gSiliciumPkgTokenSpaceGuid.PcdSmbiosProcessorPartNumber|"S5E8895"
 
-[LibraryClasses]
   #
-  # SEC Libraries
+  # SPEEDY
+  # List Contents: 0x15B50000
   #
-  PlatformSecLib|S5E8895Pkg/Library/PlatformSecLib/PlatformSecLib.inf
+  gSamsungPkgTokenSpaceGuid.PcdSpeedyBusAddr|{ 0x00, 0x00, 0xB5, 0x15 }
 
   #
-  # Memory Libraries
+  # Timer
+  #
+  gSiliciumPkgTokenSpaceGuid.PcdTimerFreqOverwrite|26000000
+
+[LibraryClasses.common.DXE_DRIVER]
+  #
+  # RAM Libraries
   #
   RamManagerLib|SiliciumNullPkg/Library/RamManagerLibNull/RamManagerLibNull.inf
 
+[LibraryClasses.AARCH64.SEC]
+  #
+  # PrePi Libraries
+  #
+  PlatformSecLib|S5E8895Pkg/Library/PlatformSecLib/PlatformSecLib.inf
+
+[LibraryClasses.AARCH64.DXE_DRIVER]
   #
   # IO Libraries
   #
   GpioBankLib|S5E8895Pkg/Library/GpioBankLib/GpioBankLib.inf
-
-  #
-  # Storage Libraries
-  #
-  # PlatformUfsLib|S5E8895Pkg/Library/PlatformUfsLib/PlatformUfsLib.inf

@@ -10,12 +10,12 @@
   This Function Executes Platform Specific Assembly Code.
 **/
 VOID
-PlatformAssemblyInitialize ();
+PlatformAssemblyInitialize (VOID);
 
 /**
   This Function Executes Platform Specific C Code.
 **/
 VOID
-PlatformInitialize ();
+PlatformInitialize (VOID);
 
 #endif /* _PLATFORM_SEC_LIB_H_ */

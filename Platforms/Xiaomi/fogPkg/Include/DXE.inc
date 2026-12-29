@@ -17,7 +17,6 @@
   INF MdeModulePkg/Universal/ResetSystemRuntimeDxe/ResetSystemRuntimeDxe.inf
   INF EmbeddedPkg/RealTimeClockRuntimeDxe/RealTimeClockRuntimeDxe.inf
   INF EmbeddedPkg/MetronomeDxe/MetronomeDxe.inf
-  INF MdeModulePkg/Universal/PrintDxe/PrintDxe.inf
   INF MdeModulePkg/Universal/DevicePathDxe/DevicePathDxe.inf
   INF MdeModulePkg/Universal/Console/ConPlatformDxe/ConPlatformDxe.inf
   INF MdeModulePkg/Universal/Console/ConSplitterDxe/ConSplitterDxe.inf
@@ -34,8 +33,6 @@
   INF Binaries/fog/QcomPkg/Drivers/SmemDxe/SmemDxe.inf  
   INF Binaries/fog/QcomPkg/Drivers/ULogDxe/ULogDxe.inf
   INF Binaries/fog/QcomPkg/Drivers/NpaDxe/NpaDxe.inf
-
-  # Use Binary Version of these two Drivers to Make UFS work correct.
   INF Binaries/fog/MdeModulePkg/Universal/Disk/DiskIoDxe/DiskIoDxe.inf
   INF Binaries/fog/MdeModulePkg/Universal/Disk/PartitionDxe/PartitionDxe.inf
 

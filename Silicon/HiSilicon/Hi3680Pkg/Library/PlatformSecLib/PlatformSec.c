@@ -1,5 +1,7 @@
 /**
-  Copyright (c) 2011-2012, ARM Limited. All rights reserved.
+  Copyright (c) 2011 - 2012, ARM Limited. All rights reserved.
+  Copyright (c) 2026, Project Silicium. All rights reserved.
+
   SPDX-License-Identifier: BSD-2-Clause-Patent
 **/
 
@@ -10,7 +12,7 @@
 #include "PlatformRegisters.h"
 
 VOID
-StopApWatchdog ()
+StopApWatchdog (VOID)
 {
   EFI_STATUS                   Status;
   EFI_MEMORY_REGION_DESCRIPTOR ApWdtRegion;
@@ -21,17 +23,21 @@ StopApWatchdog ()
     return;
   }
 
-  //stop wdt
+  // Unlock Watchdog
   MmioWrite32 (ApWdtRegion.Address + WD0_LOCK, WD0_UNLOCK);
+
+  // Reconfigure Watchdog
   MmioWrite32 (ApWdtRegion.Address + WD0_CONTROL, 0);
-  MmioWrite32 (ApWdtRegion.Address + WD0_INTCLR, 1);
-  MmioWrite32 (ApWdtRegion.Address + WD0_LOCK, 1);
-  MmioRead32(ApWdtRegion.Address + WD0_LOCK); 
+  MmioWrite32 (ApWdtRegion.Address + WD0_INTCLR,  1);
+  MmioWrite32 (ApWdtRegion.Address + WD0_LOCK,    1);
+
+  // Re-lock Watchdog
+  MmioRead32  (ApWdtRegion.Address + WD0_LOCK); 
 }
 
 VOID
-PlatformInitialize ()
+PlatformInitialize (VOID)
 {
-   //Stop the AP watchdog
-   StopApWatchdog ();
+  // Stop AP Watchdog
+  StopApWatchdog ();
 }

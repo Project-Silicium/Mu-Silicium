@@ -3,6 +3,7 @@
   #
   INF MdeModulePkg/Universal/Acpi/BootGraphicsResourceTableDxe/BootGraphicsResourceTableDxe.inf
   INF MdeModulePkg/Universal/SetupBrowserDxe/SetupBrowserDxe.inf
+  INF SiliciumPkg/Drivers/KernelErrataPatcherDxe/KernelErrataPatcherDxe.inf
 
   #
   # UEFI Applications
@@ -12,6 +13,14 @@
   INF SiliciumPkg/Applications/UFPLoader/UFPLoader.inf
   INF SiliciumPkg/Applications/UFP/ufpdevicefw.inf
   INF SiliciumPkg/Applications/MassStorage/MassStorage.inf
+
+  #
+  # Crypto
+  #
+!if $(ENABLE_SECUREBOOT) == 1
+  INF $(ONE_CRYPTO_PATH)/$(TARGET)/AARCH64/OneCryptoBin/OneCryptoBinDxe.inf
+  INF $(ONE_CRYPTO_PATH)/$(TARGET)/AARCH64/OneCryptoLoaders/OneCryptoLoaderDxe.inf
+!endif
 
   #
   # RAW Files

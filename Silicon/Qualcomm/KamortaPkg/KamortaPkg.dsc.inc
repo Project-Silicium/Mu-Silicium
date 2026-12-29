@@ -3,6 +3,7 @@
 #  Copyright (c) 2014, Linaro Limited. All rights reserved.
 #  Copyright (c) 2015 - 2020, Intel Corporation. All rights reserved.
 #  Copyright (c) 2018, Bingxing Wang. All rights reserved.
+#  Copyright (c) 2026, Project Silicium. All rights reserved.
 #  Copyright (c) Microsoft Corporation.
 #
 #  SPDX-License-Identifier: BSD-2-Clause-Patent
@@ -31,14 +32,14 @@
   #
   # ACPI
   #
-  gEfiMdeModulePkgTokenSpaceGuid.PcdAcpiDefaultOemTableId|0x204154524F4D414B
   gEfiMdeModulePkgTokenSpaceGuid.PcdAcpiDefaultOemRevision|0x6115
+  gEfiMdeModulePkgTokenSpaceGuid.PcdAcpiDefaultOemTableId|0x204154524F4D414B
 
   #
   # CPU
   #
-  gArmPlatformTokenSpaceGuid.PcdCoreCount|8
   gArmPlatformTokenSpaceGuid.PcdClusterCount|2
+  gArmPlatformTokenSpaceGuid.PcdCoreCount|8
 
   #
   # GIC
@@ -47,11 +48,9 @@
   gArmTokenSpaceGuid.PcdGicRedistributorsBase|0xF300000
 
   #
-  # Timer
+  # Memory
   #
-  gArmTokenSpaceGuid.PcdArmArchTimerSecIntrNum|17
-  gArmTokenSpaceGuid.PcdArmArchTimerIntrNum|18
-  gArmTokenSpaceGuid.PcdArmArchTimerVirtIntrNum|30
+  gQcomPkgTokenSpaceGuid.PcdFaultyDdrProtocol|TRUE
 
   #
   # SMBIOS
@@ -60,12 +59,14 @@
   gSiliciumPkgTokenSpaceGuid.PcdSmbiosProcessorPartNumber|"SM6115"
 
   #
-  # Memory
+  # Timer
   #
-  gQcomPkgTokenSpaceGuid.PcdFaultyDdrProtocol|TRUE
+  gArmTokenSpaceGuid.PcdArmArchTimerIntrNum|18
+  gArmTokenSpaceGuid.PcdArmArchTimerSecIntrNum|17
+  gArmTokenSpaceGuid.PcdArmArchTimerVirtIntrNum|30
 
-[LibraryClasses]
+[LibraryClasses.AARCH64.SEC]
   #
-  # SEC Libraries
+  # PrePi libraries
   #
   PlatformSecLib|KamortaPkg/Library/PlatformSecLib/PlatformSecLib.inf

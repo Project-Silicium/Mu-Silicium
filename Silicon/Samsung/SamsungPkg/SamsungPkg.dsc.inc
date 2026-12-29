@@ -1,8 +1,9 @@
 ##
-#  Copyright (c) 2011-2015, ARM Limited. All rights reserved.
+#  Copyright (c) 2011 - 2015, ARM Limited. All rights reserved.
 #  Copyright (c) 2014, Linaro Limited. All rights reserved.
 #  Copyright (c) 2015 - 2016, Intel Corporation. All rights reserved.
 #  Copyright (c) 2018 - 2019, Bingxing Wang. All rights reserved.
+#  Copyright (c) 2026, Project Silicium. All rights reserved.
 #
 #  SPDX-License-Identifier: BSD-2-Clause-Patent
 ##
@@ -18,12 +19,7 @@
   #
   gEfiMdeModulePkgTokenSpaceGuid.PcdAcpiDefaultOemId|"SAMSUN"
 
-[LibraryClasses]
-  #
-  # Memory Libraries
-  #
-  RamManagerLib|SamsungPkg/Library/RamManagerLib/RamManagerLib.inf
-
+[LibraryClasses.AARCH64.DXE_DRIVER]
   #
   # IO Libraries
   #
@@ -32,21 +28,19 @@
   I2cLib|SamsungNullPkg/Library/I2cNullLib/I2cNullLib.inf
 
   #
+  # Kernel Errata Patcher Libraries
+  #
+  ErrataPatchesLib|SamsungPkg/Library/ErrataPatchesLib/ErrataPatchesLib.inf
+
+  #
+  # Memory Libraries
+  #
+  RamManagerLib|SamsungPkg/Library/RamManagerLib/RamManagerLib.inf
+
+  #
   # Power Management Libraries
   #
   PmicLib|SamsungNullPkg/Library/PmicNullLib/PmicNullLib.inf
-
-  #
-  # Storage Libraries
-  #
-  PlatformUfsLib|SamsungNullPkg/Library/PlatformUfsLibNull/PlatformUfsLibNull.inf
-  PlatformMshcLib|SamsungNullPkg/Library/PlatformMshcLibNull/PlatformMshcLibNull.inf
-  UfsCalAdapterLib|SamsungPkg/Library/UfsCalAdapterLib/UfsCalAdapterLib.inf
-
-  #
-  # USB Libraries
-  #
-  PlatformUsbfnLib|SamsungNullPkg/Library/PlatformUsbfnLibNull/PlatformUsbfnLibNull.inf
 
   #
   # Samsung Libraries
@@ -54,39 +48,35 @@
   UsiLib|SamsungNullPkg/Library/UsiNullLib/UsiNullLib.inf
 
   #
-  # BDS Libraries
+  # Storage Libraries
   #
-  ErrataPatchesLib|SamsungPkg/Library/ErrataPatchesLib/ErrataPatchesLib.inf
+  PlatformMshcLib|SamsungNullPkg/Library/PlatformMshcLibNull/PlatformMshcLibNull.inf
+  PlatformUfsLib|SamsungNullPkg/Library/PlatformUfsLibNull/PlatformUfsLibNull.inf
+  UfsCalAdapterLib|SamsungPkg/Library/UfsCalAdapterLib/UfsCalAdapterLib.inf
 
-[Components]
   #
-  # Storage Drivers
+  # USB Libraries
   #
-  SamsungPkg/Drivers/UfsDxe/UfsDxe.inf
-  SamsungPkg/Drivers/MshcDxe/MshcDxe.inf
+  PlatformUsbfnLib|SamsungNullPkg/Library/PlatformUsbfnLibNull/PlatformUsbfnLibNull.inf
+
+[Components.AARCH64]
+  #
+  # Custom Drivers
+  #
+  SamsungPkg/Drivers/HypLoaderDxe/HypLoaderDxe.inf
 
   #
   # IO Drivers
   #
   SamsungPkg/Drivers/GpioDxe/GpioDxe.inf
-  SamsungPkg/Drivers/SpeedyDxe/SpeedyDxe.inf
   SamsungPkg/Drivers/HsI2cDxe/HsI2cDxe.inf
   SamsungPkg/Drivers/I2cDxe/I2cDxe.inf
+  SamsungPkg/Drivers/SpeedyDxe/SpeedyDxe.inf
 
   #
   # Power Management Drivers
   #
   SamsungPkg/Drivers/PmicDxe/PmicDxe.inf
-
-  #
-  # USB Drivers
-  #
-  SamsungPkg/Drivers/UsbfnDwc3Dxe/UsbfnDwc3Dxe.inf
-
-  #
-  # RNG Drivers
-  #
-  SamsungPkg/Drivers/RngDxe/RngDxe.inf
 
   #
   # Samsung Drivers
@@ -95,6 +85,12 @@
   SamsungPkg/Drivers/UsiDxe/UsiDxe.inf
 
   #
-  # Custom Drivers
+  # Storage Drivers
   #
-  SamsungPkg/Drivers/HypLoaderDxe/HypLoaderDxe.inf
+  SamsungPkg/Drivers/MshcDxe/MshcDxe.inf
+  SamsungPkg/Drivers/UfsDxe/UfsDxe.inf
+
+  #
+  # USB Drivers
+  #
+  SamsungPkg/Drivers/UsbfnDwc3Dxe/UsbfnDwc3Dxe.inf

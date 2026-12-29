@@ -5,31 +5,42 @@
   MODULE_TYPE                    = DXE_DRIVER
   VERSION_STRING                 = 1.0
   LIBRARY_CLASS                  = SecureBootHandlerLib|DXE_DRIVER
+  CONSTRUCTOR                    = SecureBootHandlerEntry
 
 [Sources]
   SecureBootHandler.c
+  FilesystemCallback.c
 
 [Packages]
   MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  SiliciumPkg/SiliciumPkg.dec
   MsCorePkg/MsCorePkg.dec
   CryptoPkg/CryptoPkg.dec
-  SiliciumPkg/SiliciumPkg.dec
 
 [LibraryClasses]
   DebugLib
   BaseCryptLib
   UefiBootServicesTableLib
-  MuSecureBootKeySelectorLib
+  UefiRuntimeServicesTableLib
   MemoryAllocationLib
   DxeServicesLib
   BaseMemoryLib
   PcdLib
 
 [FixedPcd]
+  gMsCorePkgTokenSpaceGuid.PcdDefaultDb
+  gMsCorePkgTokenSpaceGuid.PcdDefaultDbx
+  gMsCorePkgTokenSpaceGuid.PcdDefaultKek
+  gMsCorePkgTokenSpaceGuid.PcdDefaultPk
   gSiliciumPkgTokenSpaceGuid.PcdSiPolicyFile
 
 [Guids]
+  gEfiEndOfDxeEventGroupGuid
+  gEfiImageSecurityDatabaseGuid
+  gEfiGlobalVariableGuid
   gEfiFileInfoGuid
 
 [Protocols]
+  gEdkiiVariablePolicyProtocolGuid
   gEfiSimpleFileSystemProtocolGuid

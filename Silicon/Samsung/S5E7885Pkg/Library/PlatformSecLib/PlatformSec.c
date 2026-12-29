@@ -1,5 +1,7 @@
 /**
-  Copyright (c) 2011-2012, ARM Limited. All rights reserved.
+  Copyright (c) 2011 - 2012, ARM Limited. All rights reserved.
+  Copyright (c) 2026, Project Silicium. All rights reserved.
+
   SPDX-License-Identifier: BSD-2-Clause-Patent
 **/
 
@@ -10,7 +12,7 @@
 #include "PlatformRegisters.h"
 
 VOID
-EnableFrameBufferWrites ()
+EnableFrameBufferWrites (VOID)
 {
   EFI_STATUS                   Status;
   EFI_MEMORY_REGION_DESCRIPTOR DeconRegion;
@@ -26,7 +28,7 @@ EnableFrameBufferWrites ()
 }
 
 VOID
-PlatformInitialize ()
+PlatformInitialize (VOID)
 {
   // Enable Frame Buffer Writes
   EnableFrameBufferWrites ();

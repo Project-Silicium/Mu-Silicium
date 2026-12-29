@@ -1,6 +1,7 @@
 /**
-  Copyright (c), 2018, Andrei Warkentin <andrey.warkentin@gmail.com>
   Copyright (c) Microsoft Corporation. All rights reserved.
+  Copyright (c) 2026, Project Silicium. All rights reserved.
+  Copyright (c) 2018, Andrei Warkentin <andrey.warkentin@gmail.com>
 
   This program and the accompanying materials
   are licensed and made available under the terms and conditions of the BSD
@@ -15,7 +16,6 @@
 #include <PiDxe.h>
 
 #include <Library/DebugLib.h>
-#include <Library/ArmGenericTimerCounterLib.h>
 #include <Library/RealTimeClockLib.h>
 #include <Library/TimerLib.h>
 
@@ -37,8 +37,8 @@ LibGetTime (
   }
 
   // Get Timer Frequency
-  Freq = ArmGenericTimerGetTimerFreq ();
-  ASSERT (Freq);
+  Freq = GetPerformanceCounterProperties (NULL, NULL);
+  ASSERT (Freq != 0);
 
   // Set Capabilities
   if (Capabilities != NULL) {

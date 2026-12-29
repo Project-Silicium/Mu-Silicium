@@ -1,8 +1,4 @@
 ##
-# EDK II Python PIP requirements file
-#
-# This file provides the list of python components to install using PIP.
-#
 # Copyright (c) Microsoft Corporation.
 # SPDX-License-Identifier: BSD-2-Clause-Patent
 #

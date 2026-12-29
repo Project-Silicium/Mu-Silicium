@@ -1,5 +1,7 @@
 /**
   Copyright (C) Microsoft Corporation. All rights reserved.
+  Copyright (c) Project Silicium. All rights reserved.
+
   SPDX-License-Identifier: BSD-2-Clause-Patent
 **/
 
@@ -32,7 +34,7 @@ GetBootGraphic (
 
 UINT32
 EFIAPI
-GetBackgroundColor ()
+GetBackgroundColor (VOID)
 {
   return 0;
 }

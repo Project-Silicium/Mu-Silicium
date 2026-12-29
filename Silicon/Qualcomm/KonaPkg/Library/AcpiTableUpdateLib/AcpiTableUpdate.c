@@ -8,7 +8,7 @@
 #include <Protocol/EFISmem.h>
 
 VOID
-UpdateAcpiTables ()
+UpdateAcpiTables (VOID)
 {
   EFI_STATUS                          Status;
   EFI_CHIPINFO_PROTOCOL              *mChipInfoProtocol;

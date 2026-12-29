@@ -110,7 +110,7 @@ GetRankSize (
 EFI_STATUS
 GetUsableMemoryRanges (
   OUT EFI_MEMORY_RANGE **Range,
-  OUT UINT8             *RangeCount)
+  OUT UINT32            *RangeCount)
 {
   EFI_STATUS Status;
   EFI_MEMORY_REGION_DESCRIPTOR EMIRegion;

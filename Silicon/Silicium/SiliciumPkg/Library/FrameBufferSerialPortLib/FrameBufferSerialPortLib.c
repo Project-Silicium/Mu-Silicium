@@ -7,235 +7,166 @@
 #include "FrameBuffer.h"
 #include "Font.h"
 
-inline
+//
+// Frame Buffer Memory
+//
+STATIC EFI_PHYSICAL_ADDRESS mFbBase = 0;
+
+//
+// Frame Buffer Position
+//
+STATIC       EFI_FRAME_BUFFER_POSITION *mCurrentPosition = NULL;
+STATIC CONST EFI_FRAME_BUFFER_POSITION  mMaxPosition = {
+  FB_WIDTH  / CELL_WIDTH,
+  FB_HEIGHT / CELL_HEIGHT
+};
+
+//
+// Glyph Font
+//
+STATIC UINT8 mFontScale = 1;
+
 STATIC
-UINT8*
-DrawPixel (
-  IN UINT8  *Pixels,
-  IN UINT32  PixelColor,
-  IN UINT32  FontScale)
-{
-  // Repeat Action
-  for (UINT8 i = 0; i < FontScale; i++) {
-    // Save Pixel Color
-    UINT32 Color = PixelColor;
-
-    // Go theu each Byte
-    for (UINT8 j = 0; j < FB_BPP; j++) {
-      // Update Pixel Color
-      *Pixels++ = (UINT8)Color;
-
-      // Shift Pixel Color
-      Color >>= 8;
-    }
-  }
-
-  return Pixels;
-}
-
-inline
-STATIC
-UINT8*
+VOID
 DrawRow (
-  IN UINT8  *Pixels,
-  IN UINT32  RowData,
-  IN UINT32  FontScale,
-  IN UINTN   Stride)
+  IN UINT8 *RowPtr,
+  IN UINT8  Bits)
 {
-  // Repeat Action
-  for (UINT8 i = 0; i < FontScale; i++) {
-    // Save Row Data
-    UINT32 Data = RowData;
+#if FB_BPP == 4
+  // Set Destination Pointer
+  UINT32 *DestPtr = (UINT32 *)RowPtr;
 
-    // Go thru each Pixel
-    for (UINT8 j = 0; j < FONT_WIDTH; j++) {
-      // Set Pixel Color
-      UINT32 PixelColor = (Data & 1) ? 0xFFFFFFFF : 0x00000000;
-      
-      // Draw Pixel Color
-      Pixels = DrawPixel (Pixels, PixelColor, FontScale);
+  // Go through each Column
+  for (UINT8 Column = 0; Column < CELL_WIDTH; Column++) {
+    // Set Column Color
+    UINT32 ColumnColor = (Column < FONT_WIDTH && ((Bits >> Column) & 1)) ? FG_COLOR : BG_COLOR;
 
-      // Shift Row
-      Data >>= 1;
+    // Draw Column
+    for (UINT8 i = 0; i < mFontScale; i++) {
+      DestPtr[Column * mFontScale + i] = ColumnColor;
     }
-
-    // Append Stride
-    Pixels += Stride;
   }
-  
-  return Pixels;
+#else
+  // Set Destination Pointer
+  UINT8 *DestPtr = RowPtr;
+
+  // Go through each Column
+  for (UINT8 Column = 0; Column < CELL_WIDTH; Column++) {
+    // Set Column Color
+    UINT32 ColumnColor = (Column < FONT_WIDTH && ((Bits >> Column) & 1)) ? FG_COLOR : BG_COLOR;
+
+    // Go through each Scale Increment
+    for (UINT8 i = 0; i < mFontScale; i++) {
+      // Go through each Pixel Byte
+      for (UINT8 j = 0; j < FB_BPP; j++) {
+        // Set Color
+        UINT8 Color = (UINT8)(ColumnColor >> (j * 8));
+
+        // Draw Color
+        DestPtr[j] = Color;
+      }
+
+      // Increase Destination Pointer
+      DestPtr += FB_BPP;
+    }
+  }
+#endif
 }
 
+STATIC
 VOID
 DrawGlyph (
-  IN UINT8  *Pixels,
-  IN UINT64  Glyph,
-  IN UINT32  FontScale)
+  IN CONST UINT8 *Glyph,
+  IN UINT32       XPos,
+  IN UINT32       YPos)
 {
-  // Calculate Stride
-  UINTN Stride = (FB_WIDTH - (FONT_WIDTH * FontScale)) * FB_BPP;
+  // Set Cell Dimension
+  UINTN CellWidth  = (UINTN)CELL_WIDTH  * mFontScale;
+  UINTN CellHeight = (UINTN)CELL_HEIGHT * mFontScale;
 
-  // Split Glyph
-  UINT32 TopGlyph    = (UINT32)(Glyph >> 32);
-  UINT32 BottomGlyph = (UINT32)Glyph;
+  // Set Glyph Offsets
+  UINTN GlyphHortOffset = (XPos * CellWidth  * FB_BPP);
+  UINTN GlyphVertOffset = (YPos * CellHeight * FB_STRIDE);
 
-  // Set Inital Row Data
-  UINT32 RowData = TopGlyph;
+  // Set Frame Buffer Pointers
+  UINT8 *Base   = (UINT8 *)(UINTN)mFbBase;
+  UINT8 *RowPtr = Base + GlyphHortOffset + GlyphVertOffset;
 
-  // Go thru each Row
-  for (UINT8 Row = 0; Row < 12; Row++) {
-    // Switch Row Data
-    if (Row == 6) {
-      RowData = BottomGlyph;
+  // Go through each Row
+  for (UINTN Row = 0; Row < FONT_HEIGHT; Row++) {
+    for (UINT8 i = 0; i < mFontScale; i++) {
+      // Draw Row
+      DrawRow (RowPtr, Glyph[Row]);
+
+      // Increase Row Pointer
+      RowPtr += FB_STRIDE;
     }
-
-    // Draw Row
-    Pixels = DrawRow (Pixels, RowData, FontScale, Stride);
-
-    // Shift to next Row
-    RowData >>= FONT_WIDTH;
   }
 }
 
+STATIC
 VOID
-AdvanceNewLine (
-  IN EFI_PHYSICAL_ADDRESS       FbBase,
-  IN UINT64                     FbLength,
-  IN EFI_FRAME_BUFFER_POSITION *CurrentPosition,
-  IN EFI_FRAME_BUFFER_POSITION  MaxPosition)
+AdvanceNewLine (VOID)
 {
   // Wait
   MicroSecondDelay (FB_DELAY_US);
 
-  // Update Position
-  CurrentPosition->XPos  = 0;
-  CurrentPosition->YPos += 1;
+  // Reset X Position
+  mCurrentPosition->XPos = 0;
+
+  // Increase Y Position
+  mCurrentPosition->YPos++;
 
   // Verify Y Position
-  if (CurrentPosition->YPos >= MaxPosition.YPos) {
+  if (mCurrentPosition->YPos >= (mMaxPosition.YPos / mFontScale)) {
     // Clear Frame Buffer
-    ZeroMem ((VOID *)FbBase, FB_WIDTH * FB_HEIGHT * FB_BPP);
+    ZeroMem ((VOID *)(UINTN)mFbBase, FB_LENGTH);
 
-    // Reset X & Y Position
-    CurrentPosition->XPos = 0;
-    CurrentPosition->YPos = 0;
+    // Reset Y Position Position
+    mCurrentPosition->YPos = 0;
   }
 }
 
-UINT8
-GetFontScale ()
-{
-  // Get Smaller Display Dimension
-  UINT32 ShorterDimension = (FB_WIDTH < FB_HEIGHT) ? FB_WIDTH : FB_HEIGHT;
-
-  // Return Calculated Font Scale
-  return (ShorterDimension < 426) ? 1 : (UINT8)(ShorterDimension / 426);
-}
-
+STATIC
 VOID
-GetFbPositions (
-  IN  EFI_PHYSICAL_ADDRESS        FbBase,
-  IN  UINT64                      FbLength,
-  IN  UINT8                       FontScale,
-  OUT EFI_FRAME_BUFFER_POSITION **CurrentPosition,
-  OUT EFI_FRAME_BUFFER_POSITION  *MaxPosition)
+WriteCharacter (IN UINT8 Character)
 {
-  EFI_FRAME_BUFFER_POSITION LocalMaxPosition;
-
-  // Get Current Position
-  *CurrentPosition = (EFI_FRAME_BUFFER_POSITION *)(FbBase + FbLength - sizeof (EFI_FRAME_BUFFER_POSITION));
-
-  // Calculate Max Positions
-  LocalMaxPosition.XPos = FB_WIDTH  / ((FONT_WIDTH  + 1) * FontScale);
-  LocalMaxPosition.YPos = FB_HEIGHT / ((FONT_HEIGHT - 4) * FontScale);
-
-  // Pass Max Position
-  *MaxPosition = LocalMaxPosition;
-}
-
-VOID
-WriteFrameBuffer (
-  IN EFI_PHYSICAL_ADDRESS FbBase,
-  IN UINT64               FbLength,
-  IN UINT8                Character)
-{
-  EFI_FRAME_BUFFER_POSITION *CurrentPosition;
-  EFI_FRAME_BUFFER_POSITION  MaxPosition;
-  UINT8                     *Pixels;
-
-  // Set Glyph Font
-  STATIC CONST UINT64 GlyphFont[] = GLYPH_FONT;
-
-  // Set Glyph Font Scale
-  UINT8 GlyphFontScale = GetFontScale ();
-
-  // Get Frame Buffer Positions
-  GetFbPositions (FbBase, FbLength, GlyphFontScale, &CurrentPosition, &MaxPosition);
-
-  // Skip Invalid ACSII Characters
-  if (Character >= 127) {
+  // Handle Control Characters
+  if (Character == '\n') {
+    AdvanceNewLine ();
+    return;
+  } else if (Character == '\r') {
+    mCurrentPosition->XPos = 0;
     return;
   }
 
-  // Handle Control Characters
-  if (Character < 32) {
-    if (Character == '\n') {
-      AdvanceNewLine (FbBase, FbLength, CurrentPosition, MaxPosition);
-    } else if (Character == '\r') {
-      CurrentPosition->XPos = 0;
-    }
-
+  // Skip Unsupported Characters
+  if (Character >= GLYPH_COUNT + GLYPH_FIRST || Character < GLYPH_FIRST) {
     return;
   }
 
   // Skip leading Spaces
-  if (CurrentPosition->XPos == 0 && Character == ' ') {
+  if (mCurrentPosition->XPos == 0 && Character == ' ') {
     return;
   }
 
-  // Translate ACSII Character
-  UINT64 Glyph = GlyphFont[Character - 32];
-
-  // Calculate Glyph Dimension
-  UINTN GlyphWidth  = (FONT_WIDTH  + 1) * GlyphFontScale;
-  UINTN GlyphHeight = (FONT_HEIGHT - 4) * GlyphFontScale;
-
-  // Set Glyph Pixels
-  Pixels  = (VOID *)FbBase;
-  Pixels += (UINTN)CurrentPosition->YPos * GlyphHeight * (FB_WIDTH * FB_BPP);
-  Pixels += (UINTN)CurrentPosition->XPos * GlyphWidth  * FB_BPP;
+  // Set Glyph Font
+  STATIC CONST UINT8 GlyphFont[GLYPH_COUNT][FONT_HEIGHT] = GLYPH_FONT;
 
   // Draw Glyph
-  DrawGlyph (Pixels, Glyph, GlyphFontScale);
+  DrawGlyph (
+    GlyphFont[Character - GLYPH_FIRST],
+    mCurrentPosition->XPos,
+    mCurrentPosition->YPos
+  );
 
   // Increase X Position
-  CurrentPosition->XPos++;
+  mCurrentPosition->XPos++;
 
-  // Check Max X Position
-  if (CurrentPosition->XPos >= MaxPosition.XPos) {
-    AdvanceNewLine (FbBase, FbLength, CurrentPosition, MaxPosition);
+  // Advance to New Line
+  if (mCurrentPosition->XPos >= (mMaxPosition.XPos / mFontScale)) {
+    AdvanceNewLine ();
   }
-}
-
-EFI_STATUS
-GetFrameBufferMemory (
-  OUT EFI_PHYSICAL_ADDRESS *Base,
-  OUT UINT64               *Length)
-{
-  EFI_MEMORY_REGION_DESCRIPTOR FbRegion;
-
-  // Locate "Display Reserved" Memory Region
-  LocateMemoryRegionByName ("Display Reserved", &FbRegion);
-  LocateMemoryRegionByName ("Display_Reserved", &FbRegion);
-  if (!FbRegion.Address && !FbRegion.Length) {
-    return EFI_NOT_FOUND;
-  }
-
-  // Pass Frame Buffer Memory
-  *Base   = FbRegion.Address;
-  *Length = FbRegion.Length;
-
-  return EFI_SUCCESS;
 }
 
 UINTN
@@ -244,36 +175,18 @@ SerialPortWrite (
   IN UINT8 *Buffer,
   IN UINTN  NumberOfBytes)
 {
-  EFI_STATUS           Status;
-  EFI_PHYSICAL_ADDRESS FbBase;
-  UINT64               FbLength;
-
-  // Get Frame Buffer Memory
-  Status = GetFrameBufferMemory (&FbBase, &FbLength);
-  if (EFI_ERROR (Status)) {
+  // Verify Frame Buffer Base Address
+  if (mFbBase == 0) {
     return 0;
   }
 
-  // Get Interrupts State
-  BOOLEAN InterruptState = ArmGetInterruptState ();
-
-  // Disable Interrupts
-  if (InterruptState) {
-    ArmDisableInterrupts ();
-  }
-
-  // Write Debug Message to Frame Buffer
+  // Write Characters
   for (UINTN i = 0; i < NumberOfBytes; i++) {
-    WriteFrameBuffer (FbBase, FbLength, *Buffer++);
+    WriteCharacter (Buffer[i]);
   }
 
-  // Enable Interrupts
-  if (InterruptState) {
-    ArmEnableInterrupts ();
-  }
-
-  // Flush Frame Buffer
-  WriteBackInvalidateDataCacheRange ((VOID *)FbBase, FbLength);
+  // Flush Cache
+  WriteBackInvalidateDataCacheRange ((VOID *)(UINTN)mFbBase, FB_LENGTH);
 
   return NumberOfBytes;
 }
@@ -289,7 +202,7 @@ SerialPortRead (
 
 BOOLEAN
 EFIAPI
-SerialPortPoll ()
+SerialPortPoll (VOID)
 {
   return FALSE;
 }
@@ -321,9 +234,45 @@ SerialPortSetAttributes (
   return EFI_UNSUPPORTED;
 }
 
+STATIC
+UINT8
+CalculateFontScale (VOID)
+{
+  // Calculate Max Dimension
+  UINTN MaxWidth  = FB_WIDTH  / (CELL_WIDTH  * MIN_COLS);
+  UINTN MaxHeight = FB_HEIGHT / (CELL_HEIGHT * MIN_ROWS);
+
+  // Calculate Scale
+  UINT8 Scale = MIN (MaxWidth, MaxHeight);
+
+  // Return Scale
+  return Scale != 0 ? Scale : 1;
+}
+
 EFI_STATUS
 EFIAPI
-SerialPortInitialize ()
+SerialPortInitialize (VOID)
 {
+  EFI_STATUS                   Status;
+  EFI_MEMORY_REGION_DESCRIPTOR FbRegion;
+
+  // Locate Frame Buffer Memory Region
+  Status = LocateMemoryRegionByName ("Display Reserved", &FbRegion);
+  if (EFI_ERROR (Status)) {
+    Status = LocateMemoryRegionByName ("Display_Reserved", &FbRegion);
+    if (EFI_ERROR (Status)) {
+      return EFI_NOT_FOUND;
+    }
+  }
+
+  // Save Frame Buffer Base Address
+  mFbBase = FbRegion.Address;
+
+  // Get Current Position
+  mCurrentPosition = (EFI_FRAME_BUFFER_POSITION *)(UINTN)(mFbBase + FbRegion.Length - sizeof (EFI_FRAME_BUFFER_POSITION));
+
+  // Set Font Scale
+  mFontScale = CalculateFontScale ();
+
   return EFI_SUCCESS;
 }

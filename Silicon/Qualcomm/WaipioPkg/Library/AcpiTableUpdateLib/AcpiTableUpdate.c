@@ -18,7 +18,7 @@ STATIC EFI_SMEM_PROTOCOL         *mSmemProtocol;
 STATIC CHAR8                      SIDS[EFICHIPINFO_MAX_ID_LENGTH];
 
 EFI_STATUS
-LocateQcomProtocols ()
+LocateQcomProtocols (VOID)
 {
   EFI_STATUS Status;
 
@@ -220,7 +220,7 @@ GetMemoryRegionInfos (
 }
 
 VOID
-UpdateAcpiTables ()
+UpdateAcpiTables (VOID)
 {
   EFI_STATUS                   Status;
   EFI_ACPI_DESCRIPTION_HEADER *DsdtTable;

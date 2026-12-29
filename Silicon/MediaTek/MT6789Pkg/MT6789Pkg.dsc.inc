@@ -3,6 +3,7 @@
 #  Copyright (c) 2014, Linaro Limited. All rights reserved.
 #  Copyright (c) 2015 - 2020, Intel Corporation. All rights reserved.
 #  Copyright (c) 2018, Bingxing Wang. All rights reserved.
+#  Copyright (c) 2026, Project Silicium. All rights reserved.
 #  Copyright (c) Microsoft Corporation.
 #
 #  SPDX-License-Identifier: BSD-2-Clause-Patent
@@ -23,20 +24,20 @@
   #
   # ACPI
   #
-  gEfiMdeModulePkgTokenSpaceGuid.PcdAcpiDefaultOemTableId|0x202039383736544D
   gEfiMdeModulePkgTokenSpaceGuid.PcdAcpiDefaultOemRevision|0x6789
+  gEfiMdeModulePkgTokenSpaceGuid.PcdAcpiDefaultOemTableId|0x202039383736544D
 
   #
   # CPU
   #
-  gArmPlatformTokenSpaceGuid.PcdCoreCount|8
   gArmPlatformTokenSpaceGuid.PcdClusterCount|2
+  gArmPlatformTokenSpaceGuid.PcdCoreCount|8
 
   #
   # GIC
   #
-  gArmTokenSpaceGuid.PcdGicDistributorBase|0x0C000000
-  gArmTokenSpaceGuid.PcdGicRedistributorsBase|0x0C040000
+  gArmTokenSpaceGuid.PcdGicDistributorBase|0xC000000
+  gArmTokenSpaceGuid.PcdGicRedistributorsBase|0xC040000
 
   #
   # SMBIOS
@@ -44,16 +45,29 @@
   gSiliciumPkgTokenSpaceGuid.PcdSmbiosProcessorModel|"MediaTek (TM) Helio G99 @ 2.20 GHz"
   gSiliciumPkgTokenSpaceGuid.PcdSmbiosProcessorPartNumber|"MT6789"
 
-[LibraryClasses]
+[LibraryClasses.AARCH64.SEC]
   #
-  # SEC Libraries
+  # PrePi Libraries
   #
   PlatformSecLib|MT6789Pkg/Library/PlatformSecLib/PlatformSecLib.inf
 
+[LibraryClasses.AARCH64.DXE_DRIVER]
   #
-  # Custom Libraries
+  # IO Libraries
   #
   GpioImplLib|MT6789Pkg/Library/GpioImplLib/GpioImplLib.inf
+
+  #
+  # Clock Libraries
+  #
   ClockImplLib|MT6789Pkg/Library/ClockImplLib/ClockImplLib.inf
+
+  #
+  # Power Managment Libraries
+  #
   PmicWrapperImplLib|MT6789Pkg/Library/PmicWrapperImplLib/PmicWrapperImplLib.inf
+
+  #
+  # Storage Libraries
+  #
   MsdcImplLib|MT6789Pkg/Library/MsdcImplLib/MsdcImplLib.inf

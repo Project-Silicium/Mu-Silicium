@@ -1,334 +1,198 @@
 /**
-  Copyright (C) DuoWoA authors. All rights reserved.
+  Copyright (c) DuoWoA authors. All rights reserved.
+  Copyright (c) Project Silicium. All rights reserved.
+
   SPDX-License-Identifier: BSD-2-Clause-Patent
 **/
 
+#include <Library/BaseLib.h>
 #include <Library/DebugLib.h>
-#include <Library/BaseCryptLib.h>
-#include <Library/SecureBootHandlerLib.h>
 #include <Library/UefiBootServicesTableLib.h>
-#include <Library/MuSecureBootKeySelectorLib.h>
+#include <Library/UefiRuntimeServicesTableLib.h>
 #include <Library/MemoryAllocationLib.h>
-#include <Library/DxeServicesLib.h>
 #include <Library/BaseMemoryLib.h>
 #include <Library/PcdLib.h>
 
-#include <Protocol/SimpleFileSystem.h>
+#include <Protocol/VariablePolicy.h>
 
-#include <Guid/FileInfo.h>
+#include <Guid/GlobalVariable.h>
+#include <Guid/ImageAuthentication.h>
 
 #include "SecureBootHandler.h"
 
 //
 // Global Variables
 //
-STATIC VOID *RegisteredSfsProtocol = NULL;
+VOID *RegisteredSfsProtocol = NULL;
 
 #if ENABLE_SECUREBOOT == 1
-BOOLEAN
-ReplaceSiPolicy (
-  IN UINT8 *CurrentFile,
-  IN UINTN  CurrentFileSize,
-  IN UINT8 *NewFile,
-  IN UINTN  NewFileSize)
+STATIC
+EFI_STATUS
+SetRuntimeVariable (
+  IN       CHAR16   *VariableName,
+  IN CONST EFI_GUID *VariableGroupGuid,
+  IN CONST VOID     *Data,
+  IN CONST UINTN     DataSize)
 {
-  BOOLEAN Status;
-  UINT8   CurrentHash[SHA256_DIGEST_SIZE];
-  UINT8   NewHash[SHA256_DIGEST_SIZE];
-
-  // Verify Arguments
-  if (CurrentFile == NULL || NewFile == NULL) {
-    return TRUE;
-  }
-
-  // Get Current SiPolicy Hash
-  Status = Sha256HashAll (CurrentFile, CurrentFileSize, CurrentHash);
-  if (!Status) {
-    DEBUG ((EFI_D_ERROR, "%a: Failed to get SHA-256 Hash of Current SiPolicy!\n", __FUNCTION__));
-    return TRUE;
-  }
-
-  // Get New SiPolicy Hash
-  Status = Sha256HashAll (NewFile, NewFileSize, NewHash);
-  if (!Status) {
-    DEBUG ((EFI_D_ERROR, "%a: Failed to get SHA-256 Hash of New SiPolicy!\n", __FUNCTION__));
-    return TRUE;
-  }
-
-  // Compare SiPolicy Hashes
-  if (CompareMem (CurrentHash, NewHash, SHA256_DIGEST_SIZE) != 0) {
-    return TRUE;
-  }
-
-  return FALSE;
-}
-
-VOID
-GetSiPolicyContent (
-  IN  EFI_FILE_PROTOCOL  *FsVolume,
-  IN  EFI_FILE_HANDLE     File,
-  OUT UINT8             **Content,
-  OUT UINTN              *ContentSize)
-{
-  EFI_STATUS     Status       = EFI_SUCCESS;
-  EFI_FILE_INFO *FileInfo     = NULL;
-  UINTN          FileInfoSize = 0;
-
   // Verify Parameters
-  if (FsVolume == NULL || File == NULL || Content == NULL || ContentSize == NULL) {
-    return;
+  if ((Data == NULL) || (DataSize == 0)) {
+    return EFI_INVALID_PARAMETER;
   }
 
-  // Get File Info Size
-  Status = FsVolume->GetInfo (File, &gEfiFileInfoGuid, &FileInfoSize, NULL);
-  if (EFI_ERROR (Status) && Status != EFI_BUFFER_TOO_SMALL) {
-    DEBUG ((EFI_D_ERROR, "%a: Failed to get File Info Size! Status = %r\n", __FUNCTION__, Status));
-    goto cleanup;
-  }
+  // Set Secure Boot Variable
+  return gRT->SetVariable (VariableName, (EFI_GUID *)VariableGroupGuid, EFI_VARIABLE_BOOTSERVICE_ACCESS | EFI_VARIABLE_RUNTIME_ACCESS, DataSize, (VOID *)Data);
+}
+
+STATIC
+EFI_STATUS
+LockRuntimeVariable (
+  IN EDKII_VARIABLE_POLICY_PROTOCOL *VariablePolicy,
+  IN CONST CHAR16                   *VariableName,
+  IN CONST EFI_GUID                 *VariableGroupGuid)
+{
+  EFI_STATUS             Status;
+  VARIABLE_POLICY_ENTRY *Policy;
+  UINT8                 *PolicyBuffer;
+  UINTN                  NameSize;
+  UINTN                  PolicySize;
+
+  // Get Memory Sizes
+  NameSize   = StrSize (VariableName);
+  PolicySize = sizeof (VARIABLE_POLICY_ENTRY) + NameSize;
 
   // Allocate Memory
-  FileInfo = AllocateZeroPool (FileInfoSize);
-  if (FileInfo == NULL) {
-    DEBUG ((EFI_D_ERROR, "%a: Failed to Allocate Memory for File Info!\n", __FUNCTION__));
-    goto cleanup;
+  PolicyBuffer = AllocateZeroPool (PolicySize);
+  if (PolicyBuffer == NULL) {
+    return EFI_OUT_OF_RESOURCES;
   }
 
-  // Get SiPolicy File Infos
-  Status = FsVolume->GetInfo (File, &gEfiFileInfoGuid, &FileInfoSize, FileInfo);
-  if (EFI_ERROR (Status)) {
-    DEBUG ((EFI_D_ERROR, "%a: Failed to get SiPolicy File Info! Status = %r\n", __FUNCTION__, Status));
-    goto cleanup;
-  }
+  // Set Variable Policy Details
+  Policy                     = (VARIABLE_POLICY_ENTRY *)PolicyBuffer;
+  Policy->Version            = VARIABLE_POLICY_ENTRY_REVISION;
+  Policy->Size               = (UINT16)PolicySize;
+  Policy->Namespace          = *VariableGroupGuid;
+  Policy->MinSize            = 0;
+  Policy->MaxSize            = MAX_UINT32;
+  Policy->AttributesMustHave = 0;
+  Policy->AttributesCantHave = 0;
+  Policy->LockPolicyType     = VARIABLE_POLICY_TYPE_LOCK_NOW;
+  Policy->OffsetToName       = sizeof (VARIABLE_POLICY_ENTRY);
 
-  // Save File Size
-  *ContentSize = FileInfo->FileSize;
+  // Copy Variable Name
+  CopyMem (PolicyBuffer + Policy->OffsetToName, VariableName, NameSize);
 
-  // Allocate Memory
-  *Content = AllocateZeroPool (*ContentSize);
-  if (*Content == NULL) {
-    DEBUG ((EFI_D_ERROR, "%a: Failed to Allocate Memory for SiPolicy File Content!\n", __FUNCTION__));
-    goto cleanup;
-  }
+  // Register Variable Policy
+  Status = VariablePolicy->RegisterVariablePolicy (Policy);
 
-  // Get SiPolicy File Content
-  Status = FsVolume->Read (File, ContentSize, *Content);
-  if (EFI_ERROR (Status)) {
-    DEBUG ((EFI_D_ERROR, "%a: Failed to get SiPolicy File Content! Status = %r\n", __FUNCTION__, Status));
-  }
+  // Free Buffer
+  FreePool (PolicyBuffer);
 
-cleanup:
-  // Free File Info Buffer
-  if (FileInfo != NULL) {
-    FreePool (FileInfo);
-  }
+  return Status;
 }
-#endif
 
-VOID
-ManageSiPolicy (
-  IN EFI_FILE_PROTOCOL *FsVolume,
-  IN EFI_FILE_HANDLE    File)
+STATIC
+EFI_STATUS
+SetSecureBootVariables (VOID)
 {
-  EFI_STATUS  Status;
+  EFI_STATUS Status;
 
-  // Verify Parameter
-  if (FsVolume == NULL || File == NULL) {
-    return;
-  }
+  // Set Default Values
+  UINT8 SetupMode      = 0;
+  UINT8 SecureBootMode = 1;
 
-#if ENABLE_SECUREBOOT == 1
-  UINT8 *FileContent           = NULL;
-  UINT8 *CustomFileContent     = NULL;
-  UINTN  FileContentSize       = 0;
-  UINTN  CustomFileContentSize = 0;
+  // Set Secure Boot Variables
+  Status  = SetRuntimeVariable (EFI_IMAGE_SECURITY_DATABASE,  &gEfiImageSecurityDatabaseGuid, FixedPcdGetPtr (PcdDefaultDb),  FixedPcdGetSize (PcdDefaultDb));
+  Status |= SetRuntimeVariable (EFI_IMAGE_SECURITY_DATABASE1, &gEfiImageSecurityDatabaseGuid, FixedPcdGetPtr (PcdDefaultDbx), FixedPcdGetSize (PcdDefaultDbx));
+  Status |= SetRuntimeVariable (EFI_KEY_EXCHANGE_KEY_NAME,    &gEfiGlobalVariableGuid,        FixedPcdGetPtr (PcdDefaultKek), FixedPcdGetSize (PcdDefaultKek));
+  Status |= SetRuntimeVariable (EFI_PLATFORM_KEY_NAME,        &gEfiGlobalVariableGuid,        FixedPcdGetPtr (PcdDefaultPk),  FixedPcdGetSize (PcdDefaultPk));
+  Status |= SetRuntimeVariable (EFI_SETUP_MODE_NAME,          &gEfiGlobalVariableGuid,        &SetupMode,                     sizeof (SetupMode));
+  Status |= SetRuntimeVariable (EFI_SECURE_BOOT_MODE_NAME,    &gEfiGlobalVariableGuid,        &SecureBootMode,                sizeof (SecureBootMode));
 
-  // Get Custom "SiPolicy.p7b" File
-  Status = GetSectionFromAnyFv (FixedPcdGetPtr (PcdSiPolicyFile), EFI_SECTION_RAW, 0, (VOID *)&CustomFileContent, &CustomFileContentSize);
+  // Check for Errors
   if (EFI_ERROR (Status)) {
-    DEBUG ((EFI_D_ERROR, "%a: Failed to Get Custom \"SiPolicy.p7b\" from any FV! Status = %r\n", __FUNCTION__, Status));
-    goto cleanup;
+    DEBUG ((EFI_D_ERROR, "%a: Failed to Set Secure Boot Variables!\n", __FUNCTION__));
+    return Status;
   }
 
-  // Get current "SiPolicy.p7b" File Content
-  GetSiPolicyContent (FsVolume, File, &FileContent, &FileContentSize);
-
-  // Check SiPolicy Hash
-  if (ReplaceSiPolicy (FileContent, FileContentSize, CustomFileContent, CustomFileContentSize)) {
-    // Write new SiPolicy Data
-    Status = FsVolume->Write (File, &CustomFileContentSize, CustomFileContent);
-    if (EFI_ERROR (Status)) {
-      DEBUG ((EFI_D_ERROR, "%a: Failed to Write new SiPolicy Data! Status = %r\n", __FUNCTION__, Status));
-      goto cleanup;
-    }
-  }
-
-  // Close SiPolicy
-  FsVolume->Close (File);
-
-cleanup:
-  // Free Custom SiPolicy Content Buffer
-  if (CustomFileContent != NULL) {
-    FreePool (CustomFileContent);
-  }
-
-  // Free SiPolicy Content Buffer
-  if (FileContent != NULL) {
-    FreePool (FileContent);
-  }
-#else
-  // Delete "SiPolicy.p7b" File
-  Status = FsVolume->Delete (File);
-  if (EFI_ERROR (Status)) {
-    DEBUG ((EFI_D_ERROR, "%a: Failed to Delete \"SiPolicy.p7b\"! Status = %r\n", __FUNCTION__, Status));
-    return;
-  }
-#endif
+  return EFI_SUCCESS;
 }
 
-VOID
-ProcessFileSystem (IN EFI_FILE_PROTOCOL *FsVolume)
+STATIC
+EFI_STATUS
+LockSecureBootVariables (VOID)
 {
-  EFI_STATUS      Status;
-  EFI_FILE_HANDLE BootmgfwFile;
-  EFI_FILE_HANDLE SiPolicyFile;
+  EFI_STATUS                      Status;
+  EDKII_VARIABLE_POLICY_PROTOCOL *VariablePolicyProtocol;
 
-  // Verify Parameter
-  if (FsVolume == NULL) {
-    return;
-  }
-
-  // Verify "bootmgfw.efi" Existence
-  Status = FsVolume->Open (FsVolume, &BootmgfwFile, EFI_BOOTMGFW_FILE_PATH, EFI_FILE_MODE_READ, EFI_FILE_READ_ONLY | EFI_FILE_SYSTEM);
+  // Locate Variable Policy Protocol
+  Status = gBS->LocateProtocol (&gEdkiiVariablePolicyProtocolGuid, NULL, (VOID *)&VariablePolicyProtocol);
   if (EFI_ERROR (Status)) {
-    return;
+    DEBUG ((EFI_D_ERROR, "%a: Failed to Locate Variable Policy Protocol!\n", __FUNCTION__));
+    return Status;
   }
 
-  // Close "bootmgfw.efi"
-  FsVolume->Close (BootmgfwFile);
+  // Lock Secure Boot Variables
+  Status  = LockRuntimeVariable (VariablePolicyProtocol, EFI_IMAGE_SECURITY_DATABASE,  &gEfiImageSecurityDatabaseGuid);
+  Status |= LockRuntimeVariable (VariablePolicyProtocol, EFI_IMAGE_SECURITY_DATABASE1, &gEfiImageSecurityDatabaseGuid);
+  Status |= LockRuntimeVariable (VariablePolicyProtocol, EFI_KEY_EXCHANGE_KEY_NAME,    &gEfiGlobalVariableGuid);
+  Status |= LockRuntimeVariable (VariablePolicyProtocol, EFI_PLATFORM_KEY_NAME,        &gEfiGlobalVariableGuid);
+  Status |= LockRuntimeVariable (VariablePolicyProtocol, EFI_SETUP_MODE_NAME,          &gEfiGlobalVariableGuid);
+  Status |= LockRuntimeVariable (VariablePolicyProtocol, EFI_SECURE_BOOT_MODE_NAME,    &gEfiGlobalVariableGuid);
 
-  // Open current "SiPolicy.p7b" File
-  Status = FsVolume->Open (FsVolume, &SiPolicyFile, EFI_SIPOLICY_FILE_PATH, EFI_FILE_MODE_READ | EFI_FILE_MODE_WRITE, 0);
-  if (EFI_ERROR (Status) && Status != EFI_NOT_FOUND) {
-    DEBUG ((EFI_D_ERROR, "%a: Failed to Open \"SiPolicy.p7b\"! Status = %r\n", __FUNCTION__, Status));
-    return;
+  // Check for Errors
+  if (EFI_ERROR (Status)) {
+    DEBUG ((EFI_D_ERROR, "%a: Failed to Lock Secure Boot Variables!\n"));
+    return Status;
   }
 
-#if ENABLE_SECUREBOOT == 1
-  // Create "SiPolicy.p7b" File
-  if (Status == EFI_NOT_FOUND) {
-    Status = FsVolume->Open (FsVolume, &SiPolicyFile, EFI_SIPOLICY_FILE_PATH, EFI_FILE_MODE_READ | EFI_FILE_MODE_WRITE | EFI_FILE_MODE_CREATE, 0);
-    if (EFI_ERROR (Status)) {
-      DEBUG ((EFI_D_ERROR, "%a: Failed to Create \"SiPolicy.p7b\"! Status = %r\n", __FUNCTION__, Status));
-      return;
-    }
-  }
-#else
-  // Check SiPolicy Presence
-  if (Status == EFI_NOT_FOUND) {
-    return;
-  }
-#endif
-
-  // Manage SiPolicy
-  ManageSiPolicy (FsVolume, SiPolicyFile);
+  return EFI_SUCCESS;
 }
+#endif
 
 VOID
 EFIAPI
-FileSystemCallback (
+SetupSecureBoot (
   IN EFI_EVENT  Event,
   IN VOID      *Context)
-{
-  EFI_STATUS                       Status      = EFI_SUCCESS;
-  EFI_SIMPLE_FILE_SYSTEM_PROTOCOL *SfsProtocol = NULL;
-  EFI_FILE_PROTOCOL               *FsVolume    = NULL;
-  EFI_HANDLE                      *SfsBuffer   = NULL;
-  UINTN                            SfsCount    = 0;
-
-  while (TRUE) {
-    // Reset SFS Handle Buffer Details
-    SfsBuffer = NULL;
-    SfsCount  = 0;
-
-    // Locate SFS Protocol Handles
-    Status = gBS->LocateHandleBuffer (ByRegisterNotify, NULL, RegisteredSfsProtocol, &SfsCount, &SfsBuffer);
-    if (EFI_ERROR (Status)) {
-      break;
-    }
-
-    // Go thru each SFS Handle
-    for (UINTN i = 0; i < SfsCount; i++) {
-      // Reset SFS Protocol Details
-      SfsProtocol = NULL;
-      FsVolume    = NULL;
-
-      // Get SFS Protocol
-      Status = gBS->HandleProtocol (SfsBuffer[i], &gEfiSimpleFileSystemProtocolGuid, (VOID **)&SfsProtocol);
-      if (EFI_ERROR (Status)) {
-        DEBUG ((EFI_D_ERROR, "%a: Failed to get SFS Protocol! Status = %r\n", __FUNCTION__, Status));
-        continue;
-      }
-
-      // Open FS Volume
-      Status = SfsProtocol->OpenVolume (SfsProtocol, &FsVolume);
-      if (EFI_ERROR (Status)) {
-        DEBUG ((EFI_D_ERROR, "%a: Failed to Open FS Volume! Status = %r\n", __FUNCTION__, Status));
-        continue;
-      }
-
-      // Process File System
-      ProcessFileSystem (FsVolume);
-
-      // Close FS Volume
-      Status = FsVolume->Close (FsVolume);
-      if (EFI_ERROR (Status)) {
-        DEBUG ((EFI_D_ERROR, "%a: Failed to Close FS Volume! Status = %r\n", __FUNCTION__, Status));
-      }
-    }
-
-    // Free Buffer
-    if (SfsBuffer != NULL) {
-      FreePool (SfsBuffer);
-    }
-  }
-
-  // Free Buffer
-  if (SfsBuffer != NULL) {
-    FreePool (SfsBuffer);
-  }
-}
-
-EFI_STATUS
-SetupSecureBoot ()
 {
   EFI_STATUS  Status;
   EFI_EVENT   CallbackEvent;
 
 #if ENABLE_SECUREBOOT == 1
-  // Enroll Secure Boot Keys
-  Status = SetSecureBootConfig (0);
-  if (EFI_ERROR (Status)) {
-    DEBUG ((EFI_D_ERROR, "%a: Failed to Enroll Secure Boot Keys!\n", __FUNCTION__));
-    return Status;
-  }
+  // Set Secure Boot Variables
+  Status = SetSecureBootVariables ();
+  ASSERT_EFI_ERROR (Status);
+
+  // Lock Secure Boot Variables
+  Status = LockSecureBootVariables ();
+  ASSERT_EFI_ERROR (Status);
 #endif
 
-  // Create Callback Event
+  // Create Filesystem Callback Event
   Status = gBS->CreateEvent (EVT_NOTIFY_SIGNAL, TPL_CALLBACK, FileSystemCallback, NULL, &CallbackEvent);
-  if (EFI_ERROR (Status)) {
-    DEBUG ((EFI_D_ERROR, "%a: Failed to Create Callback Event!\n", __FUNCTION__));
-    return Status;
-  }
+  ASSERT_EFI_ERROR (Status);
 
-  // Register Callback Event
+  // Register Protocol Notify
   Status = gBS->RegisterProtocolNotify (&gEfiSimpleFileSystemProtocolGuid, CallbackEvent, &RegisteredSfsProtocol);
-  if (EFI_ERROR (Status)) {
-    DEBUG ((EFI_D_ERROR, "%a: Failed to Register Callback Event!\n", __FUNCTION__));
-    return Status;
-  }
+  ASSERT_EFI_ERROR (Status);
 
   // Process Already Present File Systems
-  gBS->SignalEvent (CallbackEvent);
+  if (!EFI_ERROR (Status)) {
+    gBS->SignalEvent (CallbackEvent);
+  }
 
-  return EFI_SUCCESS;
+  // Close Event
+  gBS->CloseEvent (Event);
+}
+
+EFI_STATUS
+EFIAPI
+SecureBootHandlerEntry (
+  IN EFI_HANDLE        ImageHandle,
+  IN EFI_SYSTEM_TABLE *SystemTable)
+{
+  EFI_EVENT EndOfDxeEvent;
+
+  // Create EndOfDxe Event
+  return gBS->CreateEventEx (EVT_NOTIFY_SIGNAL, TPL_CALLBACK, SetupSecureBoot, NULL, &gEfiEndOfDxeEventGroupGuid, &EndOfDxeEvent);
 }

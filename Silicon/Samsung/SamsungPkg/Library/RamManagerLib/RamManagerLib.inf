@@ -24,6 +24,7 @@
   MemoryMapHelperLib
   ArmSmcLib
   ArmHvcLib
+  ArmLib
   PcdLib
   IoLib
 

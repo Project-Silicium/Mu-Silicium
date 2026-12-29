@@ -3,6 +3,7 @@
 #  Copyright (c) 2014, Linaro Limited. All rights reserved.
 #  Copyright (c) 2015 - 2020, Intel Corporation. All rights reserved.
 #  Copyright (c) 2018, Bingxing Wang. All rights reserved.
+#  Copyright (c) 2026, Project Silicium. All rights reserved.
 #  Copyright (c) Microsoft Corporation.
 #
 #  SPDX-License-Identifier: BSD-2-Clause-Patent
@@ -28,14 +29,14 @@
   #
   # ACPI
   #
-  gEfiMdeModulePkgTokenSpaceGuid.PcdAcpiDefaultOemTableId|0x2030323839453553
   gEfiMdeModulePkgTokenSpaceGuid.PcdAcpiDefaultOemRevision|0x9820
+  gEfiMdeModulePkgTokenSpaceGuid.PcdAcpiDefaultOemTableId|0x2030323839453553
 
   #
   # CPU
   #
-  gArmPlatformTokenSpaceGuid.PcdCoreCount|8
   gArmPlatformTokenSpaceGuid.PcdClusterCount|3
+  gArmPlatformTokenSpaceGuid.PcdCoreCount|8
 
   #
   # GIC
@@ -50,6 +51,12 @@
   gSamsungPkgTokenSpaceGuid.PcdGpioCtrlAddr|{ 0x00, 0x00, 0x43, 0x10, 0x00, 0x00, 0x83, 0x10, 0x00, 0x00, 0x03, 0x13, 0x00, 0x00, 0xC4, 0x13, 0x00, 0x00, 0x58, 0x15, 0x00, 0x00, 0x85, 0x15, 0x00, 0x00, 0xC3, 0x15, 0x00, 0x00, 0xC6, 0x18 }
 
   #
+  # SMBIOS
+  #
+  gSiliciumPkgTokenSpaceGuid.PcdSmbiosProcessorModel|"Exynos (TM) 9820 @ 2.73 GHz"
+  gSiliciumPkgTokenSpaceGuid.PcdSmbiosProcessorPartNumber|"S5E9820"
+
+  #
   # SPEEDY
   # List Contents: 0x15970000, 0x15980000
   #
@@ -60,24 +67,13 @@
   #
   gSamsungPkgTokenSpaceGuid.PcdHasSecurePgtbl|TRUE
 
+[LibraryClasses.AARCH64.SEC]
   #
-  # SMBIOS
-  #
-  gSiliciumPkgTokenSpaceGuid.PcdSmbiosProcessorModel|"Exynos (TM) 9820 @ 2.73 GHz"
-  gSiliciumPkgTokenSpaceGuid.PcdSmbiosProcessorPartNumber|"S5E9820"
-
-[LibraryClasses]
-  #
-  # SEC Libraries
+  # PrePi Libraries
   #
   PlatformSecLib|S5E9820Pkg/Library/PlatformSecLib/PlatformSecLib.inf
 
-  #
-  # UEFI Libraries
-  #
-  HwResetSystemLib|S5E9820Pkg/Library/ResetSystemLib/ResetSystemLib.inf
-  ResetSystemLib|S5E9820Pkg/Library/ResetSystemLib/ResetSystemLib.inf
-
+[LibraryClasses.AARCH64.DXE_DRIVER]
   #
   # IO Libraries
   #
@@ -92,3 +88,10 @@
   # Samsung Libraries
   #
   UsiLib|S5E9820Pkg/Library/UsiLib/UsiLib.inf
+
+[LibraryClasses.AARCH64.DXE_RUNTIME_DRIVER]
+  #
+  # Reset Libraries
+  #
+  HwResetSystemLib|S5E9820Pkg/Library/ResetSystemLib/ResetSystemLib.inf
+  ResetSystemLib|S5E9820Pkg/Library/ResetSystemLib/ResetSystemLib.inf

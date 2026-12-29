@@ -5,6 +5,6 @@
   This Function Updates the ACPI Tables.
 **/
 VOID
-UpdateAcpiTables ();
+UpdateAcpiTables (VOID);
 
 #endif /* _ACPI_TABLE_UPDATE_LIB_H_ */

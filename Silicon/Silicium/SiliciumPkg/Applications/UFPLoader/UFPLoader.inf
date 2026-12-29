@@ -24,7 +24,7 @@
   PcdLib
 
 [FixedPcd]
-  gSiliciumPkgTokenSpaceGuid.PcdUfpDeviveFwFile
+  gSiliciumPkgTokenSpaceGuid.PcdUfpDeviceFwFile
 
 [Protocols]
   gEfiLoadedImageProtocolGuid

@@ -1,5 +1,7 @@
 /**
   Copyright (c) 2020, Intel Corporation. All rights reserved.
+  Copyright (c) 2026, Project Silicium. All rights reserved.
+
   SPDX-License-Identifier: BSD-2-Clause-Patent
 **/
 
@@ -291,7 +293,7 @@ exit:
 
 EFI_STATUS
 EFIAPI
-RegisterAcpiProtocolNotify ()
+RegisterAcpiProtocolNotify (VOID)
 {
   EFI_STATUS Status;
   EFI_EVENT  CallbackEvent;

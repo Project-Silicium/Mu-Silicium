@@ -3,6 +3,7 @@
 #  Copyright (c) 2014, Linaro Limited. All rights reserved.
 #  Copyright (c) 2015 - 2020, Intel Corporation. All rights reserved.
 #  Copyright (c) 2018, Bingxing Wang. All rights reserved.
+#  Copyright (c) 2026, Project Silicium. All rights reserved.
 #  Copyright (c) Microsoft Corporation.
 #
 #  SPDX-License-Identifier: BSD-2-Clause-Patent
@@ -23,47 +24,60 @@
   #
   # ACPI
   #
-!if $(SOC_TYPE) == 0
-  gEfiMdeModulePkgTokenSpaceGuid.PcdAcpiDefaultOemTableId|0x202038363736544D
-  gEfiMdeModulePkgTokenSpaceGuid.PcdAcpiDefaultOemRevision|0x6768
-!elseif $(SOC_TYPE) == 1
-  gEfiMdeModulePkgTokenSpaceGuid.PcdAcpiDefaultOemTableId|0x205439363736544D
+!if $(SOC_TYPE) == 1
   gEfiMdeModulePkgTokenSpaceGuid.PcdAcpiDefaultOemRevision|0x6769
+  gEfiMdeModulePkgTokenSpaceGuid.PcdAcpiDefaultOemTableId|0x205439363736544D
+!else
+  gEfiMdeModulePkgTokenSpaceGuid.PcdAcpiDefaultOemRevision|0x6768
+  gEfiMdeModulePkgTokenSpaceGuid.PcdAcpiDefaultOemTableId|0x202038363736544D
 !endif
 
   #
   # CPU
   #
-  gArmPlatformTokenSpaceGuid.PcdCoreCount|8
   gArmPlatformTokenSpaceGuid.PcdClusterCount|2
+  gArmPlatformTokenSpaceGuid.PcdCoreCount|8
 
   #
   # GIC
   #
-  gArmTokenSpaceGuid.PcdGicDistributorBase|0x0C000000
-  gArmTokenSpaceGuid.PcdGicRedistributorsBase|0x0C040000
+  gArmTokenSpaceGuid.PcdGicDistributorBase|0xC000000
+  gArmTokenSpaceGuid.PcdGicRedistributorsBase|0xC040000
 
   #
   # SMBIOS
   #
-!if $(SOC_TYPE) == 0
-  gSiliciumPkgTokenSpaceGuid.PcdSmbiosProcessorModel|"MediaTek (TM) Helio P65 @ 2.00 GHz"
-  gSiliciumPkgTokenSpaceGuid.PcdSmbiosProcessorPartNumber|"MT6768"
-!elseif $(SOC_TYPE) == 1
+!if $(SOC_TYPE) == 1
   gSiliciumPkgTokenSpaceGuid.PcdSmbiosProcessorModel|"MediaTek (TM) Helio G80 @ 2.00 GHz"
   gSiliciumPkgTokenSpaceGuid.PcdSmbiosProcessorPartNumber|"MT6769T"
+!else
+  gSiliciumPkgTokenSpaceGuid.PcdSmbiosProcessorModel|"MediaTek (TM) Helio P65 @ 2.00 GHz"
+  gSiliciumPkgTokenSpaceGuid.PcdSmbiosProcessorPartNumber|"MT6768"
 !endif
 
-[LibraryClasses]
+[LibraryClasses.AARCH64.SEC]
   #
-  # SEC Libraries
+  # PrePi Libraries
   #
   PlatformSecLib|MT6768Pkg/Library/PlatformSecLib/PlatformSecLib.inf
 
+[LibraryClasses.AARCH64.DXE_DRIVER]
   #
-  # Custom Libraries
+  # IO Libraries
   #
   GpioImplLib|MT6768Pkg/Library/GpioImplLib/GpioImplLib.inf
+
+  #
+  # Clock Libraries
+  #
   ClockImplLib|MT6768Pkg/Library/ClockImplLib/ClockImplLib.inf
+
+  #
+  # Power Management Libraries
+  #
   PmicWrapperImplLib|MT6768Pkg/Library/PmicWrapperImplLib/PmicWrapperImplLib.inf
+
+  #
+  # Storage Libraries
+  #
   MsdcImplLib|MT6768Pkg/Library/MsdcImplLib/MsdcImplLib.inf

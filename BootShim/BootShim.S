@@ -1,39 +1,54 @@
-_Head:
-  adr   x1, _Payload    /* Set _Entry address */
-  b     _Start          /* Jump to the real code */
-
 #if REQUIRES_KERNEL_HEADER == 1
-_StackBase:
-  .quad FD_BASE         /* Text Offset */
+_Header:
+  // Jump to Entry Point
+  b     _Entry
+  nop
 
-_StackSize:
-  .quad FD_SIZE         /* Image Size */
-  .quad 0               /* Flags */
-  .quad 0               /* Reserved */
-  .quad 0               /* Reserved */
-  .quad 0               /* Reserved */
-  .ascii "ARM\x64"      /* ARM64 Magic */
-  .long 0               /* Reserved */
+  .quad PAYLOAD_BASE   // Kernel Offset
+  .quad PAYLOAD_SIZE   // Kernel Size
+  .quad 0              // Kernel Flags
+  .quad 0              // Reserved
+  .quad 0              // Reserved
+  .quad 0              // Reserved
+  .ascii "ARM\x64"     // Magic Number
+  .long 0              // Reserved
 #endif
 
-_Start:
-  mov   x4, x1
-  ldr   x5, =FD_BASE
-  cmp   x4, x5
-  beq   _Entry
-  ldr   x6,  =FD_SIZE
+_Entry:
+  // Get Destination Payload Memory Details
+  ldr   x0, =PAYLOAD_BASE
+  ldr   x1, =PAYLOAD_SIZE
+
+  // Get current Payload Memory Location
+  adr   x2, _Payload
+
+  // Compare Memory Locations
+  cmp   x2, x0
+  beq   _Jump
+
+  // Save Destination Address
+  mov   x5, x0
 
 _CopyLoop:
-  ldp   x2, x3, [x4], #16
-  stp   x2, x3, [x5], #16
-  subs  x6, x6, #16
-  b.ne  _CopyLoop
-  ldr   x5, =FD_BASE
+  // Reallocate Payload
+  ldp   x3, x4, [x2], #16
+  stp   x3, x4, [x5], #16
+  subs  x1, x1, #16
 
-_Entry:
-  br    x5
+  // Continue Reallocation
+  b.gt  _CopyLoop
+
+  // Synchronize Data & Context
+  dsb   sy
+  isb
+
+_Jump:
+  // Jump to Payload
+  br    x0
 
 _Dead:
+  // Infinite Loop
+  wfi
   b     _Dead
 
 .text

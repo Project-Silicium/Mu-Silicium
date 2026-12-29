@@ -25,4 +25,3 @@
   gSiliciumPkgTokenSpaceGuid.PcdFrameBufferWidth
   gSiliciumPkgTokenSpaceGuid.PcdFrameBufferHeight
   gSiliciumPkgTokenSpaceGuid.PcdFrameBufferColorDepth
-  gSiliciumPkgTokenSpaceGuid.PcdFrameBufferDelay

@@ -1,7 +1,8 @@
 ##
 #  Copyright (c) 2015 Hewlett-Packard Development Company, L.P.
-#  Copyright (c) 2011-2017, ARM Ltd. All rights reserved.
+#  Copyright (c) 2011 - 2017, ARM Ltd. All rights reserved.
 #  Copyright (c) 2020, Arm Limited. All rights reserved.
+#  Copyright (c) 2026, Project Silicium. All rights reserved.
 #
 #  SPDX-License-Identifier: BSD-2-Clause-Patent
 ##
@@ -34,7 +35,6 @@
   ArmLib
   PrePiLib
   DebugLib
-  DebugAgentLib
   BaseMemoryLib
   PlatformSecLib
   PrePiHobListPointerLib
@@ -43,7 +43,6 @@
   MemoryInitPeiLib
   PlatformPeiLib
   SerialPortLib
-  PrintLib
   TimerLib
   HobLib
 

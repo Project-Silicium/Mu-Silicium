@@ -3,6 +3,7 @@
 #  Copyright (c) 2014, Linaro Limited. All rights reserved.
 #  Copyright (c) 2015 - 2020, Intel Corporation. All rights reserved.
 #  Copyright (c) 2018, Bingxing Wang. All rights reserved.
+#  Copyright (c) 2026, Project Silicium. All rights reserved.
 #  Copyright (c) Microsoft Corporation.
 #
 #  SPDX-License-Identifier: BSD-2-Clause-Patent
@@ -23,18 +24,19 @@
   #
   # ACPI
   #
-!if $(SOC_TYPE) == 0
-  gEfiMdeModulePkgTokenSpaceGuid.PcdAcpiDefaultOemTableId|0x202035333736544D
-  gEfiMdeModulePkgTokenSpaceGuid.PcdAcpiDefaultOemRevision|0x6735
-!elseif $(SOC_TYPE) == 1
-  gEfiMdeModulePkgTokenSpaceGuid.PcdAcpiDefaultOemTableId|0x202035333738544D
+!if $(SOC_TYPE) == 1
   gEfiMdeModulePkgTokenSpaceGuid.PcdAcpiDefaultOemRevision|0x8735
+  gEfiMdeModulePkgTokenSpaceGuid.PcdAcpiDefaultOemTableId|0x202035333738544D
+!else
+  gEfiMdeModulePkgTokenSpaceGuid.PcdAcpiDefaultOemRevision|0x6735
+  gEfiMdeModulePkgTokenSpaceGuid.PcdAcpiDefaultOemTableId|0x202035333736544D
 !endif
+
   #
   # CPU
   #
-  gArmPlatformTokenSpaceGuid.PcdCoreCount|4
   gArmPlatformTokenSpaceGuid.PcdClusterCount|1
+  gArmPlatformTokenSpaceGuid.PcdCoreCount|4
 
   #
   # GIC
@@ -43,35 +45,41 @@
   gArmTokenSpaceGuid.PcdGicInterruptInterfaceBase|0x10222000
 
   #
+  # SMBIOS
+  #
+!if $(SOC_TYPE) == 1
+  gSiliciumPkgTokenSpaceGuid.PcdSmbiosProcessorModel|"MediaTek (TM) MT8735 @ 1.30 GHz"
+  gSiliciumPkgTokenSpaceGuid.PcdSmbiosProcessorPartNumber|"MT8735"
+!else
+  gSiliciumPkgTokenSpaceGuid.PcdSmbiosProcessorModel|"MediaTek (TM) MT6735 @ 1.30 GHz"
+  gSiliciumPkgTokenSpaceGuid.PcdSmbiosProcessorPartNumber|"MT6735"
+!endif
+
+  #
   # Timer
   #
   gSiliciumPkgTokenSpaceGuid.PcdTimerFreqOverwrite|13000000
 
+[LibraryClasses.AARCH64.SEC]
   #
-  # SMBIOS
-  #
-!if $(SOC_TYPE) == 0
-  gSiliciumPkgTokenSpaceGuid.PcdSmbiosProcessorModel|"MediaTek (TM) MT6735 @ 1.30 GHz"
-  gSiliciumPkgTokenSpaceGuid.PcdSmbiosProcessorPartNumber|"MT6735"
-!elseif $(SOC_TYPE) == 1
-  gSiliciumPkgTokenSpaceGuid.PcdSmbiosProcessorModel|"MediaTek (TM) MT8735 @ 1.30 GHz"
-  gSiliciumPkgTokenSpaceGuid.PcdSmbiosProcessorPartNumber|"MT8735"
-!endif
-
-[LibraryClasses]
-  #
-  # SEC Libraries
+  # PrePi Libraries
   #
   PlatformSecLib|MT6735Pkg/Library/PlatformSecLib/PlatformSecLib.inf
 
+[LibraryClasses.AARCH64.DXE_DRIVER]
   #
-  # UEFI Libraries
+  # IO Libraries
+  #
+  GpioImplLib|MT6735Pkg/Library/GpioImplLib/GpioImplLib.inf
+
+  #
+  # Power Management Libraries
+  #
+  PmicWrapperImplLib|MT6735Pkg/Library/PmicWrapperImplLib/PmicWrapperImplLib.inf
+
+[LibraryClasses.AARCH64.DXE_RUNTIME_DRIVER]
+  #
+  # Reset Libraries
   #
   HwResetSystemLib|MT6735Pkg/Library/ResetSystemLib/ResetSystemLib.inf
   ResetSystemLib|MT6735Pkg/Library/ResetSystemLib/ResetSystemLib.inf
-
-  #
-  # Custom Libraries
-  #
-  GpioImplLib|MT6735Pkg/Library/GpioImplLib/GpioImplLib.inf
-  PmicWrapperImplLib|MT6735Pkg/Library/PmicWrapperImplLib/PmicWrapperImplLib.inf

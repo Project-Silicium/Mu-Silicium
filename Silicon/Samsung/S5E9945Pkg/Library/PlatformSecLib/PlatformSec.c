@@ -1,5 +1,7 @@
 /**
-  Copyright (c) 2011-2012, ARM Limited. All rights reserved.
+  Copyright (c) 2011 - 2012, ARM Limited. All rights reserved.
+  Copyright (c) 2026, Project Silicium. All rights reserved.
+
   SPDX-License-Identifier: BSD-2-Clause-Patent
 **/
 
@@ -10,11 +12,10 @@
 #include "PlatformRegisters.h"
 
 VOID
-DisableWatchdogTimer ()
+DisableWatchdogTimer (VOID)
 {
   EFI_STATUS                   Status;
   EFI_MEMORY_REGION_DESCRIPTOR WatchdogTimerRegion;
-  UINT32                       Value;
 
   // Locate Watchdog Timer Memory Region
   Status = LocateMemoryRegionByName ("Watchdog Timer", &WatchdogTimerRegion);
@@ -27,7 +28,7 @@ DisableWatchdogTimer ()
 }
 
 VOID
-EnableFrameBufferWrites ()
+EnableFrameBufferWrites (VOID)
 {
   EFI_STATUS                   Status;
   EFI_MEMORY_REGION_DESCRIPTOR DrmDeconRegion;
@@ -45,7 +46,7 @@ EnableFrameBufferWrites ()
 }
 
 VOID
-PlatformInitialize ()
+PlatformInitialize (VOID)
 {
   // Disable Watchdog Timer
   DisableWatchdogTimer ();

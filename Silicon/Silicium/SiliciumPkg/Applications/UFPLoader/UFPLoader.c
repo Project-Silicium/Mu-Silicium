@@ -49,7 +49,7 @@ EnterUfp (
   EFI_LOADED_IMAGE_PROTOCOL *LoadedImage;
 
   // Get UFP App Device Path
-  EFI_DEVICE_PATH_PROTOCOL *UfpDevicePath = GetUfpDevicePath (ImageHandle, FixedPcdGetPtr (PcdUfpDeviveFwFile));
+  EFI_DEVICE_PATH_PROTOCOL *UfpDevicePath = GetUfpDevicePath (ImageHandle, FixedPcdGetPtr (PcdUfpDeviceFwFile));
   if (UfpDevicePath == NULL) {
     DEBUG ((EFI_D_ERROR, "Failed to Locate UFP App Device Path!"));
     return EFI_NOT_FOUND;

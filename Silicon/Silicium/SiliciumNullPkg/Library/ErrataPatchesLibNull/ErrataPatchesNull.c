@@ -1,6 +1,6 @@
 /**
-  Copyright (c) 2022-2023 DuoWoA authors
-  Copyright (c) 2026 Project Silicium
+  Copyright (c) 2022 - 2023, DuoWoA authors
+  Copyright (c) 2026, Project Silicium
 
   SPDX-License-Identifier: MIT
 **/

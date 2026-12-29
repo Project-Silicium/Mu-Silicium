@@ -1,5 +1,7 @@
 /**
-  Copyright (C) Microsoft Corporation. All rights reserved.
+  Copyright (c) Microsoft Corporation. All rights reserved.
+  Copyright (c) Project Silicium. All rights reserved.
+
   SPDX-License-Identifier: BSD-2-Clause-Patent
 **/
 
@@ -32,10 +34,10 @@ KeyNotify (IN EFI_KEY_DATA *KeyData)
 EFI_STATUS
 SetupKeypad (IN EFI_DEVICE_PATH_PROTOCOL *DevicePath)
 {
-  EFI_STATUS  Status;
-  EFI_HANDLE  StiHandle;
-  EFI_HANDLE *KeypadBuffer;
-  UINTN       KeypadCount;
+  EFI_STATUS  Status       = EFI_SUCCESS;
+  EFI_HANDLE  StiHandle    = NULL;
+  EFI_HANDLE *KeypadBuffer = NULL;
+  UINTN       KeypadCount  = 0;
 
   // Locate Keypad Controller Protocols
   Status = gBS->LocateHandleBuffer (ByProtocol, &gKeypadDeviceProtocolGuid, NULL, &KeypadCount, &KeypadBuffer);
@@ -44,8 +46,10 @@ SetupKeypad (IN EFI_DEVICE_PATH_PROTOCOL *DevicePath)
     for (UINTN i = 0; i < KeypadCount; i++) {
       gBS->ConnectController (KeypadBuffer[i], NULL, NULL, TRUE);
     }
+  }
 
-    // Free Buffer
+  // Free Buffer
+  if (KeypadBuffer != NULL) {
     FreePool (KeypadBuffer);
   }
 
@@ -73,7 +77,7 @@ SetupKeypad (IN EFI_DEVICE_PATH_PROTOCOL *DevicePath)
 }
 
 EFI_STATUS
-RegisterKeyNotify ()
+RegisterKeyNotify (VOID)
 {
   EFI_STATUS   Status;
   EFI_KEY_DATA KeyData;
@@ -115,7 +119,7 @@ RegisterKeyCallback (IN EFI_DEVICE_PATH_PROTOCOL *DevicePath)
 }
 
 VOID
-UnregisterKeyCallback ()
+UnregisterKeyCallback (VOID)
 {
   EFI_STATUS Status;
 
@@ -132,7 +136,7 @@ UnregisterKeyCallback ()
 }
 
 BOOLEAN
-EnterBootManager ()
+EnterBootManager (VOID)
 {
   // Pass Boot Manager Flag
   return mEnterBootManager;

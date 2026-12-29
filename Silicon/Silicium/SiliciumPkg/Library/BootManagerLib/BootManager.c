@@ -1,6 +1,7 @@
 /**
-  Copyright (C) DuoWoA authors. All rights reserved.
-  Copyright (C) Microsoft Corporation. All rights reserved.
+  Copyright (c) Microsoft Corporation. All rights reserved.
+  Copyright (c) DuoWoA authors. All rights reserved.
+  Copyright (c) Project Silicium. All rights reserved.
 
   SPDX-License-Identifier: BSD-2-Clause-Patent
 **/
@@ -12,7 +13,6 @@
 #include <Library/PlatformBootManagerLib.h>
 #include <Library/UefiRuntimeServicesTableLib.h>
 #include <Library/UefiBootServicesTableLib.h>
-#include <Library/SecureBootHandlerLib.h>
 #include <Library/MemoryAllocationLib.h>
 #include <Library/MsBootOptionsLib.h>
 #include <Library/BootGraphicsLib.h>
@@ -36,7 +36,7 @@ STATIC CONST CHAR8 *ComboMessage = "[Volume Up] Boot Manager";
 
 VOID
 EFIAPI
-PlatformBootManagerBeforeConsole ()
+PlatformBootManagerBeforeConsole (VOID)
 {
   // Signal End Of DXE
   EfiEventGroupSignal (&gEfiEndOfDxeEventGroupGuid);
@@ -48,65 +48,30 @@ PlatformBootManagerBeforeConsole ()
   MsBootOptionsLibRegisterDefaultBootOptions ();
 
   // Register Console Variables
-  EfiBootManagerUpdateConsoleVariable (ConIn,  (EFI_DEVICE_PATH_PROTOCOL *)&KeypadDevicePath,  NULL);
+  EfiBootManagerUpdateConsoleVariable (ConIn,  (EFI_DEVICE_PATH_PROTOCOL *)&KeypadDevicePath,      NULL);
   EfiBootManagerUpdateConsoleVariable (ConIn,  (EFI_DEVICE_PATH_PROTOCOL *)&UsbKeyboardDevicePath, NULL);
-  EfiBootManagerUpdateConsoleVariable (ConOut, (EFI_DEVICE_PATH_PROTOCOL *)&DisplayDevicePath, NULL);
-  EfiBootManagerUpdateConsoleVariable (ErrOut, (EFI_DEVICE_PATH_PROTOCOL *)&DisplayDevicePath, NULL);
+  EfiBootManagerUpdateConsoleVariable (ConOut, (EFI_DEVICE_PATH_PROTOCOL *)&DisplayDevicePath,     NULL);
+  EfiBootManagerUpdateConsoleVariable (ErrOut, (EFI_DEVICE_PATH_PROTOCOL *)&DisplayDevicePath,     NULL);
 
   // Execute Secondary Before Console
   DeviceBootManagerBeforeConsole (NULL, NULL);
 
-  // Initialise USB controller
+  // Initialise USB Controller
   EfiEventGroupSignal (&gUsbControllerInitGuid);
 }
 
 VOID
-PostGopSetup (OUT EFI_GRAPHICS_OUTPUT_PROTOCOL **GopProtocol)
+EFIAPI
+PlatformBootManagerAfterConsole (VOID)
 {
   EFI_STATUS                    Status;
-  EFI_GRAPHICS_OUTPUT_PROTOCOL *LocalGopProtocol;
-
-  // Verify Parameters
-  if (GopProtocol == NULL) {
-    return;
-  }
+  EFI_GRAPHICS_OUTPUT_PROTOCOL *GopProtocol;
 
   // Locate GOP Protocol
-  Status = gBS->HandleProtocol (gST->ConsoleOutHandle, &gEfiGraphicsOutputProtocolGuid, (VOID *)&LocalGopProtocol);
-  if (EFI_ERROR (Status) && Status != EFI_UNSUPPORTED) {
+  Status = gBS->HandleProtocol (gST->ConsoleOutHandle, &gEfiGraphicsOutputProtocolGuid, (VOID *)&GopProtocol);
+  if (EFI_ERROR (Status)) {
     DEBUG ((EFI_D_ERROR, "%a: Failed to Locate GOP Protocol from Handle! Status = %r\n", __FUNCTION__, Status));
-    return;
   }
-
-  // Check Status
-  if (Status == EFI_UNSUPPORTED) {
-    // Locate GOP Protocol
-    Status = gBS->LocateProtocol (&gEfiGraphicsOutputProtocolGuid, NULL, (VOID *)&LocalGopProtocol);
-    if (EFI_ERROR (Status)) {
-      DEBUG ((EFI_D_ERROR, "%a: Failed to Locate GOP Protocol! Status = %r\n", __FUNCTION__, Status));
-      return;
-    }
-
-    // Install GOP Protocol
-    Status = gBS->InstallProtocolInterface (&gST->ConsoleOutHandle, &gEfiGraphicsOutputProtocolGuid, EFI_NATIVE_INTERFACE, LocalGopProtocol);
-    if (EFI_ERROR (Status)) {
-      DEBUG ((EFI_D_ERROR, "%a: Failed to Install GOP Protocol onto \"ConsoleOutHandle\"! Status = %r\n", __FUNCTION__, Status));
-    }
-  }
-
-  // Pass GOP Protocol
-  *GopProtocol = LocalGopProtocol;
-}
-
-VOID
-EFIAPI
-PlatformBootManagerAfterConsole ()
-{
-  EFI_STATUS                    Status      = EFI_SUCCESS;
-  EFI_GRAPHICS_OUTPUT_PROTOCOL *GopProtocol = NULL;
-
-  // Post Setup GOP
-  PostGopSetup (&GopProtocol);
 
   // Display Boot Logo
   Status = DisplayBootGraphic (BG_SYSTEM_LOGO);
@@ -132,10 +97,9 @@ PlatformBootManagerAfterConsole ()
 
 VOID
 EFIAPI
-PlatformBootManagerOnDemandConInConnect ()
+PlatformBootManagerOnDemandConInConnect (VOID)
 {
-  // Execute Secondary On Demand
-  DeviceBootManagerOnDemandConInConnect ();
+  return;
 }
 
 VOID
@@ -151,14 +115,12 @@ PlatformBootManagerPriorityBoot (IN OUT UINT16 **BootNext)
 {
   EFI_STATUS                   Status;
   EFI_BOOT_MANAGER_LOAD_OPTION LoadOption;
-  BOOLEAN                      BootManagerFlag;
 
   // Unregister Key Callback
   UnregisterKeyCallback ();
 
   // Get Boot Manager Flag
-  BootManagerFlag = EnterBootManager ();
-  if (BootManagerFlag == FALSE) {
+  if (!EnterBootManager ()) {
     return;
   }
 
@@ -191,10 +153,7 @@ PlatformBootManagerWaitCallback (IN UINT16 TimeoutRemain)
   // Check Remaining Timeout
   if (TimeoutRemain == Timeout || TimeoutRemain == 0) {
     // Set Draw Color
-    UINT8 DrawColor = (TimeoutRemain == Timeout) ? 0xFF : 0x00;
-
-    // Set GOP Draw Color
-    Color.Red = Color.Green = Color.Blue = DrawColor;
+    Color.Red = Color.Green = Color.Blue = (TimeoutRemain == Timeout) ? 0xFF : 0x00;
 
     // Print Combo Message
     AsciiPrintXY (XPos, YPos, &Color, NULL, ComboMessage);
@@ -203,12 +162,9 @@ PlatformBootManagerWaitCallback (IN UINT16 TimeoutRemain)
 
 VOID
 EFIAPI
-PlatformBootManagerUnableToBoot ()
+PlatformBootManagerUnableToBoot (VOID)
 {
   EFI_STATUS Status;
-
-  // Execute Secondary Unable To Boot
-  DeviceBootManagerUnableToBoot ();
 
   // Display No Boot OS Logo
   Status = DisplayBootGraphic (BG_NO_BOOT_OS);
@@ -229,14 +185,8 @@ PlatformBootManagerUnableToBoot ()
 
 VOID
 EFIAPI
-PlatformBootManagerBdsEntry ()
+PlatformBootManagerBdsEntry (VOID)
 {
-  EFI_STATUS Status;
-
-  // Setup Secure Boot
-  Status = SetupSecureBoot ();
-  ASSERT_EFI_ERROR (Status);
-
   // Update ACPI Tables
   UpdateAcpiTables ();
 

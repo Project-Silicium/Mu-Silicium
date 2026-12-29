@@ -1,5 +1,7 @@
 //
-// Copyright (c) 2011-2021, Arm Limited. All rights reserved.
+// Copyright (c) 2011 - 2021, Arm Limited. All rights reserved.
+// Copyright (c) 2026, Project Silicium. All rights reserved.
+//
 // SPDX-License-Identifier: BSD-2-Clause-Patent
 //
 

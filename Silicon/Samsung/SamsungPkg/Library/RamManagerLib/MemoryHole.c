@@ -2,6 +2,8 @@
 #include <Library/ArmSmcLib.h>
 #include <Library/ArmHvcLib.h>
 
+#include <AArch64/AArch64.h>
+
 #include "RamManager.h"
 #include "MemoryHole.h"
 
@@ -23,9 +25,13 @@ GetSecureDramRange (
   UINTN HoleAddress;
   UINTN HoleLength;
 
+  // Verify Current Exception Level
+  if (ArmReadCurrentEL () == AARCH64_EL2) {
+    return EFI_UNSUPPORTED;
+  }
+
   // Verify SoC Info Version
   if (ArmCallSmc0 (SmcFunction[0], NULL, NULL, NULL) != 0x66001000) {
-    DEBUG ((EFI_D_ERROR, "This SoC Info Version is not Supported!\n"));
     return EFI_UNSUPPORTED;
   }
 
@@ -144,6 +150,11 @@ GetHarxRange (
   UINTN HoleAddress;
   UINTN HoleLength;
 
+  // Verify Current EL Level
+  if (ArmReadCurrentEL () == AARCH64_EL2) {
+    return EFI_UNSUPPORTED;
+  }
+
   // Check H-Arx Presense
   if (!FixedPcdGetBool (PcdHasHarx)) {
     return EFI_NOT_FOUND;
@@ -183,6 +194,11 @@ GetDrmPluginRange (
 {
   UINTN HoleAddress;
   UINTN HoleLength;
+
+  // Verify Current EL Level
+  if (ArmReadCurrentEL () == AARCH64_EL2) {
+    return EFI_UNSUPPORTED;
+  }
 
   // Check DRM Plugin Presense
   if (!FixedPcdGetBool (PcdHasDrmPlugin)) {

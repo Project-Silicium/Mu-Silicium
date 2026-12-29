@@ -3,7 +3,7 @@
 EFI_STATUS
 GetUsableMemoryRanges (
   OUT EFI_MEMORY_RANGE **Range,
-  OUT UINT8             *RangeCount)
+  OUT UINT32            *RangeCount)
 {
   return EFI_UNSUPPORTED;
 }

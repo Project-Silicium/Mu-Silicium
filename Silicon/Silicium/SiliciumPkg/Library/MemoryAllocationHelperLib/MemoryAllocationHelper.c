@@ -1,6 +1,7 @@
 /**
-  Copyright (c) 2015-2018, 2020, The Linux Foundation. All rights reserved.
-  Copyright (c) 2022. Sunflower2333. All rights reserved.
+  Copyright (c) 2015 - 2018, 2020, The Linux Foundation. All rights reserved.
+  Copyright (c) 2022, Sunflower2333. All rights reserved.
+  Copyright (c) 2026, Project Silicium. All rights reserved.
 
   Redistribution and use in source and binary forms, with or without
   modification, are permitted provided that the following conditions are met:
@@ -75,10 +76,5 @@ MapMemoryRegion (
   }
 
   // Set Memory Space Attributes
-  Status = gDS->SetMemorySpaceAttributes (Address, Length, MemoryAttribute[1]);
-  if (EFI_ERROR (Status)) {
-    return Status;
-  }
-
-  return EFI_SUCCESS;
+  return gDS->SetMemorySpaceAttributes (Address, Length, MemoryAttribute[1]);
 }
