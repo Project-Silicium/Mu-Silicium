@@ -1,60 +1,9 @@
 #include <Uefi.h>
+
 #include <Library/DebugLib.h>
 #include <Library/UefiBootServicesTableLib.h>
 
-STATIC EFI_GUID mNpaProtocolGuid = {
-  0x79D6C870, 0x725E, 0x489E, { 0xA0, 0xA1, 0x27, 0xE7, 0xA5, 0xD0, 0xCB, 0x35 }
-};
-
-typedef struct {
-  UINT64 Revision;
-  EFI_STATUS (EFIAPI *Init) (VOID);
-  EFI_STATUS (EFIAPI *CreateSyncClientEx) (CONST CHAR8 *ResourceName, CONST CHAR8 *ClientName, UINT32 ClientType, UINT32 ClientValue, VOID *ClientRef, VOID **Handle);
-  VOID *CompleteRequest;
-  VOID *DefineNode;
-  VOID *AssignResourceState;
-  VOID *ResourceAvailableCb;
-  EFI_STATUS (EFIAPI *RemoteDefineResourceCb) (VOID *RemoteDef, UINT32 InitialState, VOID *Callback, VOID *Context);
-  VOID *RemotePlugin0;
-  VOID *RemotePlugin1;
-  VOID *RemotePlugin2;
-  VOID *RemoteResourceAvailableCb;
-  VOID *DalEvent;
-  VOID *CreateEventCb;
-  VOID *ResourceAvailable;
-  EFI_STATUS (EFIAPI *DestroyClient) (VOID *Handle);
-  EFI_STATUS (EFIAPI *ModifyRequest) (VOID *Handle, INT32 Delta);
-  EFI_STATUS (EFIAPI *IssueImpulseRequest) (VOID *Handle);
-  EFI_STATUS (EFIAPI *IssueVectorRequest) (VOID *Handle, UINT32 NumElems, UINT32 *Vector);
-} NPA_PROTOCOL;
-
-typedef struct {
-  UINT32 (EFIAPI *UpdateFcn) (VOID *Resource, VOID *Client);
-  UINT64  SupportedClients;
-  VOID   *CreateClientFcn;
-  VOID   *DestroyClientFcn;
-  VOID   *CreateClientExFcn;
-  VOID   *CancelClientFcn;
-} NPA_RESOURCE_PLUGIN;
-
-typedef struct {
-  CONST CHAR8  *LocalResourceName;
-  CONST CHAR8  *RemoteResourceName;
-  CONST CHAR8  *ProtocolType;
-  VOID         *Plugin;
-  VOID         *DriverFcn;
-  CONST CHAR8  *Units;
-  UINT32       Max;
-  UINT32       Attributes;
-  VOID         *Data;
-  VOID         *Reserved;
-} NPA_REMOTE_RESOURCE_DEF;
-
-typedef struct {
-  UINT32  Key;
-  UINT32  Len;
-  UINT32  Val;
-} RPM_KVP_ENTRY;
+#include <Protocol/EFINpa.h>
 
 STATIC
 UINT32
@@ -128,7 +77,7 @@ SdCardInitNotify (
   IN VOID       *Context)
 {
   EFI_STATUS               Status;
-  NPA_PROTOCOL             *Npa;
+  EFI_NPA_PROTOCOL         *Npa;
   UINTN                    Index;
   VOID                     *Client;
   STATIC RPM_KVP_ENTRY            Kvps[3][3];
@@ -153,7 +102,7 @@ SdCardInitNotify (
 
   gBS->CloseEvent (Event);
 
-  Status = gBS->LocateProtocol (&mNpaProtocolGuid, NULL, (VOID **)&Npa);
+  Status = gBS->LocateProtocol (&gEfiNpaProtocolGuid, NULL, (VOID **)&Npa);
   if (EFI_ERROR (Status) || Npa == NULL) {
     DEBUG ((EFI_D_ERROR, "%a: Failed to Locate NPA Protocol! Status = %r\n", __FUNCTION__, Status));
     return;
