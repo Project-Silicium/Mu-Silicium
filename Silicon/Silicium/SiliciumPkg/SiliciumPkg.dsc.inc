@@ -586,14 +586,6 @@
   ArmPkg/Drivers/CpuDxe/CpuDxe.inf
   ArmPkg/Drivers/TimerDxe/TimerDxe.inf
 
-!if $(ENABLE_SECUREBOOT) == 1
-  #
-  # Crypto Drivers
-  #
-  #$(ONE_CRYPTO_PATH)/$(TARGET)/AARCH64/OneCryptoBin/OneCryptoBinDxe.inf
-  #$(ONE_CRYPTO_PATH)/$(TARGET)/AARCH64/OneCryptoLoaders/OneCryptoLoaderDxe.inf
-!endif
-
   #
   # Custom Applications
   #

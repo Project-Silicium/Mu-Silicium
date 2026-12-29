@@ -3,23 +3,23 @@
   #
   INF MdeModulePkg/Universal/Acpi/BootGraphicsResourceTableDxe/BootGraphicsResourceTableDxe.inf
   INF MdeModulePkg/Universal/SetupBrowserDxe/SetupBrowserDxe.inf
-  INF SiliciumPkg/Drivers/KernelErrataPatcherDxe/KernelErrataPatcherDxe.inf
+  INF USE = AARCH64 SiliciumPkg/Drivers/KernelErrataPatcherDxe/KernelErrataPatcherDxe.inf
 
   #
   # UEFI Applications
   #
   INF MdeModulePkg/Application/BootManagerMenuApp/BootManagerMenuApp.inf
   INF PcBdsPkg/MsBootPolicy/MsBootPolicy.inf
-  INF SiliciumPkg/Applications/UFPLoader/UFPLoader.inf
-  INF SiliciumPkg/Applications/UFP/ufpdevicefw.inf
-  INF SiliciumPkg/Applications/MassStorage/MassStorage.inf
+  INF USE = AARCH64 SiliciumPkg/Applications/UFPLoader/UFPLoader.inf
+  INF USE = AARCH64 SiliciumPkg/Applications/UFP/ufpdevicefw.inf
+  INF USE = AARCH64 SiliciumPkg/Applications/MassStorage/MassStorage.inf
 
   #
   # Crypto
   #
 !if $(ENABLE_SECUREBOOT) == 1
-  INF $(ONE_CRYPTO_PATH)/$(TARGET)/AARCH64/OneCryptoBin/OneCryptoBinDxe.inf
-  INF $(ONE_CRYPTO_PATH)/$(TARGET)/AARCH64/OneCryptoLoaders/OneCryptoLoaderDxe.inf
+  INF USE = AARCH64 $(ONE_CRYPTO_PATH)/$(TARGET)/AARCH64/OneCryptoBin/OneCryptoBinDxe.inf
+  INF USE = AARCH64 $(ONE_CRYPTO_PATH)/$(TARGET)/AARCH64/OneCryptoLoaders/OneCryptoLoaderDxe.inf
 !endif
 
   #
