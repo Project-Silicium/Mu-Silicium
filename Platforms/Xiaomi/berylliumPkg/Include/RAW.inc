@@ -1,0 +1,14 @@
+  FILE FREEFORM = A1E235DE-E825-4591-9623-C43175811826 {
+    SECTION UI = "SecParti.cfg"
+    SECTION RAW = Binaries/beryllium/RawFiles/SecParti.cfg
+  }
+
+  FILE FREEFORM = 45FE4B7C-150C-45DA-A021-4BEB2048EC6F {
+    SECTION UI = "QcomChargerCfg.cfg"
+    SECTION RAW = Binaries/beryllium/RawFiles/QcomChargerCfg.cfg
+  }
+
+  FILE FREEFORM = 24ED1B82-6279-4327-847F-100EEC736CC0 {
+    SECTION UI = "BATTERY.PROVISION4"
+    SECTION RAW = Binaries/beryllium/RawFiles/BATTERY.PROVISION4
+  }
