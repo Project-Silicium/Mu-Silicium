@@ -4502,6 +4502,35 @@
 
 </details>
 
+<details>
+<summary><b><strong>Samsung Devices</strong></b></summary>
+
+## Samsung Galaxy M23 5G
+
+<img align="right" src="Resources/Pictures/Samsung-Galaxy-M23-5G.png" width="300" alt="Preview">
+
+**State:** Active <br>
+**Codename:** m23xq
+
+**Contributors:** [marcushexx](https://github.com/marcushexx/)
+
+### UEFI Status
+
+| Feature            | Description                                        | State |
+|:-------------------|:---------------------------------------------------|:-----:|
+| Display            |                                                    | ✅    |
+| Internal Storage   |                                                    | ✅    |
+| Side Buttons       | Power Button isn't recognized                      | ⚠️    |
+| USB Host Mode      |                                                    | ❌    |
+| USB Device Mode    |                                                    | ❔    |
+| USB Power Delivery |                                                    | ❌    |
+| Mass Storage       |                                                    | ❔    |
+| SD Card            |                                                    | ❔    |
+| Windows Boot       | Needs ACPI Tables and Kernel Patches (Out of Tree) | ❌    |
+| Linux Boot         |                                                    | ✅    |
+
+</details>
+
 ---
 
 </details>

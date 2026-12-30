@@ -1,0 +1,31 @@
+#
+# Boot Shim Configs
+#
+[boot_shim]
+requires_kernel_header = true
+
+#
+# UEFI FD Configs
+#
+[uefi_fd]
+base = 0x9FC00000
+size = 0x300000
+
+#
+# Android Boot Image Kernel Configs
+#
+[boot_image_kernel]
+kernel_compression = "gzip"
+append_dtb         = false
+
+#
+# Android Boot Image Configs
+#
+[boot_image]
+dtb            = "Resources/DTBs/m23xq.dtb"
+header_version = 2
+base           = 0x00000000
+kernel_offset  = 0x00008000
+ramdisk_offset = 0x02000000
+tags_offset    = 0x01E00000
+dtb_offset     = 0x01F00000
