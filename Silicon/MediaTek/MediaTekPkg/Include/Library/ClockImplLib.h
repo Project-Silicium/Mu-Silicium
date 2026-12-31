@@ -5,6 +5,7 @@ typedef enum {
   ClkApMixed,
   ClkTopCkGen,
   ClkInfraCfgAo,
+  ClkMmInfra,
   ClkMax,
 } MTK_CLOCK_CONTROLLER_TYPE;
 

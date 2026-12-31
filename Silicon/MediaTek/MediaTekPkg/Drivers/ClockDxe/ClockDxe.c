@@ -646,6 +646,21 @@ InitClockDriver (
     return Status;
   }
 
+  // Locate MM Infra Memory Region. Only some SoCs have clocks there.
+  for (UINTN Index = 0; Index < gClockCount; Index++) {
+    if (gClocks[Index].Controller != ClkMmInfra) {
+      continue;
+    }
+
+    Status = LocateMemoryRegionByName ("MM Infra", &mClockControllersRegions[ClkMmInfra]);
+    if (EFI_ERROR (Status)) {
+      DEBUG ((EFI_D_ERROR, "Failed to Locate MM Infra Memory Region! Status = %r\n", Status));
+      return Status;
+    }
+
+    break;
+  }
+
   // Register Clock Protocol
   Status = gBS->InstallMultipleProtocolInterfaces (&ImageHandle, &gMediaTekClockProtocolGuid, &mClock, NULL);
   if (EFI_ERROR (Status)) {
