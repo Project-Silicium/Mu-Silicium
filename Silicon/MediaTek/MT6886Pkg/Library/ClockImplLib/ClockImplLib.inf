@@ -1,0 +1,11 @@
+[Defines]
+  INF_VERSION = 0x00010005
+  BASE_NAME = ClockImplLib
+  FILE_GUID = 1CA32E30-9981-4EEC-B94A-44900775E91C
+  MODULE_TYPE = BASE
+  LIBRARY_CLASS = ClockImplLib
+[Sources]
+  ClockImplLib.c
+[Packages]
+  MdePkg/MdePkg.dec
+  MediaTekPkg/MediaTekPkg.dec
