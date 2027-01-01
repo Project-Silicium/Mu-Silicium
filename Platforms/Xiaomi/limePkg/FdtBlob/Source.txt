@@ -1,0 +1,2 @@
+REPO: https://github.com/torvalds/linux
+COMMIT: 76fbf547548ccd1a650c096836d8cf01f3ce3ce6

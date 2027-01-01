@@ -5699,12 +5699,12 @@
 | Mass Storage       |              | ✅    |
 | SD Card            |              | ✅    |
 | Windows Boot       |              | ✅    |
-| Linux Boot         |              | ❌    |
+| Linux Boot         |              | ✅    |
 
 ### OS Status
 
 <table>
-<tr><th>Windows</th></tr>
+<tr><th>Windows</th><th>Linux</th></tr>
 <tr><td>
 
 | Feature              | Description  | State |
@@ -5738,6 +5738,39 @@
 | Mobile Data          |              | ❌    |
 | Display              |              | ✅    |
 | Vibration            |              | ❌    |
+
+</td><td>
+
+| Feature              | Description                      | State |
+|:---------------------|:---------------------------------|:-----:|
+| Internal Storage     |                                  | ✅    |
+| SD Card              |                                  | ✅    |
+| Side Buttons         |                                  | ✅    |
+| Proximity Sensor     |                                  | ❌    |
+| Light Sensor         |                                  | ❌    |
+| Accelerometer Sensor |                                  | ❌    |
+| Compass Sensor       |                                  | ❌    |
+| Fingerprint Sensor   |                                  | ❌    |
+| NFC Sensor           |                                  | ❌    |
+| Temperature Sensor   |                                  | ✅    |
+| Battery              |                                  | ❌    |
+| USB Host Mode        | needs manual switch              | ⚠️    |
+| USB Device Mode      |                                  | ✅    |
+| USB Power Delivery   | through UsbPwrEnablerDxe         | ✅    |
+| Charging             |                                  | ❌    |
+| WLAN                 |                                  | ❌    |
+| CPU                  |                                  | ✅    |
+| Touchscreen          |                                  | ❌    |
+| Bluetooth            |                                  | ❌    |
+| GPS                  |                                  | ❌    |
+| Speakers             |                                  | ❌    |
+| 3.5mm Audio Jack     |                                  | ❌    |
+| Microphone           |                                  | ❌    |
+| GPU                  | needs a610_zap from stock vendor | ✅    |
+| Camera               |                                  | ❌    |
+| Mobile Data          |                                  | ❌    |
+| Display              | simplefb only                    | ⚠️    |
+| Vibration            |                                  | ❌    |
 
 </td></tr>
 </table>
