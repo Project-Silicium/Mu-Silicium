@@ -20,7 +20,7 @@
   # ACPI
   #
   gEfiMdeModulePkgTokenSpaceGuid.PcdAcpiDefaultCreatorId|0x4C495350
-  gEfiMdeModulePkgTokenSpaceGuid.PcdAcpiDefaultCreatorRevision|0x00000042
+  gEfiMdeModulePkgTokenSpaceGuid.PcdAcpiDefaultCreatorRevision|0x00000043
 
   #
   # BDS
@@ -42,7 +42,7 @@
   # Firmware Details
   #
   gEfiMdeModulePkgTokenSpaceGuid.PcdFirmwareVendor|L"Project Silicium"
-  gEfiMdeModulePkgTokenSpaceGuid.PcdFirmwareVersionString|L"4.2"
+  gEfiMdeModulePkgTokenSpaceGuid.PcdFirmwareVersionString|L"4.3"
 
   #
   # Memory
